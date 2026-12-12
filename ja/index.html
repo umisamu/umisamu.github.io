@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base href="/" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>うみさむ | VOCALOIDプロデューサー</title>
+<meta name="description" content="うみさむ — 00年代生まれのVOCALOIDプロデューサー、シンガー。作詞・作曲・編曲・制作を一手に担当。コラボ：洛天依、初音ミク。" />
+<meta property="og:type" content="music.musician" />
+<meta property="og:title" content="うみさむ | VOCALOIDプロデューサー" />
+<meta property="og:description" content="うみさむ — 00年代生まれのVOCALOIDプロデューサー、シンガー。作詞・作曲・編曲・制作を一手に担当。コラボ：洛天依、初音ミク。" />
+<meta property="og:url" content="https://umisamu.github.io/ja/" />
+<link rel="canonical" href="https://umisamu.github.io/ja/" />
+<link rel="alternate" hreflang="zh-CN" href="https://umisamu.github.io/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://umisamu.github.io/zh-hant/" />
+<link rel="alternate" hreflang="en" href="https://umisamu.github.io/en/" />
+<link rel="alternate" hreflang="ja" href="https://umisamu.github.io/ja/" />
+<link rel="alternate" hreflang="x-default" href="https://umisamu.github.io/" />
+<meta property="og:image" content="https://umisamu.github.io/cover1.jpg" />
+<meta property="og:image:alt" content="うみさむ「残照」ジャケット" />
+<meta property="og:site_name" content="うみさむ" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="うみさむ | VOCALOIDプロデューサー" />
+<meta name="twitter:description" content="VOCALOIDプロデューサー／シンガー。コラボ：洛天依、初音ミク。" />
+<meta name="twitter:image" content="https://umisamu.github.io/cover1.jpg" />
+<style>
+  :root{
+    --bg:#070b12; --panel:#0f1622; --panel-2:#141e2e; --line:#1e2d42;
+    --text:#e8eef6; --muted:#8fa2b8; --accent:#2dd4bf; --accent-2:#38bdf8;
+    --gold:#e8c87a; --radius:18px; --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* NAV & LANG SWITCH */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{font-weight:900;letter-spacing:.08em;font-size:15px;white-space:nowrap}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .nav-mini{font-size:12px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.2s;white-space:nowrap;cursor:pointer;}
+  .nav-mini:hover{color:var(--accent);border-color:var(--accent)}
+  
+  .lang-switch{position:relative;margin-left:6px}
+  .lang-toggle{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;line-height:1;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.2s;font-family:inherit}
+  .lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+  .lang-toggle .globe{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);display:none;z-index:80}
+  .lang-menu.on{display:block}
+  .lang-item{display:block;width:100%;text-align:left;font-size:13px;padding:8px 10px;border-radius:8px;color:var(--muted);background:none;border:0;cursor:pointer;font-family:inherit;transition:.15s}
+  .lang-item:hover{background:var(--panel-2);color:var(--text)}
+  .lang-item.active{color:var(--accent);font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#0891b2);color:#04141a;box-shadow:0 10px 34px -12px var(--accent)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -14px var(--accent)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* HERO */
+  .hero{position:relative;padding:104px 0 92px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-200px;left:-140px;width:600px;height:600px;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 65%);filter:blur(18px);pointer-events:none}
+  .hero::after{content:"";position:absolute;bottom:-240px;right:-160px;width:540px;height:540px;background:radial-gradient(circle,rgba(56,189,248,.14),transparent 65%);filter:blur(18px);pointer-events:none}
+  .hero-inner{position:relative;z-index:1}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--accent);border:1px solid rgba(45,212,191,.28);border-radius:999px;padding:6px 14px;margin-bottom:24px;text-transform:uppercase}
+  .hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero h1{font-size:clamp(2.6rem,7.2vw,5rem);line-height:1.06;font-weight:900;letter-spacing:-.02em}
+  .grad{background:linear-gradient(92deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-desc{color:var(--muted);max-width:560px;margin-top:22px;font-size:17px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:30px;margin-top:52px;font-size:13px;color:var(--muted)}
+  .hero-meta b{color:var(--text);font-size:20px;display:block;font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* SECTION */
+  .section{padding:82px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .section-title{font-size:clamp(1.45rem,3vw,2rem);font-weight:800}
+  .section-title small{display:block;font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:10px;text-transform:uppercase}
+  .section-head .more{font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer;}
+  .section-head .more:hover{color:var(--accent)}
+
+  /* RELEASES & COVER IMG */
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .release{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s}
+  .release:hover{transform:translateY(-5px);border-color:#2a4260}
+  .cover{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(145deg,var(--c1),var(--c2));overflow:hidden}
+  .cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform .4s}
+  .release:hover .cover-img{transform:scale(1.05)}
+  .cover .disc{width:58%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#080c12 0 5px,#121a26 5px 6px);box-shadow:0 14px 44px rgba(0,0,0,.55);display:grid;place-items:center;animation:spin 14s linear infinite;animation-play-state:paused;z-index:1}
+  .release:hover .disc{animation-play-state:running}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cover .disc::after{content:"";width:30%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,var(--c1),var(--c2))}
+  .cover .badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;z-index:3}
+  .release-body{padding:18px 18px 22px;position:relative;z-index:3}
+  .release-body h3{font-size:16px;font-weight:700}
+  .release-body .meta{font-size:12px;color:var(--muted);margin-top:5px}
+  .platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .platforms a{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s}
+  .platforms a:hover{color:var(--accent);border-color:var(--accent)}
+  .platforms a.yun{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
+  .platforms a.qq{color:#31c27c;border-color:rgba(49,194,124,.35)}
+  .platforms a.bili{color:#fb7299;border-color:rgba(251,114,153,.35)}
+  .platforms a.yt{color:#ff5f6d;border-color:rgba(255,95,109,.35)}
+  .platforms a.sp{color:#1db954;border-color:rgba(29,185,84,.35)}
+  .platforms a.am{color:#fa243c;border-color:rgba(250,36,60,.35)}
+  .preview-note{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .preview-note a{color:var(--accent);border-bottom:1px solid rgba(125,211,252,.4);transition:.2s}
+  .preview-note a:hover{opacity:.7}
+
+  /* TRACKS */
+  .track{display:grid;grid-template-columns:34px 1fr auto auto;gap:18px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
+  .track:hover{background:var(--panel)}
+  .track .num{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .track .name{font-weight:600;font-size:15px}
+  .track .note{font-size:12px;color:var(--muted);margin-top:2px}
+  .track .links{display:flex;gap:6px}
+  .track .links a{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.2s;white-space:nowrap}
+  .track .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .play-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.22s}
+  .play-btn:hover{background:var(--accent);border-color:var(--accent);color:#04141a;transform:scale(1.06)}
+  .play-btn svg{width:14px;height:14px;fill:currentColor}
+
+  /* ABOUT & AVATAR */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .portrait{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--line);background:#0d1420;position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,0.8)}
+  .portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
+  .portrait .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 30% 25%,rgba(45,212,191,.4),transparent 55%),radial-gradient(circle at 75% 80%,rgba(232,200,122,.25),transparent 55%),#0d1420;z-index:1}
+  .portrait .fallback span{font-size:12px;letter-spacing:.16em;color:var(--muted);line-height:2}
+  .about-body h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;margin-bottom:16px;line-height:1.25}
+  .about-body p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tags span{font-size:12px;padding:6px 13px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+
+  /* SUPPORT & CONTACT */
+  .support-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:.25s}
+  .card:hover{border-color:#2a4260;transform:translateY(-3px)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .card p{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+  .dot-yun{background:#ff6b6b}.dot-qq{background:#31c27c}.dot-bili{background:#fb7299}.dot-mail{background:var(--gold)}
+  .dot-yt{background:#ff0033}.dot-sp{background:#1db954}.dot-am{background:#fa243c}
+  .contact{text-align:center;padding:94px 0 78px;border-top:1px solid var(--line)}
+  .contact .mail{display:inline-block;font-size:clamp(1.3rem,4vw,2.5rem);font-weight:900;background:linear-gradient(92deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .socials a{font-size:13px;padding:9px 20px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.2s}
+  .socials a:hover{color:var(--accent);border-color:var(--accent)}
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+
+  /* ============ 原生播放器容器 ============ */
+  .player-container{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:var(--maxw);margin:0 auto;transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .player-container.on{transform:translateY(0)}
+  
+  .player{background:rgba(15,22,34,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:14px;padding:36px 16px 14px;box-shadow:0 20px 60px -20px rgba(0,0,0,.9);width:100%;position:relative}
+  
+  /* 波形条 */
+  
+  .player .mini-cover{width:48px;height:48px;border-radius:10px;flex:none;background:linear-gradient(145deg,var(--accent),var(--gold));display:grid;place-items:center;overflow:hidden;position:relative}
+  .player .mini-cover svg{width:20px;height:20px;fill:#04141a}
+  .player .mini-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .player .mini-cover img.on{display:block}
+  .player .p-wave{position:absolute;top:0;left:0;width:100%;height:30px;display:block;border-radius:16px 16px 0 0;pointer-events:none}
+  .p-progress{position:absolute;left:0;right:0;bottom:0;height:16px;cursor:pointer;z-index:2}
+  .p-progress .track{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(143,162,184,.22);border-radius:0 0 16px 16px}
+  .p-progress i{position:absolute;left:0;bottom:0;height:4px;width:0%;background:var(--accent);border-radius:0 0 0 16px;transition:width .12s linear;display:block}
+  
+  .player .info{flex:1;min-width:0}
+  .player .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player .info span{font-size:11px;color:var(--muted)}
+  
+  .player .ctrl{display:flex;align-items:center;gap:12px}
+  .player .ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+  .player .ctrl button:hover{background:var(--accent);border-color:var(--accent);color:#04141a}
+  .player .ctrl svg{width:16px;height:16px;fill:currentColor}
+  .player .close{color:var(--muted)}
+  .player .close:hover{color:#ff6b6b;border-color:#ff6b6b;transform:rotate(90deg)}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(4,7,12,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .modal.active{opacity:1;pointer-events:auto}
+  .modal-content{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);width:90%;max-width:700px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 40px 100px -20px rgba(0,0,0,.9);transform:translateY(20px);transition:transform .3s}
+  .modal.active .modal-content{transform:translateY(0)}
+  .modal-head{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+  .modal-head h3{font-size:18px;font-weight:800;letter-spacing:.05em}
+  .modal-close{font-size:24px;line-height:1;color:var(--muted);transition:.2s;padding:0 5px}
+  .modal-close:hover{color:#ff6b6b;transform:rotate(90deg)}
+  .modal-body{padding:20px 28px;overflow-y:auto;flex-grow:1}
+  .modal-body::-webkit-scrollbar{width:6px}
+  .modal-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+  .all-track{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);cursor:pointer;transition:.2s}
+  .all-track:hover{background:var(--panel-2);padding-left:8px;padding-right:8px;border-radius:8px}
+  .all-track:last-child{border-bottom:none}
+  .all-track .info{display:flex;flex-direction:column}
+  .all-track .t-name{font-size:15px;font-weight:600}
+  .all-track .t-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .all-track .t-links{display:flex;gap:6px}
+  .all-track .t-links a{font-size:11px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s;z-index:2}
+  .all-track .t-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .toast{position:fixed;left:50%;bottom:126px;z-index:110;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#162232;border:1px solid var(--line);border-radius:12px;padding:12px 22px;font-size:13px;color:var(--text);transition:.3s;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .nav-actions .nav-mini.qq,.nav-actions .nav-mini.bili{display:none}
+    .lang-switch{margin-left:0}
+  }
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .portrait{aspect-ratio:16/10}
+  }
+  @media (max-width:560px){
+    .section{padding:60px 0}
+    .hero{padding:72px 0 62px}
+    .track{grid-template-columns:26px 1fr auto;gap:12px}
+    .track .links{display:none}
+    .hero-meta{gap:20px}
+    .all-track{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  /* ===== 实时歌词 ===== */
+  #pLyric{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;font-size:12px;line-height:1;padding:6px 8px;cursor:pointer;margin-right:6px;font-family:inherit}
+  #pLyric:hover{color:var(--accent);border-color:var(--accent)}
+  .lyrics-layer{position:fixed;inset:0;z-index:90;background:rgba(7,11,18,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+  .lyrics-layer.on{display:flex}
+  .lyrics-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+  .lyrics-head b{font-size:14px;font-weight:600;color:var(--text);letter-spacing:.02em}
+  .lyrics-head button{background:none;border:0;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+  .lyrics-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:38vh 22px 40vh;scroll-behavior:smooth}
+  .lyric-line{padding:9px 0;font-size:16px;line-height:1.5;color:rgba(143,162,184,.5);text-align:center;cursor:pointer;transition:color .25s ease,transform .25s ease;white-space:pre-wrap}
+  .lyric-line.active{color:var(--accent);font-size:18px;font-weight:600;transform:scale(1.02)}
+  /* ===== 跟随系统的浅色模式 ===== */
+  :root { color-scheme: dark light; }
+  body { transition: background .3s ease, color .3s ease; }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f7fb; --panel: #ffffff; --panel-2: #eef2f8; --line: #dfe5ee;
+      --text: #101826; --muted: #5c6b80; --accent: #0d9488; --accent-2: #0284c7;
+      --gold: #b7791f;
+    }
+    .nav { background: rgba(245,247,251,.84); }
+    .hero::before { background: radial-gradient(circle, rgba(13,148,136,.16), transparent 65%); }
+    .hero::after { background: radial-gradient(circle, rgba(2,132,199,.12), transparent 65%); }
+    .btn-primary { color: #06231f; }
+    .release:hover, .card:hover, .release:hover .cover, .card:hover .cover { border-color: #c3cfe0; }
+    .portrait { background: #e9eef6; box-shadow: 0 20px 40px -20px rgba(15,23,42,.16); }
+    .portrait .fallback {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(13,148,136,.18), transparent 55%),
+        radial-gradient(circle at 75% 80%, rgba(183,121,31,.14), transparent 55%),
+        #eef2f8;
+    }
+    .player { background: rgba(255,255,255,.94); box-shadow: 0 18px 50px -22px rgba(15,23,42,.25); }
+    .modal { background: rgba(15,23,42,.5); }
+    .modal-content { box-shadow: 0 40px 100px -30px rgba(15,23,42,.22); }
+    .toast { background: #ffffff; box-shadow: 0 12px 32px -14px rgba(15,23,42,.22); }
+    .lyrics-layer { background: rgba(245,247,251,.98); }
+    .lyric-line { color: rgba(92,107,128,.55); }
+    .lyric-line:active { color: var(--accent-2); }
+    .cover .disc { background: repeating-radial-gradient(circle, #e9eef6 0 5px, #d9e1ec 5px 6px); box-shadow: 0 14px 44px rgba(15,23,42,.18); }
+  }
+  /* ===== 平台图标 ===== */
+  .pi{display:inline-block;width:17px;height:17px;flex:none;vertical-align:-3px;margin-right:7px;background-color:currentColor;-webkit-mask-image:var(--i);mask-image:var(--i);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+  .pi-yun{--i:url("icons/neteasecloudmusic.svg");background-color:#c20c0c}
+  .pi-qq{--i:url("icons/qqmusic.svg");background-color:#31c27c}
+  .pi-bili{--i:url("icons/bilibili.svg");background-color:#fb7299}
+  .pi-yt{--i:url("icons/youtube.svg");background-color:#ff0033}
+  .pi-sp{--i:url("icons/spotify.svg");background-color:#1db954}
+  .pi-am{--i:url("icons/applemusic.svg");background-color:#fa243c}
+  .pi-mail{--i:url("icons/mail.svg");background-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" data-i18n-html="logo">林竹海寒<span>.</span>Umisamu</a>
+    <nav class="nav-links">
+      <a href="#releases" data-i18n="nav_releases">发行</a>
+      <a href="#tracks" data-i18n="nav_tracks">作品</a>
+      <a href="#about" data-i18n="nav_about">关于</a>
+      <a href="#support" data-i18n="nav_support">支持</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://163cn.tv/bm22OADb" target="_blank" rel="noopener" class="nav-mini yun">网易云</a>
+      <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener" class="nav-mini qq">QQ音乐</a>
+      <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener" class="nav-mini bili">B站</a>
+      
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-toggle" id="langToggle" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言">
+          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.7 2.4 15.3 0 18M12 3c-2.4 2.7-2.4 15.3 0 18"/></svg>
+          <span id="langCurrent">中</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <button class="lang-item active" role="menuitem" data-lang="zh" onclick="setLang('zh', this)">中文</button>
+          <button class="lang-item" role="menuitem" data-lang="zh-Hant" onclick="setLang('zh-Hant', this)">繁體中文</button>
+          <button class="lang-item" role="menuitem" data-lang="en" onclick="setLang('en', this)">English</button>
+          <button class="lang-item" role="menuitem" data-lang="ja" onclick="setLang('ja', this)">日本語</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner reveal">
+      <div class="hero-tag"><i></i> <span data-i18n="hero_tag">最新合作曲《余晖》· 林竹海寒 & 洛天依</span></div>
+      <h1 data-i18n-html="hero_title">把代码写成旋律<br /><span class="grad">让虚拟歌手开口</span></h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        00后VOCALOID制作人 / 唱作人。作曲、作词、编曲、制作全包，合作过洛天依与初音ミク。风格在流行、电子与古风意象之间游走。
+      </p>
+      <div class="hero-actions">
+        <a href="https://163cn.tv/bm22OADb" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_btn1">▶ 去网易云听</a>
+        <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero_btn2">B站看现场</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>20+</b><span data-i18n="meta1">创作歌曲</span></div>
+        <div><b>洛天依 / 初音ミク</b><span data-i18n="meta2">合作艺人</span></div>
+        <div><b>词曲编录混</b><span data-i18n="meta3">全流程制作</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="releases">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title"><small>Releases</small><span data-i18n="sec_releases">最新发行</span></h2>
+        <span class="more" onclick="openModal()" data-i18n="sec_more">查看全部作品 →</span>
+      </div>
+
+      <div class="grid">
+        <article class="release reveal">
+          <div class="cover" style="--c1:#0f3b57;--c2:#e8c87a">
+            <span class="badge">NEW</span>
+            <div class="disc"></div>
+            <img src="cover1.jpg" alt="余晖封面" class="cover-img" onerror="this.style.display='none'">
+          </div>
+          <div class="release-body">
+            <h3>余晖</h3>
+            <div class="meta">Umisamu & 洛天依 · 2026.02.23</div>
+            <div class="platforms">
+              <a class="yun" href="https://163cn.tv/bm3b1vet" target="_blank" rel="noopener">网易云</a>
+              <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
+              <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
+            </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3352827791" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <div class="cover" style="--c1:#1a2d4a;--c2:#7dd3fc">
+            <div class="disc"></div>
+            <img src="cover2.jpg" alt="冰继封面" class="cover-img" onerror="this.style.display='none'">
+          </div>
+          <div class="release-body">
+            <h3>冰继</h3>
+            <div class="meta">洛天依 & Umisamu · 2025.11.23</div>
+            <div class="platforms">
+              <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
+              <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
+              <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
+            </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3321646501" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <div class="cover" style="--c1:#2d1f4a;--c2:#a78bfa">
+            <div class="disc"></div>
+            <img src="cover3.jpg" alt="绝对零度封面" class="cover-img" onerror="this.style.display='none'">
+          </div>
+          <div class="release-body">
+            <h3>ぜったいレイド（绝对零度）</h3>
+            <div class="meta">Umisamu & くれぴい & 初音ミク · 2026.08.21</div>
+            <div class="platforms">
+              <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
+              <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
+              <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
+            </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tracks">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title"><small>Selected Tracks</small><span data-i18n="sec_tracks">精选作品</span></h2>
+        <span class="more" onclick="openModal()" data-i18n="sec_links">全部播放列表 →</span>
+      </div>
+
+      <div class="reveal">
+        <div class="track">
+          <span class="num">01</span>
+          <div><div class="name">余晖</div><div class="note" data-i18n="track1_note">Umisamu & 洛天依 · 流行 / 古风意象</div></div>
+          <span class="links"><a href="https://163cn.tv/bm3b1vet" target="_blank">网易云</a><a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a></span>
+          <button class="play-btn" data-song="yuhui" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="track">
+          <span class="num">02</span>
+          <div><div class="name">冰继</div><div class="note" data-i18n="track2_note">洛天依 & Umisamu · BPM 103</div></div>
+          <span class="links"><a href="https://163cn.tv/bm3b1F3v" target="_blank">网易云</a><a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a></span>
+          <button class="play-btn" data-song="bingji" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="track">
+          <span class="num">03</span>
+          <div><div class="name">ぜったいレイド（绝对零度）</div><div class="note" data-i18n="track3_note">Umisamu & くれぴい & 初音ミク · 日语 / 电子</div></div>
+          <span class="links"><a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a><a href="https://bili2233.cn/XDsRyJc" target="_blank">B站</a></span>
+          <button class="play-btn" data-song="zero" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="portrait reveal">
+        <div class="fallback"><span data-i18n-html="avatar_fallback">Umisamu<br />VOCALOID Producer / Singer<br /><br />把 avatar.jpg 放同目录</span></div>
+        <img src="avatar.jpg?v=2" alt="林竹海寒的个人照片" onerror="this.style.display='none'">
+      </div>
+      <div class="about-body reveal">
+        <h3 data-i18n="about_title">关于 Umisamu (林竹海寒)</h3>
+        <p data-i18n="about_p1">
+          00后VOCALOID制作人、歌手。作曲、作词、编曲、制作全流程一人包办，合作艺人包括洛天依与初音ミク。作品以流行旋律为底，常融入电子质感和古风意象。
+        </p>
+        <p data-i18n="about_p2">
+          代表作《余晖》《冰继》《ぜったいレイド（绝对零度）》。其中《余晖》与洛天依合作，《冰继》同样由洛天依演唱、Umisamu担任作曲/作词/制作，《绝对零度》则与くれぴい、初音ミク合作，是一首日语电子曲。
+        </p>
+        <div class="tags">
+          <span>VOCALOID</span><span data-i18n="tag1">流行</span><span data-i18n="tag2">电子</span>
+          <span data-i18n="tag3">古风意象</span><span data-i18n="tag4">词曲编曲</span><span data-i18n="tag5">制作人</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title"><small>Support</small><span data-i18n="sec_support">支持 Umisamu</span></h2>
+      </div>
+      <div class="support-grid">
+        <div class="card reveal">
+          <h3><i class="dot-yun"></i><span data-i18n="card_yun">网易云音乐</span></h3>
+          <p data-i18n="card_yun_p">关注歌手主页，收藏单曲，第一时间收到新歌通知。</p>
+          <a href="https://163cn.tv/bm22OADb" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_yun">去关注</a>
+        </div>
+        <div class="card reveal">
+          <h3><i class="dot-qq"></i><span data-i18n="card_qq">QQ 音乐</span></h3>
+          <p data-i18n="card_qq_p">在 QQ 音乐关注歌手，把歌单分享给朋友，也是支持。</p>
+          <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_qq">去 QQ 音乐</a>
+        </div>
+        <div class="card reveal">
+          <h3><i class="dot-bili"></i><span data-i18n="card_bili">哔哩哔哩</span></h3>
+          <p data-i18n="card_bili_p">看 PV、调校现场、制作幕后，B 站空间第一手更新。</p>
+          <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_bili">去 B 站空间</a>
+        </div>
+        <div class="card reveal">
+          <h3><i class="dot-yt"></i><span data-i18n="card_yt">YouTube</span></h3>
+          <p data-i18n="card_yt_p">订阅频道，新歌 MV 与制作花絮第一时间看到。</p>
+          <a href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_yt">去 YouTube</a>
+        </div>
+        <div class="card reveal">
+          <h3><i class="dot-sp"></i><span data-i18n="card_sp">Spotify</span></h3>
+          <p data-i18n="card_sp_p">在 Spotify 关注歌手，把喜欢的曲子加进歌单。</p>
+          <a href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_sp">去 Spotify</a>
+        </div>
+        <div class="card reveal">
+          <h3><i class="dot-am"></i><span data-i18n="card_am">Apple Music</span></h3>
+          <p data-i18n="card_am_p">在 Apple Music 关注歌手，随时离线收听。</p>
+          <a href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="btn_am">去 Apple Music</a>
+        </div>
+      </div>
+      <div class="support-grid" style="margin-top:22px">
+        <div class="card reveal">
+          <h3><i class="dot-mail"></i><span data-i18n="card_mail">合作联系</span></h3>
+          <p data-i18n="card_mail_p">词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。</p>
+          <a href="mailto:umisamumusiccoop@outlook.com" class="btn btn-ghost" data-i18n="btn_mail">发邮件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <div class="section-title" style="margin-bottom:24px">
+        <small style="display:block;font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:12px">CONTACT</small>
+        <span data-i18n="contact_title">合作 / 配乐 / 调校</span>
+      </div>
+      <a class="mail" href="mailto:umisamumusiccoop@outlook.com">umisamumusiccoop@outlook.com</a>
+      <div class="socials">
+        <a href="https://163cn.tv/bm22OADb" target="_blank" rel="noopener">网易云音乐</a>
+        <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ 音乐</a>
+        <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">哔哩哔哩</a>
+        <a href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Umisamu. <span data-i18n="footer_rights">保留所有权利。</span></span>
+    <span data-i18n="footer_note">本网站由 DeepSeek 构建</span>
+  </div>
+</footer>
+
+<div class="modal" id="allWorksModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h3 data-i18n="modal_title">全部作品</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="all-track" onclick="playFromModal('yuhui')">
+        <div class="info">
+          <span class="t-name">余晖</span>
+          <span class="t-meta">Umisamu & 洛天依</span>
+        </div>
+        <div class="t-links" onclick="event.stopPropagation()">
+          <a href="https://163cn.tv/bm3b1vet" target="_blank">网易云</a>
+          <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a>
+        </div>
+      </div>
+      <div class="all-track" onclick="playFromModal('bingji')">
+        <div class="info">
+          <span class="t-name">冰继</span>
+          <span class="t-meta">洛天依 & Umisamu</span>
+        </div>
+        <div class="t-links" onclick="event.stopPropagation()">
+          <a href="https://163cn.tv/bm3b1F3v" target="_blank">网易云</a>
+          <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a>
+        </div>
+      </div>
+      <div class="all-track" onclick="playFromModal('zero')">
+        <div class="info">
+          <span class="t-name">ぜったいレイド（绝对零度）</span>
+          <span class="t-meta">Umisamu & くれぴい & 初音ミク</span>
+        </div>
+        <div class="t-links" onclick="event.stopPropagation()">
+          <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank">QQ音乐</a>
+          <a href="https://bili2233.cn/XDsRyJc" target="_blank">B站</a>
+        </div>
+      </div>
+      <div class="all-track">
+        <div class="info">
+          <span class="t-name" data-i18n="t_coming">（待发布新曲）</span>
+          <span class="t-meta" data-i18n="t_soon">敬请期待</span>
+        </div>
+        <div class="t-links">
+          <span style="font-size:11px;color:var(--muted);padding:5px 12px">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 原生悬浮播放器 -->
+<div class="player-container" id="playerContainer">
+  <div class="player" id="miniPlayer">
+    <canvas class="p-wave" id="pWave" aria-hidden="true"></canvas>
+    <div class="p-progress" id="pProgress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="track"></span>
+      <i id="pProgressFill"></i>
+    </div>
+    
+    <div class="mini-cover">
+      <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      <img id="pCover" alt="" onerror="this.classList.remove('on')">
+    </div>
+    
+    <div class="info">
+      <b id="pTitle">未在播放</b>
+      <span id="pState" data-i18n="player_state">点上方曲目开始</span>
+    </div>
+    
+    <div class="ctrl">
+      <button id="pLyric" aria-label="歌词">词</button>
+      <button id="pPlay" aria-label="播放/暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="close" id="pClose" aria-label="关闭播放器"><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- 实时歌词层 -->
+<div class="lyrics-layer" id="lyricsLayer">
+  <div class="lyrics-head">
+    <b id="lyricsTitle">歌词</b>
+    <button id="lyricsClose" aria-label="关闭歌词">×</button>
+  </div>
+  <div class="lyrics-body" id="lyricsBody"></div>
+</div>
+
+<!-- 真正的 Audio 标签 -->
+<audio id="audio" preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+  // 语言字典保持不变
+  const i18n = {
+    zh: {
+      logo: '林竹海寒', nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
+      hero_tag: '最新合作曲《余晖》· Umisamu & 洛天依', hero_title: '把代码写成旋律<br /><span class="grad">让虚拟歌手开口</span>',
+      hero_desc: '00后VOCALOID制作人 / 唱作人。作曲、作词、编曲、制作全包，合作过洛天依与初音ミク。风格在流行、电子与古风意象之间游走。',
+      hero_btn1: '▶ 去网易云听', hero_btn2: 'B站看现场', meta1: '创作歌曲', meta2: '合作艺人', meta3: '全流程制作',
+      sec_releases: '最新发行', sec_more: '查看全部作品 →', sec_tracks: '精选作品', sec_links: '全部播放列表 →',
+      track1_note: 'Umisamu & 洛天依 · 流行 / 古风意象', track2_note: '洛天依 & Umisamu · BPM 103', track3_note: 'Umisamu & くれぴい & 初音ミク · 日语 / 电子',
+      avatar_fallback: 'Umisamu<br />VOCALOID 制作人 / 唱作人<br /><br />把 avatar.jpg 放同目录',
+      about_title: '关于 林竹海寒', about_p1: '00后VOCALOID制作人、歌手。作曲、作词、编曲、制作全流程一人包办，合作艺人包括洛天依与初音ミク。作品以流行旋律为底，常融入电子质感和古风意象。',
+      about_p2: '代表作《余晖》《冰继》《ぜったいレイド（绝对零度）》。其中《余晖》与洛天依合作，《冰继》同样由洛天依演唱、Umisamu担任作曲/作词/制作，《绝对零度》则与くれぴい、初音ミク合作，是一首日语电子曲。',
+      tag1: '流行', tag2: '电子', tag3: '古风意象', tag4: '词曲编曲', tag5: '制作人', sec_support: '支持 Umisamu',
+      card_yun: '网易云音乐', card_yun_p: '关注歌手主页，收藏单曲，第一时间收到新歌通知。', btn_yun: '去关注',
+      card_qq: 'QQ 音乐', card_qq_p: '在 QQ 音乐关注歌手，把歌单分享给朋友，也是支持。', btn_qq: '去 QQ 音乐',
+      card_bili: '哔哩哔哩', card_bili_p: '看 PV、调校现场、制作幕后，B 站空间第一手更新。', btn_bili: '去 B 站空间',
+      card_yt: 'YouTube', card_yt_p: '订阅频道，新歌 MV 与制作花絮第一时间看到。', btn_yt: '去 YouTube',
+      card_sp: 'Spotify', card_sp_p: '在 Spotify 关注歌手，把喜欢的曲子加进歌单。', btn_sp: '去 Spotify',
+      card_am: 'Apple Music', card_am_p: '在 Apple Music 关注歌手，随时离线收听。', btn_am: '去 Apple Music',
+      card_mail: '合作联系', card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。', btn_mail: '发邮件',
+      contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建',
+      modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
+      preview_tag: '副歌试听 30 秒', preview_full: '完整版',
+    },
+    'zh-Hant': {
+      logo: '林竹海寒', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
+      hero_tag: '最新合作曲《餘暉》· Umisamu & 洛天依', hero_title: '把程式碼寫成旋律<br /><span class="grad">讓虛擬歌手開口</span>',
+      hero_desc: '00後VOCALOID製作人 / 唱作人。作曲、作詞、編曲、製作全包，合作過洛天依與初音ミク。風格在流行、電子與古風意象之間游走。',
+      hero_btn1: '▶ 去網易雲聽', hero_btn2: 'B站看現場', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作',
+      sec_releases: '最新發行', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
+      track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象', track2_note: '洛天依 & Umisamu · BPM 103', track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
+      avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
+      about_title: '關於 林竹海寒', about_p1: '00後VOCALOID製作人、歌手。作曲、作詞、編曲、製作全流程一人包辦，合作藝人包括洛天依與初音ミク。作品以流行旋律為底，常融入電子質感與古風意象。',
+      about_p2: '代表作《餘暉》《冰繼》《ぜったいレイド（絕對零度）》。其中《餘暉》與洛天依合作，《冰繼》同樣由洛天依演唱、Umisamu擔任作曲/作詞/製作，《絕對零度》則與くれぴい、初音ミク合作，是一首日語電子曲。',
+      tag1: '流行', tag2: '電子', tag3: '古風意象', tag4: '詞曲編曲', tag5: '製作人', sec_support: '支持 Umisamu',
+      card_yun: '網易雲音樂', card_yun_p: '關注歌手主頁，收藏單曲，第一時間收到新歌通知。', btn_yun: '去關注',
+      card_qq: 'QQ 音樂', card_qq_p: '在 QQ 音樂關注歌手，把歌單分享給朋友，也是支持。', btn_qq: '去 QQ 音樂',
+      card_bili: '嗶哩嗶哩', card_bili_p: '看 PV、調校現場、製作幕後，B 站空間第一手更新。', btn_bili: '去 B 站空間',
+      card_yt: 'YouTube', card_yt_p: '訂閱頻道，新歌 MV 與製作花絮第一時間看到。', btn_yt: '去 YouTube',
+      card_sp: 'Spotify', card_sp_p: '在 Spotify 關注歌手，把喜歡的曲子加進歌單。', btn_sp: '去 Spotify',
+      card_am: 'Apple Music', card_am_p: '在 Apple Music 關注歌手，隨時離線收聽。', btn_am: '去 Apple Music',
+      card_mail: '合作聯繫', card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。', btn_mail: '寄信',
+      contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置',
+      modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
+      preview_tag: '副歌試聽 30 秒', preview_full: '完整版',
+    },
+    en: {
+      logo: 'Umisamu<span>.</span>Music', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
+      hero_tag: 'Latest Collab: Afterglow · Umisamu & Luo Tianyi', hero_title: 'Writing code into melodies<br /><span class="grad">Giving virtual singers a voice</span>',
+      hero_desc: 'Post-00s VOCALOID producer and singer-songwriter. Composing, lyric writing, arranging, and producing all in one. Collaborated with Luo Tianyi and Hatsune Miku. A style wandering between pop, electronic, and ancient imagery.',
+      hero_btn1: '▶ Listen on NetEase', hero_btn2: 'Watch on Bilibili', meta1: 'Songs Written', meta2: 'Collaborators', meta3: 'All-in-one Production',
+      sec_releases: 'Latest Releases', sec_more: 'View All Works →', sec_tracks: 'Selected Tracks', sec_links: 'Full Playlist →',
+      track1_note: 'Umisamu & Luo Tianyi · Pop / Ancient Vibe', track2_note: 'Luo Tianyi & Umisamu · BPM 103', track3_note: 'Umisamu & Kurepii & Hatsune Miku · J-Pop / Electronic',
+      avatar_fallback: 'Umisamu<br />VOCALOID Producer / Singer<br /><br />Put avatar.jpg here',
+      about_title: 'About Umisamu', about_p1: 'Post-00s VOCALOID producer and singer. Fully handles composition, lyrics, arrangement, and production. Collaborates include Luo Tianyi and Hatsune Miku. Blends pop melodies with electronic textures and ancient imagery.',
+      about_p2: 'Representative works include "Afterglow", "Ice Succession", and "Zettai Raid (Absolute Zero)". "Afterglow" and "Ice Succession" feature Luo Tianyi with Umisamu on composition and lyrics. "Absolute Zero" is a Japanese electronic track co-created with Kurepii and Hatsune Miku.',
+      tag1: 'Pop', tag2: 'Electronic', tag3: 'Ancient Vibe', tag4: 'Composition', tag5: 'Producer', sec_support: 'Support Umisamu',
+      card_yun: 'NetEase Music', card_yun_p: 'Follow the artist page and save tracks to get notified of new releases.', btn_yun: 'Follow',
+      card_qq: 'QQ Music', card_qq_p: 'Follow on QQ Music and share playlists with friends.', btn_qq: 'Go to QQ Music',
+      card_bili: 'Bilibili', card_bili_p: 'Watch PVs, tuning sessions, and behind-the-scenes on Bilibili.', btn_bili: 'Visit Bilibili',
+      card_yt: 'YouTube', card_yt_p: 'Subscribe for new MVs and behind-the-scenes clips.', btn_yt: 'Open YouTube',
+      card_sp: 'Spotify', card_sp_p: 'Follow on Spotify and add the tracks to your playlists.', btn_sp: 'Open Spotify',
+      card_am: 'Apple Music', card_am_p: 'Follow on Apple Music and listen offline anytime.', btn_am: 'Open Apple Music',
+      card_mail: 'Business Inquiries', card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.', btn_mail: 'Email Me',
+      contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Built with DeepSeek',
+      modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
+      preview_tag: '30s chorus preview', preview_full: 'Full version',
+    },
+    ja: {
+      logo: 'うみさむ', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
+      hero_tag: '最新コラボ曲「残照」· Umisamu & 洛天依', hero_title: 'コードを旋律に変え<br /><span class="grad">バーチャルシンガーに歌わせる</span>',
+      hero_desc: '00年代生まれのVOCALOIDプロデューサー、シンガーソングライター。作詞・作曲・編曲・制作を一人で手掛け、洛天依（ルォ・テンイ）や初音ミクとのコラボ経験を持つ。ポップス、エレクトロニカ、古風なイメージが交錯するスタイル。',
+      hero_btn1: '▶ NetEaseで聴く', hero_btn2: 'Bilibiliで見る', meta1: '制作楽曲', meta2: 'コラボ', meta3: 'ワンストップ制作',
+      sec_releases: '最新リリース', sec_more: '全作品を見る →', sec_tracks: '選りすぐりの楽曲', sec_links: '全プレイリスト →',
+      track1_note: 'Umisamu & 洛天依 · ポップ / 古風', track2_note: '洛天依 & Umisamu · BPM 103', track3_note: 'Umisamu & くれぴい & 初音ミク · J-POP / エレクトロ',
+      avatar_fallback: 'Umisamu<br />VOCALOIDプロデューサー / シンガー<br /><br />avatar.jpgを配置',
+      about_title: 'うみさむ について', about_p1: '00年代生まれのVOCALOIDプロデューサー、シンガー。作詞・作曲・編曲・制作の全工程を一人で担当。洛天依や初音ミクとのコラボ実績を持つ。ポップな旋律をベースに、エレクトロニックな質感と古風な世界観を融合させる。',
+      about_p2: '代表作に「余晖（残照）」「冰继（氷の継承）」「ぜったいレイド（絶対零度）」。『残照』と『氷の継承』は洛天依が歌唱し、Umisamuが作詞・作曲・制作を担当。『絶対零度』はくれぴい、初音ミクとの共作による日本語エレクトロ曲。',
+      tag1: 'ポップ', tag2: 'エレクトロ', tag3: '古風', tag4: '作編曲', tag5: 'プロデューサー', sec_support: 'Umisamuを応援する',
+      card_yun: 'NetEase Music', card_yun_p: 'アーティストページをフォローして、新曲の通知を受け取ろう。', btn_yun: 'フォローする',
+      card_qq: 'QQ Music', card_qq_p: 'QQ Musicでフォローし、プレイリストを友達にシェアしよう。', btn_qq: 'QQ Musicへ',
+      card_bili: 'Bilibili', card_bili_p: 'PV、調声風景、制作の裏側をBilibiliで公開中。', btn_bili: 'Bilibiliへ',
+      card_yt: 'YouTube', card_yt_p: 'チャンネル登録で新曲MVとメイキングをチェック。', btn_yt: 'YouTubeへ',
+      card_sp: 'Spotify', card_sp_p: 'Spotifyでフォローして、好きな曲をプレイリストに。', btn_sp: 'Spotifyへ',
+      card_am: 'Apple Music', card_am_p: 'Apple Musicでフォローして、オフラインでも聴けます。', btn_am: 'Apple Musicへ',
+      card_mail: 'お問い合わせ', card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。', btn_mail: 'メールを送る',
+      contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'DeepSeek で構築',
+      modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
+      preview_tag: 'サビ30秒試聴', preview_full: 'フル尺',
+    }
+  };
+
+  let currentLang = 'zh';
+  const LANG_STORE_KEY = 'umisamu-lang';
+
+  function readSavedLang() {
+    try { return localStorage.getItem(LANG_STORE_KEY); } catch (e) { return null; }
+  }
+  function saveLang(lang) {
+    try { localStorage.setItem(LANG_STORE_KEY, lang); } catch (e) {}
+  }
+
+  const LANG_PATH = { zh: '/', 'zh-Hant': '/zh-hant/', en: '/en/', ja: '/ja/' };
+
+  // 由地址决定语言：/en/ /ja/ /zh-hant/；根目录不强制，交给记忆和浏览器语言
+  function pathLang() {
+    const p = location.pathname.toLowerCase();
+    if (p.indexOf('/en/') === 0) return 'en';
+    if (p.indexOf('/ja/') === 0) return 'ja';
+    if (p.indexOf('/zh-hant/') === 0) return 'zh-Hant';
+    return null;
+  }
+
+  // 把地址切到当前语言，方便直接复制分享
+  function syncPath(lang) {
+    const target = LANG_PATH[lang] || '/';
+    if (location.pathname !== target) {
+      try { history.replaceState(null, '', target + (location.hash || '')); } catch (e) {}
+    }
+  }
+
+  // 浏览器语言猜一个：zh-TW/HK/MO/Hant → 繁；zh / zh-CN / zh-SG → 简；ja → 日；en → EN
+  function detectLang() {
+    const fromPath = pathLang();
+    if (fromPath) return fromPath;
+    const saved = readSavedLang();
+    if (saved && i18n[saved]) return saved;
+    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (let i = 0; i < list.length; i++) {
+      const l = String(list[i] || '').toLowerCase();
+      if (!l) continue;
+      if (/^zh-(hant|tw|hk|mo)/.test(l)) return 'zh-Hant';
+      if (/^zh-(hans|cn|sg|my)/.test(l) || l === 'zh') return 'zh';
+      if (/^ja/.test(l)) return 'ja';
+      if (/^en/.test(l)) return 'en';
+    }
+    return 'zh';
+  }
+
+  const LANG_LABEL = { zh: '中', 'zh-Hant': '繁', en: 'EN', ja: '日' };
+  const ARTIST_NAME = { zh: '林竹海寒', 'zh-Hant': '林竹海寒', ja: 'うみさむ', en: 'Umisamu' };
+  const nameOriginals = new WeakMap();
+
+  // 把页面里的英文艺名换成当前语言的名字；英文版保持 Umisamu
+  function applyArtistName() {
+    const target = ARTIST_NAME[currentLang] || 'Umisamu';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      let orig = nameOriginals.get(node);
+      if (orig === undefined) { orig = node.nodeValue || ''; nameOriginals.set(node, orig); }
+      const out = target === 'Umisamu' ? orig : orig.split('Umisamu').join(target);
+      if (node.nodeValue !== out) node.nodeValue = out;
+    }
+  }
+
+  // 分语言的标题 / 分享卡片 / 图片替代文本
+  const SEO = {
+    zh: {
+      title: '林竹海寒 | VOCALOID 制作人',
+      desc: '林竹海寒 — 00后VOCALOID制作人、唱作人。作词/作曲/编曲/制作全流程。合作艺人：洛天依、初音ミク。',
+      short: '00后VOCALOID制作人/唱作人。合作：洛天依、初音ミク。',
+      imgAlt: '林竹海寒《余晖》封面',
+      site: '林竹海寒',
+      avatar: '林竹海寒的个人照片'
+    },
+    'zh-Hant': {
+      title: '林竹海寒 | VOCALOID 製作人',
+      desc: '林竹海寒 — 00後VOCALOID製作人、唱作人。作詞/作曲/編曲/製作全流程。合作藝人：洛天依、初音ミク。',
+      short: '00後VOCALOID製作人/唱作人。合作：洛天依、初音ミク。',
+      imgAlt: '林竹海寒《餘暉》封面',
+      site: '林竹海寒',
+      avatar: '林竹海寒的個人照片'
+    },
+    en: {
+      title: 'Umisamu | VOCALOID Producer',
+      desc: 'Umisamu — 2000s-born VOCALOID producer and singer-songwriter. Writes, composes, arranges and produces in-house. Collaborations: Luo Tianyi, Hatsune Miku.',
+      short: 'VOCALOID producer / singer-songwriter. Collabs: Luo Tianyi, Hatsune Miku.',
+      imgAlt: 'Umisamu — Afterglow cover',
+      site: 'Umisamu',
+      avatar: 'Umisamu portrait'
+    },
+    ja: {
+      title: 'うみさむ | VOCALOIDプロデューサー',
+      desc: 'うみさむ — 00年代生まれのVOCALOIDプロデューサー、シンガー。作詞・作曲・編曲・制作を一手に担当。コラボ：洛天依、初音ミク。',
+      short: 'VOCALOIDプロデューサー／シンガー。コラボ：洛天依、初音ミク。',
+      imgAlt: 'うみさむ「残照」ジャケット',
+      site: 'うみさむ',
+      avatar: 'うみさむの写真'
+    }
+  };
+
+  function setMeta(attr, name, value) {
+    const el = document.querySelector('meta[' + attr + '="' + name + '"]');
+    if (el) el.setAttribute('content', value);
+  }
+
+  function applySEO(lang) {
+    const s = SEO[lang] || SEO.zh;
+    document.title = s.title;
+    setMeta('name', 'description', s.desc);
+    setMeta('property', 'og:title', s.title);
+    setMeta('property', 'og:description', s.desc);
+    setMeta('property', 'og:site_name', s.site);
+    setMeta('property', 'og:image:alt', s.imgAlt);
+    setMeta('name', 'twitter:title', s.title);
+    setMeta('name', 'twitter:description', s.short);
+    const avatar = document.querySelector('.portrait img');
+    if (avatar) avatar.alt = s.avatar;
+  }
+
+  function applyLang(lang, btn) {
+    if (!i18n[lang]) return;
+    currentLang = lang;
+    const target = btn || document.querySelector('.lang-item[data-lang="' + lang + '"]');
+    document.querySelectorAll('.lang-item').forEach(b => b.classList.toggle('active', b === target));
+    const dict = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    applySEO(lang);
+    const cur = document.getElementById('langCurrent');
+    if (cur) cur.textContent = LANG_LABEL[lang] || '中';
+    applyArtistName();
+    syncPath(lang);
+  }
+
+  function closeLangMenu() {
+    const menu = document.getElementById('langMenu');
+    const toggle = document.getElementById('langToggle');
+    if (menu) menu.classList.remove('on');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  // 点按钮切换：切语言并记住这次的选择
+  function setLang(lang, btn) {
+    applyLang(lang, btn);
+    saveLang(lang);
+    closeLangMenu();
+  }
+
+  (function initLangMenu() {
+    const toggle = document.getElementById('langToggle');
+    const menu = document.getElementById('langMenu');
+    if (!toggle || !menu) return;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle('on');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', closeLangMenu);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const modal = document.getElementById('allWorksModal');
+  function openModal(){ modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal(){ modal.classList.remove('active'); document.body.style.overflow = ''; }
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), 4000); }
+
+  // ================= 终极原生音频播放逻辑 =================
+  const audio = document.getElementById('audio');
+  const playerContainer = document.getElementById('playerContainer');
+  const pTitle = document.getElementById('pTitle');
+  const pState = document.getElementById('pState');
+  const pPlay = document.getElementById('pPlay');
+  const pCover = document.getElementById('pCover');
+  const pWave = document.getElementById('pWave');
+  const wctx = pWave.getContext('2d');
+  const pProgress = document.getElementById('pProgress');
+  const pProgressFill = document.getElementById('pProgressFill');
+
+  // 波形数据：每首 64 段 RMS 包络（0-1），由 30 秒片段实际计算
+  const WAVE = {"yuhui":[0.71,0.67,0.9,0.72,0.82,0.99,0.93,0.78,0.94,0.69,0.76,0.92,0.9,0.86,0.96,0.76,0.83,0.99,0.94,0.77,0.95,0.76,0.76,0.94,0.91,0.87,0.98,0.79,0.88,1.0,0.96,0.8,0.96,0.72,0.78,0.93,0.9,0.83,0.96,0.76,0.85,0.98,0.95,0.83,0.98,0.75,0.75,0.9,0.87,0.68,0.7,0.66,0.62,0.27,0.66,0.45,0.58,0.64,0.62,0.18,0.66,0.67,0.88,0.76],"bingji":[0.2,0.18,0.86,0.71,1.0,0.96,0.95,0.93,0.87,0.87,0.96,0.95,0.9,0.96,0.74,0.96,0.95,0.89,0.96,0.74,0.94,0.93,0.93,0.97,0.84,0.87,0.99,0.93,0.95,0.9,0.85,0.95,0.9,0.94,0.96,0.75,0.95,0.89,0.92,0.95,0.85,0.89,0.89,0.93,0.93,0.89,0.79,0.88,0.97,0.99,0.99,0.72,0.87,0.94,0.96,0.93,0.86,0.77,0.91,0.98,0.97,0.94,0.63,0.96],"zero":[0.86,0.89,0.85,0.98,0.95,0.96,0.91,0.86,0.87,0.92,0.9,0.93,0.96,0.94,0.88,0.91,0.86,0.95,0.94,0.95,0.92,0.92,0.91,0.91,0.9,0.86,0.89,0.91,0.87,0.92,0.83,0.91,0.92,0.92,0.9,0.93,0.92,0.93,0.92,0.94,0.92,0.9,0.87,0.92,0.91,0.89,0.92,0.94,0.94,0.86,0.91,0.88,0.92,1.0,0.99,0.91,0.72,0.51,0.54,0.24,0.27,0.54,0.49,0.18]};
+  let waveSong = 'yuhui';
+
+  // ===== 实时频谱可视化：Web Audio AnalyserNode 驱动 =====
+  const VIS_BARS = 56;
+  const visVals = new Float32Array(VIS_BARS);
+  let actx = null, graphCtx = null, analyser = null, freqData = null, visRAF = 0, gainNode = null;
+  const FADE_SEC = 1.8;
+  let waveAccent = '#2dd4bf', colorStamp = 0;
+
+  function attachGraph(ctx) {
+    if (actx) return;
+    try {
+      const srcNode = ctx.createMediaElementSource(audio);
+      const an = ctx.createAnalyser();
+      an.fftSize = 256;
+      an.smoothingTimeConstant = 0.78;
+      const gn = ctx.createGain();
+      // 增益在分析器前面：渐弱时频谱也跟着收下去，声音和画面一致
+      srcNode.connect(gn);
+      gn.connect(an);
+      an.connect(ctx.destination);
+      analyser = an;
+      gainNode = gn;
+      freqData = new Uint8Array(an.frequencyBinCount);
+      actx = ctx;
+      graphCtx = null;
+    } catch (e) {
+      console.warn('可视化接入失败，保留静态波形', e);
+      try { ctx.close(); } catch (e2) {}
+      if (graphCtx === ctx) graphCtx = null;
+      analyser = null; freqData = null; gainNode = null;
+    }
+  }
+
+  function ensureAudioGraph() {
+    if (actx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!graphCtx) {
+      try { graphCtx = new AC(); } catch (e) { return false; }
+    }
+    const ctx = graphCtx;
+    if (ctx.state === 'running') { attachGraph(ctx); return !!actx; }
+    // 起不来就立刻关掉，别挂着一个 suspended 的上下文拖住播放
+    ctx.resume().then(() => {
+      if (ctx.state === 'running') attachGraph(ctx);
+      else { try { ctx.close(); } catch (e) {} if (graphCtx === ctx) graphCtx = null; }
+    }).catch(() => {
+      try { ctx.close(); } catch (e) {}
+      if (graphCtx === ctx) graphCtx = null;
+    });
+    return false;
+  }
+
+  function drawWave() {
+    const w = pWave.clientWidth, h = pWave.clientHeight;
+    if (!w || !h) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (pWave.width !== cw || pWave.height !== ch) { pWave.width = cw; pWave.height = ch; }
+    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wctx.clearRect(0, 0, w, h);
+
+    const live = !!(analyser && !audio.paused && !audio.ended);
+    if (live) analyser.getByteFrequencyData(freqData);
+
+    const peaks = WAVE[waveSong] || [];
+    const n = VIS_BARS, padX = 14;
+    const gap = w > 420 ? 3 : 2;
+    const innerW = Math.max(1, w - padX * 2);
+    const bw = Math.max(1, (innerW - gap * (n - 1)) / n);
+    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (now - colorStamp > 800) {
+      const css = getComputedStyle(document.documentElement);
+      waveAccent = css.getPropertyValue('--accent').trim() || '#2dd4bf';
+      colorStamp = now;
+    }
+    const accent = waveAccent;
+    for (let i = 0; i < n; i++) {
+      let target;
+      if (live) {
+        // 低频到高频做对数映射，低频段占更多格子
+        const idx = Math.min(freqData.length - 1, Math.floor(Math.pow(i / n, 1.55) * freqData.length * 0.62) + 1);
+        // 110~255 这段才是音乐的实际动态范围，先减掉底噪再归一
+        const raw = freqData[idx] / 255;
+        const norm = Math.min(1, Math.max(0, (raw - 0.43) / 0.57));
+        target = Math.pow(norm, 0.9) * (0.9 + 0.45 * (i / n));
+      } else if (peaks.length) {
+        target = peaks[Math.min(peaks.length - 1, Math.floor(i / n * peaks.length))] * 0.9;
+      } else {
+        target = 0.15;
+      }
+      // 起得快、落得慢，看起来更像音频表
+      const ease = target > visVals[i] ? 0.45 : 0.12;
+      visVals[i] += (target - visVals[i]) * ease;
+      const v = Math.max(0, Math.min(1, visVals[i]));
+      const bh = Math.max(2, v * (h - 8));
+      const x = padX + i * (bw + gap), y = (h - bh) / 2;
+      wctx.globalAlpha = 0.35 + 0.65 * v;
+      wctx.fillStyle = accent;
+      wctx.beginPath();
+      if (wctx.roundRect) { wctx.roundRect(x, y, bw, bh, bw / 2); } else { wctx.rect(x, y, bw, bh); }
+      wctx.fill();
+    }
+    wctx.globalAlpha = 1;
+  }
+
+  // 最后 1.8 秒线性渐弱到静音
+  function applyFade() {
+    if (!gainNode || !actx) return;
+    const dur = audio.duration;
+    if (!dur || !isFinite(dur)) return;
+    const remain = dur - (audio.currentTime || 0);
+    const target = remain <= FADE_SEC ? Math.max(0, remain / FADE_SEC) : 1;
+    gainNode.gain.setTargetAtTime(target, actx.currentTime, 0.05);
+  }
+
+  function visLoop() {
+    applyFade();
+    drawWave();
+    visRAF = (audio.paused || audio.ended) ? 0 : requestAnimationFrame(visLoop);
+  }
+  function startVis() {
+    ensureAudioGraph();
+    if (!visRAF) visRAF = requestAnimationFrame(visLoop);
+  }
+  audio.addEventListener('play', startVis);
+  audio.addEventListener('pause', () => {
+    if (visRAF) { cancelAnimationFrame(visRAF); visRAF = 0; }
+    drawWave();
+  });
+  audio.addEventListener('seeked', applyFade);
+
+  // ===== 进度条：与频谱分开，独立一条 =====
+  function updateProgress() {
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : 0;
+    const ratio = dur ? Math.min(1, (audio.currentTime || 0) / dur) : 0;
+    pProgressFill.style.width = (ratio * 100) + '%';
+    pProgress.setAttribute('aria-valuenow', Math.round(ratio * 100));
+  }
+
+  function seekFromEvent(e) {
+    const r = pProgress.getBoundingClientRect();
+    const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+    const ratio = Math.min(1, Math.max(0, (pt.clientX - r.left) / Math.max(1, r.width)));
+    if (audio.duration && isFinite(audio.duration)) { audio.currentTime = ratio * audio.duration; updateProgress(); }
+  }
+
+  pProgress.addEventListener('click', seekFromEvent);
+  pProgress.addEventListener('touchstart', seekFromEvent, { passive: true });
+  audio.addEventListener('loadedmetadata', updateProgress);
+  window.addEventListener('resize', drawWave);
+  
+  const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+  // 网易云音频接口（无需 iframe，绕过安全策略）
+  const songDB = {
+    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3?v=3', title: '余晖', cover: 'cover1.jpg' }, 
+    'bingji': { id: '3321646501', src: 'audio/bingji.mp3?v=3', title: '冰继', cover: 'cover2.jpg' }, 
+    'zero': { id: '3425565619', src: 'audio/zero.mp3?v=3', title: 'ぜったいレイド（绝对零度）', cover: 'cover3.jpg' } 
+  };
+
+  function playTrack(songKey) {
+    const song = songDB[songKey];
+    if (!song || !song.src) {
+      toast(currentLang === 'zh' ? '这首暂无外链配置' : currentLang === 'zh-Hant' ? '這首暫無外鏈設定' : 'No embed link');
+      return;
+    }
+
+    // 直接使用网易云音频流直链
+    // 本地托管，不依赖网易云直链（防盗链/限流都不影响）
+    audio.src = song.src;
+    pTitle.textContent = song.title;
+    waveSong = songKey;
+    if (song.cover) {
+      pCover.src = song.cover;
+      pCover.classList.add('on');
+    } else {
+      pCover.classList.remove('on');
+      pCover.removeAttribute('src');
+    }
+    
+    for (let i = 0; i < VIS_BARS; i++) visVals[i] = 0;
+    playerContainer.classList.add('on');
+    pProgressFill.style.width = '0%';
+    requestAnimationFrame(drawWave);
+    
+    audio.play().then(() => {
+      pPlay.innerHTML = ICON_PAUSE;
+      pState.textContent = 'Playing...';
+    }).catch((err) => {
+      console.error("播放失败", err);
+      pState.textContent = '加载失败';
+      pPlay.innerHTML = ICON_PLAY;
+    });
+  }
+
+  // 绑定按钮事件
+  document.querySelectorAll('.play-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playTrack(btn.dataset.song);
+    });
+  });
+
+  function playFromModal(songKey) {
+    closeModal();
+    playTrack(songKey);
+  }
+
+  // 控制条逻辑
+  pPlay.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => {
+        pPlay.innerHTML = ICON_PAUSE;
+        pState.textContent = 'Playing...';
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      pPlay.innerHTML = ICON_PLAY;
+      pState.textContent = 'Paused';
+    }
+  });
+
+  document.getElementById('pClose').addEventListener('click', () => {
+    playerContainer.classList.remove('on');
+    audio.pause();
+    pPlay.innerHTML = ICON_PLAY;
+  });
+
+  // 进度：波形负责动，进度条负责走
+  audio.addEventListener('timeupdate', drawWave);
+
+  audio.addEventListener('ended', () => {
+    pPlay.innerHTML = ICON_PLAY;
+    pState.textContent = currentLang === 'zh' ? '试听结束' : currentLang === 'zh-Hant' ? '試聽結束' : currentLang === 'en' ? 'Preview ended' : '試聴終了';
+    drawWave();
+    updateProgress();
+  });
+  // ================= 实时歌词 =================
+  let lyricDB = null;
+  let lyricNodes = [];
+  let activeLyric = -1;
+
+  function lyricLabel(){
+    return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : currentLang === "zh" ? "歌词" : "歌詞";
+  }
+
+  async function ensureLyrics(){
+    if (lyricDB) return lyricDB;
+    try {
+      const res = await fetch("lyrics.json", { cache: "no-cache" });
+      lyricDB = res.ok ? await res.json() : {};
+    } catch (e) {
+      lyricDB = {};
+    }
+    return lyricDB;
+  }
+
+  async function setLyrics(key, title){
+    const body = document.getElementById("lyricsBody");
+    document.getElementById("lyricsTitle").textContent = title + " · " + lyricLabel();
+    body.innerHTML = "";
+    lyricNodes = [];
+    activeLyric = -1;
+    const db = await ensureLyrics();
+    (db[key] || []).forEach(([t, text]) => {
+      const line = document.createElement("div");
+      line.className = "lyric-line";
+      line.textContent = text;
+      line.dataset.t = t;
+      line.addEventListener("click", () => {
+        audio.currentTime = t;
+        if (audio.paused) audio.play().catch(() => {});
+      });
+      body.appendChild(line);
+      lyricNodes.push(line);
+    });
+    body.scrollTop = 0;
+  }
+
+  function syncLyrics(){
+    if (!lyricNodes.length) return;
+    const now = audio.currentTime;
+    let idx = -1;
+    for (let i = 0; i < lyricNodes.length; i++) {
+      if (parseFloat(lyricNodes[i].dataset.t) <= now + 0.15) idx = i; else break;
+    }
+    if (idx === activeLyric) return;
+    if (lyricNodes[activeLyric]) lyricNodes[activeLyric].classList.remove("active");
+    activeLyric = idx;
+    const line = lyricNodes[idx];
+    if (!line) return;
+    line.classList.add("active");
+    const layer = document.getElementById("lyricsLayer");
+    if (layer.classList.contains("on")) {
+      const body = document.getElementById("lyricsBody");
+      body.scrollTo({ top: line.offsetTop - body.clientHeight / 2 + line.clientHeight / 2, behavior: "smooth" });
+    }
+  }
+
+  const _playTrack = playTrack;
+  playTrack = function(key){
+    _playTrack(key);
+    const song = songDB[key];
+    if (song) setLyrics(key, song.title);
+  };
+
+  document.getElementById("pLyric").addEventListener("click", () => {
+    const layer = document.getElementById("lyricsLayer");
+    if (!lyricNodes.length) { toast(currentLang === "en" ? "No lyrics for this track" : currentLang === "zh-Hant" ? "這首歌暫無歌詞" : "这首歌暂无歌词"); return; }
+    layer.classList.toggle("on");
+    if (layer.classList.contains("on")) syncLyrics();
+  });
+  document.getElementById("lyricsClose").addEventListener("click", () => {
+    document.getElementById("lyricsLayer").classList.remove("on");
+  });
+  audio.addEventListener("timeupdate", syncLyrics);
+  // ================= 平台图标 =================
+  (function decoratePlatforms(){
+    const map = [
+      { re: /163cn\.tv|music\.163\.com/, cls: 'pi-yun' },
+      { re: /y\.qq\.com/, cls: 'pi-qq' },
+      { re: /bili2233\.cn|bilibili\.com/, cls: 'pi-bili' },
+      { re: /youtube\.com|youtu\.be/, cls: 'pi-yt' },
+      { re: /open\.spotify\.com/, cls: 'pi-sp' },
+      { re: /music\.apple\.com/, cls: 'pi-am' }
+    ];
+    const dots = { 'dot-yun': 'pi-yun', 'dot-qq': 'pi-qq', 'dot-bili': 'pi-bili', 'dot-yt': 'pi-yt', 'dot-sp': 'pi-sp', 'dot-am': 'pi-am', 'dot-mail': 'pi-mail' };
+    const icon = (cls) => {
+      const s = document.createElement('span');
+      s.className = 'pi ' + cls;
+      s.setAttribute('aria-hidden', 'true');
+      return s;
+    };
+    document.querySelectorAll('a[href]').forEach(a => {
+      if (a.querySelector('.pi')) return;
+      const href = a.getAttribute('href') || '';
+      const hit = map.find(m => m.re.test(href));
+      if (hit) a.prepend(icon(hit.cls));
+    });
+    document.querySelectorAll('i[class^="dot-"]').forEach(dot => {
+      const cls = dots[dot.className.trim()];
+      if (cls) dot.replaceWith(icon(cls));
+    });
+  })();
+
+  // 首屏语言：上次的选择 > 浏览器语言 > 简体
+  applyLang(detectLang());
+</script>
+</body>
+</html>
