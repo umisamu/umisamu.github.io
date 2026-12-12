@@ -84,6 +84,9 @@
   .release-body h3{font-size:16px;font-weight:700}
   .release-body .meta{font-size:12px;color:var(--muted);margin-top:5px}
   .platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .embed{margin-top:14px}
+  .embed-label{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+  .embed iframe{display:block;width:100%;max-width:400px;border:0;border-radius:12px;background:#0d1420;overflow:hidden}
   .platforms a{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s}
   .platforms a:hover{color:var(--accent);border-color:var(--accent)}
   .platforms a.yun{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
@@ -297,6 +300,10 @@
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
             </div>
+            <div class="embed">
+              <div class="embed-label">网易云试听</div>
+              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" src="https://music.163.com/outchain/player?type=2&amp;id=3425565619&amp;auto=0&amp;height=66" loading="lazy"></iframe>
+            </div>
           </div>
         </article>
       </div>
@@ -505,7 +512,6 @@
       card_mail: '合作联系', card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。', btn_mail: '发邮件',
       contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本页面由本鱼手搓 · 建议放 GitHub Pages / Vercel / Netlify',
       modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
-      player_hint: '因网易云防盗链限制，音频加载失败。请点击右侧“网易云”图标前往网页收听！'
     },
     en: {
       logo: 'Umisamu<span>.</span>Music', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
@@ -524,7 +530,6 @@
       card_mail: 'Business Inquiries', card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.', btn_mail: 'Email Me',
       contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Crafted by Umisamu · Host on GitHub Pages / Vercel / Netlify',
       modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
-      player_hint: 'Audio failed to load due to anti-leech. Please click NetEase link to listen.'
     },
     ja: {
       logo: '林竹海寒<span>.</span>Umisamu', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
@@ -543,7 +548,6 @@
       card_mail: 'お問い合わせ', card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。', btn_mail: 'メールを送る',
       contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'Crafted by Umisamu · GitHub Pages / Vercel / Netlify推奨',
       modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
-      player_hint: '外部リンク制限により再生できません。NetEaseのリンクから直接お聞きください。'
     }
   };
 
@@ -618,7 +622,6 @@
       console.error("播放失败", err);
       pState.textContent = '加载失败';
       pPlay.innerHTML = ICON_PLAY;
-      toast(i18n[currentLang].player_hint);
     });
   }
 
@@ -640,7 +643,7 @@
       audio.play().then(() => {
         pPlay.innerHTML = ICON_PAUSE;
         pState.textContent = 'Playing...';
-      }).catch(() => toast(i18n[currentLang].player_hint));
+      }).catch(() => {});
     } else {
       audio.pause();
       pPlay.innerHTML = ICON_PLAY;
