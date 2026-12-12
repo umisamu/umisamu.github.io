@@ -1108,6 +1108,7 @@
   // 分语言的标题 / 分享卡片 / 图片替代文本
   const SEO = {
     zh: {
+      pageTitle: '林竹海寒 | 主页',
       title: '林竹海寒 | VOCALOID 制作人',
       desc: '林竹海寒 — 00后VOCALOID制作人、唱作人。作曲/编曲/制作全流程。合作艺人：洛天依、初音ミク。',
       short: '00后VOCALOID制作人/唱作人。合作：洛天依、初音ミク。',
@@ -1116,6 +1117,7 @@
       avatar: '林竹海寒的个人照片'
     },
     'zh-Hant': {
+      pageTitle: '林竹海寒 | 首頁',
       title: '林竹海寒 | VOCALOID 製作人',
       desc: '林竹海寒 — 00後VOCALOID製作人、唱作人。作曲/編曲/製作全流程。合作藝人：洛天依、初音ミク。',
       short: '00後VOCALOID製作人/唱作人。合作：洛天依、初音ミク。',
@@ -1124,6 +1126,7 @@
       avatar: '林竹海寒的個人照片'
     },
     en: {
+      pageTitle: 'Umisamu | Home',
       title: 'Umisamu | VOCALOID Producer',
       desc: 'Umisamu — 2000s-born VOCALOID producer and singer-songwriter. Composes, arranges and produces in-house. Collaborations: Luo Tianyi, Hatsune Miku.',
       short: 'VOCALOID producer / singer-songwriter. Collabs: Luo Tianyi, Hatsune Miku.',
@@ -1132,6 +1135,7 @@
       avatar: 'Umisamu portrait'
     },
     ja: {
+      pageTitle: 'うみさむ | ホーム',
       title: 'うみさむ | VOCALOIDプロデューサー',
       desc: 'うみさむ — 00年代生まれのVOCALOIDプロデューサー、シンガー。作曲・編曲・制作を一手に担当。コラボ：洛天依、初音ミク。',
       short: 'VOCALOIDプロデューサー／シンガー。コラボ：洛天依、初音ミク。',
@@ -1148,7 +1152,7 @@
 
   function applySEO(lang) {
     const s = SEO[lang] || SEO.zh;
-    document.title = s.title;
+    document.title = s.pageTitle || s.title;
     setMeta('name', 'description', s.desc);
     setMeta('property', 'og:title', s.title);
     setMeta('property', 'og:description', s.desc);
