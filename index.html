@@ -377,6 +377,18 @@
 
   @keyframes btnBounce{0%{transform:scale(.955)}55%{transform:scale(1.018)}100%{transform:scale(1)}}
   .btn-bounce{animation:btnBounce .36s cubic-bezier(.2,.8,.2,1)}
+
+  /* BACK TO TOP */
+  .back-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);color:var(--muted);box-shadow:0 12px 32px -14px rgba(0,0,0,.65);
+    transition:bottom .38s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s,transform .2s,background .2s}
+  .back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .back-top:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  .back-top:active{transform:scale(.94)}
+  .back-top.lift{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html[data-theme="light"] .back-top{background:rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -841,6 +853,10 @@
 <!-- 真正的 Audio 标签 -->
 <audio id="audio" preload="none"></audio>
 <div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 
 <script>
   // 语言字典保持不变
@@ -1194,6 +1210,28 @@
 
     window.__syncDiscoFold = sync;
     sync();
+  })();
+
+
+  // ---- 回到顶部 ----
+  (function initBackTop() {
+    var btn = document.getElementById('backTop');
+    var player = document.getElementById('playerContainer');
+    if (!btn) return;
+    function sync() {
+      var open = !!(player && player.classList.contains('on'));
+      btn.classList.toggle('lift', open);
+      btn.setAttribute('aria-hidden', open ? 'true' : 'false');
+      btn.style.pointerEvents = open ? 'none' : '';
+      btn.style.opacity = open ? '0' : '';
+    }
+    if (player && window.MutationObserver) {
+      new MutationObserver(sync).observe(player, { attributes: true, attributeFilter: ['class'] });
+    }
+    sync();
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   })();
 
   document.getElementById('year').textContent = new Date().getFullYear();

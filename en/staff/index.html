@@ -139,6 +139,10 @@ html[data-theme="light"] .theme-toggle .i-sun{display:none}
 html[data-theme="light"] .theme-toggle .i-moon{display:block}
 html[data-theme="light"] .theme-toggle .t-light{display:none}
 html[data-theme="light"] .theme-toggle .t-dark{display:inline}
+.back-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--muted);box-shadow:0 12px 32px -14px rgba(0,0,0,.45);transition:color .2s,border-color .2s,transform .2s}
+.back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.back-top:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.back-top:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -345,5 +349,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
 </script>
+<button class="back-top" id="backTop" aria-label="back to top" title="back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 </body>
 </html>
