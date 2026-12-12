@@ -427,6 +427,12 @@
   .work-links a:hover{color:var(--accent);border-color:var(--accent)}
   .work-links .pi{width:15px;height:15px;margin-right:6px}
   html[data-theme="light"] .work-mask{background:rgba(15,23,42,.42)}
+
+  /* 平台按钮统一收进弹窗，卡面不再外露 */
+  .disco-item .disco-links{display:none}
+  .track .links{display:none}
+  .track{cursor:pointer}
+  .track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1330,18 +1336,26 @@
     var wMeta = document.getElementById('wmMeta');
     var wLinks = document.getElementById('wmLinks');
 
+    // 精选作品行没有封面图，按 data-song 映射到对应发行封面
+    var COVERS = { yuhui: '/cover1.jpg', bingji: '/cover2.jpg', zero: '/cover3.jpg', zerozh: '/cover4.jpg' };
+
     function open(item) {
-      var img = item.querySelector('.disco-cov img');
-      var b = item.querySelector('.disco-info b');
-      var sp = item.querySelector('.disco-info > span');
-      var lk = item.querySelector('.disco-links');
-      if (cover) {
-        cover.setAttribute('src', img ? (img.getAttribute('src') || '') : '');
-        cover.setAttribute('alt', img ? (img.getAttribute('alt') || '') : '');
+      var img = item.querySelector('.disco-cov img') || item.querySelector('img');
+      var nameEl = item.querySelector('.disco-info b') || item.querySelector('.name');
+      var metaEl = item.querySelector('.disco-info > span') || item.querySelector('.note');
+      var linkEl = item.querySelector('.disco-links') || item.querySelector('.links');
+      var src = img ? (img.getAttribute('src') || '') : '';
+      if (!src) {
+        var key = item.getAttribute('data-song');
+        if (key && COVERS[key]) src = COVERS[key];
       }
-      if (wTitle) wTitle.textContent = b ? b.textContent : '';
-      if (wMeta) wMeta.textContent = sp ? sp.textContent : '';
-      if (wLinks) wLinks.innerHTML = lk ? lk.innerHTML : '';
+      if (cover) {
+        cover.setAttribute('src', src);
+        cover.setAttribute('alt', (nameEl ? nameEl.textContent : '') + ' cover');
+      }
+      if (wTitle) wTitle.textContent = nameEl ? nameEl.textContent : '';
+      if (wMeta) wMeta.textContent = metaEl ? metaEl.textContent : '';
+      if (wLinks) wLinks.innerHTML = linkEl ? linkEl.innerHTML : '';
       modal.classList.add('on');
       modal.setAttribute('aria-hidden', 'false');
     }
@@ -1350,14 +1364,16 @@
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.disco-item'), function (item) {
+    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .track'), function (item) {
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
       item.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;   // 点平台按钮照常跳转
+        if (e.target.closest('a')) return;          // 平台按钮照常跳转
+        if (e.target.closest('.play-btn')) return;  // 试听按钮照常播放
         open(item);
       });
       item.addEventListener('keydown', function (e) {
+        if (e.target !== item) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
       });
     });
