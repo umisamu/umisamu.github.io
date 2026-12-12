@@ -254,6 +254,14 @@
     .lyric-line:active { color: var(--accent-2); }
     .cover .disc { background: repeating-radial-gradient(circle, #e9eef6 0 5px, #d9e1ec 5px 6px); box-shadow: 0 14px 44px rgba(15,23,42,.18); }
   }
+  /* ===== 平台图标 ===== */
+  .pi{display:inline-block;width:17px;height:17px;flex:none;vertical-align:-3px;margin-right:7px;background-color:currentColor;-webkit-mask-image:var(--i);mask-image:var(--i);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+  .pi-yun{--i:url("icons/neteasecloudmusic.svg");background-color:#c20c0c}
+  .pi-qq{--i:url("icons/qqmusic.svg");background-color:#31c27c}
+  .pi-bili{--i:url("icons/bilibili.svg");background-color:#fb7299}
+  .pi-yt{--i:url("icons/youtube.svg");background-color:#ff0033}
+  .pi-sp{--i:url("icons/spotify.svg");background-color:#1db954}
+  .pi-am{--i:url("icons/applemusic.svg");background-color:#fa243c}
 </style>
 </head>
 <body>
@@ -842,6 +850,34 @@
     document.getElementById("lyricsLayer").classList.remove("on");
   });
   audio.addEventListener("timeupdate", syncLyrics);
+  // ================= 平台图标 =================
+  (function decoratePlatforms(){
+    const map = [
+      { re: /163cn\.tv|music\.163\.com/, cls: 'pi-yun' },
+      { re: /y\.qq\.com/, cls: 'pi-qq' },
+      { re: /bili2233\.cn|bilibili\.com/, cls: 'pi-bili' },
+      { re: /youtube\.com|youtu\.be/, cls: 'pi-yt' },
+      { re: /open\.spotify\.com/, cls: 'pi-sp' },
+      { re: /music\.apple\.com/, cls: 'pi-am' }
+    ];
+    const dots = { 'dot-yun': 'pi-yun', 'dot-qq': 'pi-qq', 'dot-bili': 'pi-bili', 'dot-yt': 'pi-yt', 'dot-sp': 'pi-sp', 'dot-am': 'pi-am' };
+    const icon = (cls) => {
+      const s = document.createElement('span');
+      s.className = 'pi ' + cls;
+      s.setAttribute('aria-hidden', 'true');
+      return s;
+    };
+    document.querySelectorAll('a[href]').forEach(a => {
+      if (a.querySelector('.pi')) return;
+      const href = a.getAttribute('href') || '';
+      const hit = map.find(m => m.re.test(href));
+      if (hit) a.prepend(icon(hit.cls));
+    });
+    document.querySelectorAll('i[class^="dot-"]').forEach(dot => {
+      const cls = dots[dot.className.trim()];
+      if (cls) dot.replaceWith(icon(cls));
+    });
+  })();
 </script>
 </body>
 </html>
