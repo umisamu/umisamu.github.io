@@ -133,6 +133,9 @@
   .cover .badge.excl{left:auto;right:12px;background:rgba(226,59,67,.88);letter-spacing:.06em}
   .trial-note{font-size:12px;color:var(--muted);line-height:1.75;margin:-16px 0 32px;letter-spacing:.2px}
   .trial-note b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+  .expand-btn{display:block;width:100%;margin:22px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-size:13px;font-family:inherit;letter-spacing:.02em;cursor:pointer;transition:.2s}
+  .expand-btn:hover{color:var(--accent);border-color:var(--accent)}
+  [hidden]{display:none !important}
 
   /* TRACKS */
   .track{display:grid;grid-template-columns:34px 1fr auto auto;gap:18px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
@@ -362,7 +365,7 @@
         <span class="more" onclick="openModal()" data-i18n="sec_more">查看全部作品 →</span>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="releaseGrid">
         <article class="release reveal">
           <div class="cover" style="--c1:#1a2d4a;--c2:#7dd3fc">
             <div class="disc"></div>
@@ -420,7 +423,7 @@
           </div>
         </article>
 
-        <article class="release reveal">
+        <article class="release reveal" data-more hidden>
           <div class="cover" style="--c1:#2a1230;--c2:#f472b6">
             <span class="badge">NEW</span>
             <span class="badge excl" data-i18n="badge_excl">网易云独家</span>
@@ -439,6 +442,7 @@
           </div>
         </article>
       </div>
+      <button class="expand-btn" type="button" data-more-btn="releaseGrid" data-i18n="expand_more">展开全部作品</button>
     </div>
   </section>
 
@@ -450,7 +454,7 @@
       </div>
       <p class="trial-note reveal" data-i18n-html="trial_note">为了保护作者的权益，在此网页仅可试听 <b>30s</b>。</p>
 
-      <div class="reveal">
+      <div class="reveal" id="trackList">
         <div class="track">
           <span class="num">01</span>
           <div><div class="name">冰继</div><div class="note" data-i18n="track2_note">洛天依 & Umisamu · 流行</div></div>
@@ -469,13 +473,14 @@
           <span class="links"><a href="https://music.163.com/song?id=3425565619" target="_blank">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank">QQ音乐</a><a href="https://www.bilibili.com/video/BV1Mg8t6NEnx" target="_blank">B站 MV</a><a href="https://www.youtube.com/watch?v=9PhQ1ILH5EA" target="_blank">YouTube MV</a></span>
           <button class="play-btn" data-song="zero" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
-        <div class="track">
+        <div class="track" data-more hidden>
           <span class="num">04</span>
           <div><div class="name">绝对零度（中文版）</div><div class="note" data-i18n="track4_note">洛天依 & Umisamu · 中文版</div></div>
           <span class="links"><a href="https://music.163.com/song?id=3425001706" target="_blank">网易云</a><a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank">B站 MV</a><a href="https://music.youtube.com/watch?v=NQM-dR3fkE0" target="_blank">YouTube Music</a><a href="https://open.spotify.com/track/3Wh7coje6HeS10G7Qk2Dru" target="_blank">Spotify</a></span>
           <button class="play-btn" data-song="zerozh" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
       </div>
+      <button class="expand-btn" type="button" data-more-btn="trackList" data-i18n="expand_more">展开全部作品</button>
     </div>
   </section>
 
@@ -708,6 +713,7 @@
       contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建', footer_host: '该网页由 GitHub Pages 驱动',
       modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
       trial_note: '为了保护作者的权益，在此网页仅可试听 <b>30s</b>。',
+      expand_more: '展开全部作品', expand_less: '收起',
     },
     'zh-Hant': {
       logo: '林竹海寒', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
@@ -731,6 +737,7 @@
       contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置', footer_host: '該網頁由 GitHub Pages 驅動',
       modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
       trial_note: '為了保護作者的權益，在此網頁僅可試聽 <b>30s</b>。',
+      expand_more: '展開全部作品', expand_less: '收合',
     },
     en: {
       logo: 'Umisamu', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
@@ -754,6 +761,7 @@
       contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Built with DeepSeek', footer_host: 'Hosted on GitHub Pages',
       modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
       trial_note: 'To protect the artist’s rights, only <b>30s</b> previews are available on this site.',
+      expand_more: 'Show all works', expand_less: 'Show less',
     },
     ja: {
       logo: 'うみさむ', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
@@ -777,6 +785,7 @@
       contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'DeepSeek で構築', footer_host: 'このページは GitHub Pages で配信されています',
       modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
       trial_note: '作者の権利を保護するため、このページでは <b>30秒</b> の試聴のみ提供しています。',
+      expand_more: 'すべての作品を見る', expand_less: '閉じる',
     }
   };
 
@@ -1333,6 +1342,24 @@
     document.querySelectorAll('i[class^="dot-"]').forEach(dot => {
       const cls = dots[dot.className.trim()];
       if (cls) dot.replaceWith(icon(cls));
+    });
+  })();
+
+  // 折叠：每次只显示前 3 个，其余收起
+  (function setupCollapse(){
+    document.querySelectorAll('[data-more-btn]').forEach(btn => {
+      const group = document.getElementById(btn.getAttribute('data-more-btn'));
+      if (!group) return;
+      const extras = Array.from(group.querySelectorAll('[data-more]'));
+      if (!extras.length) { btn.remove(); return; }
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        extras.forEach(el => { el.hidden = !open; });
+        const key = open ? 'expand_less' : 'expand_more';
+        btn.setAttribute('data-i18n', key);
+        const dict = i18n[currentLang] || i18n.zh;
+        btn.textContent = dict[key] || '';
+      });
     });
   })();
 
