@@ -100,6 +100,9 @@
   .platforms a.yun{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
   .platforms a.qq{color:#31c27c;border-color:rgba(49,194,124,.35)}
   .platforms a.bili{color:#fb7299;border-color:rgba(251,114,153,.35)}
+  .platforms a.yt{color:#ff5f6d;border-color:rgba(255,95,109,.35)}
+  .platforms a.sp{color:#1db954;border-color:rgba(29,185,84,.35)}
+  .platforms a.am{color:#fa243c;border-color:rgba(250,36,60,.35)}
   .preview-note{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:11px;color:var(--muted);flex-wrap:wrap}
   .preview-note a{color:var(--accent);border-bottom:1px solid rgba(125,211,252,.4);transition:.2s}
   .preview-note a:hover{opacity:.7}
@@ -149,13 +152,15 @@
   .player-container{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:var(--maxw);margin:0 auto;transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .player-container.on{transform:translateY(0)}
   
-  .player{background:rgba(15,22,34,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:14px;padding:12px 16px;box-shadow:0 20px 60px -20px rgba(0,0,0,.9);width:100%;position:relative}
+  .player{background:rgba(15,22,34,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:14px;padding:30px 16px 12px;box-shadow:0 20px 60px -20px rgba(0,0,0,.9);width:100%;position:relative}
   
-  /* 悬浮进度条 */
-  .progress-bar{position:absolute;top:0;left:0;height:3px;background:var(--accent);border-radius:16px 0 0 0;width:0%;transition:width .1s linear;pointer-events:none}
+  /* 波形条 */
   
-  .player .mini-cover{width:44px;height:44px;border-radius:10px;flex:none;background:linear-gradient(145deg,var(--accent),var(--gold));display:grid;place-items:center}
+  .player .mini-cover{width:48px;height:48px;border-radius:10px;flex:none;background:linear-gradient(145deg,var(--accent),var(--gold));display:grid;place-items:center;overflow:hidden;position:relative}
   .player .mini-cover svg{width:20px;height:20px;fill:#04141a}
+  .player .mini-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .player .mini-cover img.on{display:block}
+  .player .p-wave{position:absolute;top:0;left:0;width:100%;height:24px;display:block;cursor:pointer;border-radius:16px 16px 0 0}
   
   .player .info{flex:1;min-width:0}
   .player .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -190,7 +195,7 @@
   .all-track .t-links a{font-size:11px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s;z-index:2}
   .all-track .t-links a:hover{color:var(--accent);border-color:var(--accent)}
 
-  .toast{position:fixed;left:50%;bottom:96px;z-index:110;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#162232;border:1px solid var(--line);border-radius:12px;padding:12px 22px;font-size:13px;color:var(--text);transition:.3s;max-width:90vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:126px;z-index:110;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#162232;border:1px solid var(--line);border-radius:12px;padding:12px 22px;font-size:13px;color:var(--text);transition:.3s;max-width:90vw;text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
@@ -331,6 +336,9 @@
               <a class="yun" href="https://163cn.tv/bm3b1vet" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
             </div>
             <div class="preview-note">
               <span data-i18n="preview_tag">副歌试听 30 秒</span>
@@ -351,6 +359,9 @@
               <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
             </div>
             <div class="preview-note">
               <span data-i18n="preview_tag">副歌试听 30 秒</span>
@@ -371,6 +382,9 @@
               <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+              <a class="yt" href="https://youtube.com/@umisamu_samu" target="_blank" rel="noopener">YouTube</a>
+              <a class="sp" href="https://open.spotify.com/artist/4crbpw3jfZxHdfY0EXntfH" target="_blank" rel="noopener">Spotify</a>
+              <a class="am" href="https://music.apple.com/cn/artist/%E6%9E%97%E7%AB%B9%E6%B5%B7%E5%AF%92/1855768667" target="_blank" rel="noopener">Apple Music</a>
             </div>
             <div class="preview-note">
               <span data-i18n="preview_tag">副歌试听 30 秒</span>
@@ -560,10 +574,11 @@
 <!-- 原生悬浮播放器 -->
 <div class="player-container" id="playerContainer">
   <div class="player" id="miniPlayer">
-    <div class="progress-bar" id="progressBar"></div>
+    <canvas class="p-wave" id="pWave" aria-hidden="true"></canvas>
     
     <div class="mini-cover">
       <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      <img id="pCover" alt="" onerror="this.classList.remove('on')">
     </div>
     
     <div class="info">
@@ -754,16 +769,56 @@
   const pTitle = document.getElementById('pTitle');
   const pState = document.getElementById('pState');
   const pPlay = document.getElementById('pPlay');
-  const progressBar = document.getElementById('progressBar');
+  const pCover = document.getElementById('pCover');
+  const pWave = document.getElementById('pWave');
+  const wctx = pWave.getContext('2d');
+
+  // 波形数据：每首 64 段 RMS 包络（0-1），由 30 秒片段实际计算
+  const WAVE = {"yuhui":[0.59,0.56,0.69,0.68,0.89,0.72,0.81,0.98,0.95,0.76,0.95,0.7,0.76,0.9,0.91,0.85,0.97,0.75,0.82,0.98,0.95,0.77,0.95,0.78,0.75,0.93,0.92,0.85,1.0,0.78,0.87,0.99,0.96,0.82,0.97,0.71,0.78,0.92,0.9,0.82,0.97,0.74,0.86,0.96,0.94,0.85,0.98,0.77,0.75,0.9,0.88,0.69,0.66,0.66,0.66,0.27,0.62,0.51,0.47,0.63,0.67,0.18,0.61,0.68],"bingji":[0.85,0.28,0.85,0.84,0.82,0.92,0.67,0.54,0.86,0.79,0.89,0.82,0.37,0.91,0.83,0.96,0.83,0.43,0.8,1.0,0.84,0.76,0.73,0.56,0.89,0.88,0.73,0.81,0.42,0.86,0.89,0.83,0.76,0.35,0.75,0.87,0.8,0.84,0.8,0.76,0.9,0.71,0.8,0.86,0.18,0.91,0.79,0.72,0.85,0.58,0.9,0.75,0.87,0.93,0.65,0.68,0.8,0.88,0.91,0.91,0.41,0.7,0.85,0.88],"zero":[0.58,0.64,0.78,0.64,0.84,0.45,0.76,0.7,0.81,0.7,0.56,0.81,0.81,0.74,0.72,0.73,0.91,0.49,0.9,0.71,0.75,0.59,0.74,0.83,0.65,0.54,0.69,0.51,0.65,0.8,0.72,0.62,0.49,0.57,0.66,0.72,0.54,0.74,0.58,0.68,0.45,0.56,0.62,1.0,0.76,0.68,0.56,0.57,0.7,0.53,0.61,0.54,0.59,0.67,0.18,0.43,0.36,0.7,0.77,0.71,0.82,0.57,0.54,0.63]};
+  let waveSong = 'yuhui';
+
+  function drawWave() {
+    const w = pWave.clientWidth, h = pWave.clientHeight;
+    if (!w || !h) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (pWave.width !== cw || pWave.height !== ch) { pWave.width = cw; pWave.height = ch; }
+    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wctx.clearRect(0, 0, w, h);
+    const peaks = WAVE[waveSong] || [];
+    const n = peaks.length;
+    if (!n) return;
+    const gap = w > 420 ? 3 : 2;
+    const bw = Math.max(1, (w - gap * (n - 1)) / n);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : 30;
+    const prog = Math.min(1, (audio.currentTime || 0) / dur);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2dd4bf';
+    for (let i = 0; i < n; i++) {
+      const bh = Math.max(2, peaks[i] * h * 0.9);
+      const x = i * (bw + gap), y = (h - bh) / 2;
+      const played = (i + 0.5) / n <= prog;
+      wctx.fillStyle = played ? accent : 'rgba(143,162,184,.34)';
+      wctx.beginPath();
+      if (wctx.roundRect) { wctx.roundRect(x, y, bw, bh, bw / 2); } else { wctx.rect(x, y, bw, bh); }
+      wctx.fill();
+    }
+  }
+
+  pWave.addEventListener('click', (e) => {
+    const r = pWave.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    if (audio.duration && isFinite(audio.duration)) { audio.currentTime = ratio * audio.duration; drawWave(); }
+  });
+  window.addEventListener('resize', drawWave);
   
   const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 
   // 网易云音频接口（无需 iframe，绕过安全策略）
   const songDB = {
-    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3?v=2', title: '余晖' }, 
-    'bingji': { id: '3321646501', src: 'audio/bingji.mp3?v=2', title: '冰继' }, 
-    'zero': { id: '3425565619', src: 'audio/zero.mp3?v=2', title: 'ぜったいレイド（绝对零度）' } 
+    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3?v=2', title: '余晖', cover: 'cover1.jpg' }, 
+    'bingji': { id: '3321646501', src: 'audio/bingji.mp3?v=2', title: '冰继', cover: 'cover2.jpg' }, 
+    'zero': { id: '3425565619', src: 'audio/zero.mp3?v=2', title: 'ぜったいレイド（绝对零度）', cover: 'cover3.jpg' } 
   };
 
   function playTrack(songKey) {
@@ -777,9 +832,17 @@
     // 本地托管，不依赖网易云直链（防盗链/限流都不影响）
     audio.src = song.src;
     pTitle.textContent = song.title;
+    waveSong = songKey;
+    if (song.cover) {
+      pCover.src = song.cover;
+      pCover.classList.add('on');
+    } else {
+      pCover.classList.remove('on');
+      pCover.removeAttribute('src');
+    }
     
     playerContainer.classList.add('on');
-    progressBar.style.width = '0%';
+    requestAnimationFrame(drawWave);
     
     audio.play().then(() => {
       pPlay.innerHTML = ICON_PAUSE;
@@ -823,18 +886,13 @@
     pPlay.innerHTML = ICON_PLAY;
   });
 
-  // 进度条与时间更新
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-      const percent = (audio.currentTime / audio.duration) * 100;
-      progressBar.style.width = `${percent}%`;
-    }
-  });
+  // 进度：波形条随播放进度点亮
+  audio.addEventListener('timeupdate', drawWave);
 
   audio.addEventListener('ended', () => {
     pPlay.innerHTML = ICON_PLAY;
     pState.textContent = currentLang === 'zh' ? '试听结束' : currentLang === 'zh-Hant' ? '試聽結束' : currentLang === 'en' ? 'Preview ended' : '試聴終了';
-    progressBar.style.width = '0%';
+    drawWave();
   });
   // ================= 实时歌词 =================
   let lyricDB = null;
