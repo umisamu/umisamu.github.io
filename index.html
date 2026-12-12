@@ -789,7 +789,8 @@
   // ===== 实时频谱可视化：Web Audio AnalyserNode 驱动 =====
   const VIS_BARS = 56;
   const visVals = new Float32Array(VIS_BARS);
-  let actx = null, graphCtx = null, analyser = null, freqData = null, visRAF = 0;
+  let actx = null, graphCtx = null, analyser = null, freqData = null, visRAF = 0, gainNode = null;
+  const FADE_SEC = 1.8;
   let waveAccent = '#2dd4bf', colorStamp = 0;
 
   function attachGraph(ctx) {
@@ -799,9 +800,13 @@
       const an = ctx.createAnalyser();
       an.fftSize = 256;
       an.smoothingTimeConstant = 0.78;
-      srcNode.connect(an);
+      const gn = ctx.createGain();
+      // 增益在分析器前面：渐弱时频谱也跟着收下去，声音和画面一致
+      srcNode.connect(gn);
+      gn.connect(an);
       an.connect(ctx.destination);
       analyser = an;
+      gainNode = gn;
       freqData = new Uint8Array(an.frequencyBinCount);
       actx = ctx;
       graphCtx = null;
@@ -809,7 +814,7 @@
       console.warn('可视化接入失败，保留静态波形', e);
       try { ctx.close(); } catch (e2) {}
       if (graphCtx === ctx) graphCtx = null;
-      analyser = null; freqData = null;
+      analyser = null; freqData = null; gainNode = null;
     }
   }
 
@@ -886,7 +891,18 @@
     wctx.globalAlpha = 1;
   }
 
+  // 最后 1.8 秒线性渐弱到静音
+  function applyFade() {
+    if (!gainNode || !actx) return;
+    const dur = audio.duration;
+    if (!dur || !isFinite(dur)) return;
+    const remain = dur - (audio.currentTime || 0);
+    const target = remain <= FADE_SEC ? Math.max(0, remain / FADE_SEC) : 1;
+    gainNode.gain.setTargetAtTime(target, actx.currentTime, 0.05);
+  }
+
   function visLoop() {
+    applyFade();
     drawWave();
     visRAF = (audio.paused || audio.ended) ? 0 : requestAnimationFrame(visLoop);
   }
@@ -899,6 +915,7 @@
     if (visRAF) { cancelAnimationFrame(visRAF); visRAF = 0; }
     drawWave();
   });
+  audio.addEventListener('seeked', applyFade);
 
   // ===== 进度条：与频谱分开，独立一条 =====
   function updateProgress() {
