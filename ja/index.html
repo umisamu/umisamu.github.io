@@ -433,6 +433,10 @@
   .track .links{display:none}
   .track{cursor:pointer}
   .track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .release .platforms{display:none}
+  .release{cursor:pointer}
+  .release:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1340,10 +1344,10 @@
     var COVERS = { yuhui: '/cover1.jpg', bingji: '/cover2.jpg', zero: '/cover3.jpg', zerozh: '/cover4.jpg' };
 
     function open(item) {
-      var img = item.querySelector('.disco-cov img') || item.querySelector('img');
-      var nameEl = item.querySelector('.disco-info b') || item.querySelector('.name');
-      var metaEl = item.querySelector('.disco-info > span') || item.querySelector('.note');
-      var linkEl = item.querySelector('.disco-links') || item.querySelector('.links');
+      var img = item.querySelector('.disco-cov img') || item.querySelector('.cover-img') || item.querySelector('img');
+      var nameEl = item.querySelector('.disco-info b') || item.querySelector('.name') || item.querySelector('h3');
+      var metaEl = item.querySelector('.disco-info > span') || item.querySelector('.note') || item.querySelector('.meta');
+      var linkEl = item.querySelector('.disco-links') || item.querySelector('.links') || item.querySelector('.platforms');
       var src = img ? (img.getAttribute('src') || '') : '';
       if (!src) {
         var key = item.getAttribute('data-song');
@@ -1364,7 +1368,7 @@
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .track'), function (item) {
+    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .track, .release'), function (item) {
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
       item.addEventListener('click', function (e) {
