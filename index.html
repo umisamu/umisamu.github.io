@@ -211,6 +211,17 @@
     .hero-meta{gap:20px}
     .all-track{flex-direction:column;align-items:flex-start;gap:10px}
   }
+  /* ===== 实时歌词 ===== */
+  #pLyric{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;font-size:12px;line-height:1;padding:6px 8px;cursor:pointer;margin-right:6px;font-family:inherit}
+  #pLyric:hover{color:var(--accent);border-color:var(--accent)}
+  .lyrics-layer{position:fixed;inset:0;z-index:90;background:rgba(7,11,18,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+  .lyrics-layer.on{display:flex}
+  .lyrics-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+  .lyrics-head b{font-size:14px;font-weight:600;color:var(--text);letter-spacing:.02em}
+  .lyrics-head button{background:none;border:0;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+  .lyrics-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:38vh 22px 40vh;scroll-behavior:smooth}
+  .lyric-line{padding:9px 0;font-size:16px;line-height:1.5;color:rgba(143,162,184,.5);text-align:center;cursor:pointer;transition:color .25s ease,transform .25s ease;white-space:pre-wrap}
+  .lyric-line.active{color:var(--accent);font-size:18px;font-weight:600;transform:scale(1.02)}
 </style>
 </head>
 <body>
@@ -494,10 +505,20 @@
     </div>
     
     <div class="ctrl">
+      <button id="pLyric" aria-label="歌词">词</button>
       <button id="pPlay" aria-label="播放/暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <button class="close" id="pClose" aria-label="关闭播放器"><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button>
     </div>
   </div>
+</div>
+
+<!-- 实时歌词层 -->
+<div class="lyrics-layer" id="lyricsLayer">
+  <div class="lyrics-head">
+    <b id="lyricsTitle">歌词</b>
+    <button id="lyricsClose" aria-label="关闭歌词">×</button>
+  </div>
+  <div class="lyrics-body" id="lyricsBody"></div>
 </div>
 
 <!-- 真正的 Audio 标签 -->
@@ -683,6 +704,85 @@
     pState.textContent = 'Ended';
     progressBar.style.width = '0%';
   });
+  // ================= 实时歌词 =================
+  let lyricDB = null;
+  let lyricNodes = [];
+  let activeLyric = -1;
+
+  function lyricLabel(){
+    return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : "歌词";
+  }
+
+  async function ensureLyrics(){
+    if (lyricDB) return lyricDB;
+    try {
+      const res = await fetch("lyrics.json", { cache: "no-cache" });
+      lyricDB = res.ok ? await res.json() : {};
+    } catch (e) {
+      lyricDB = {};
+    }
+    return lyricDB;
+  }
+
+  async function setLyrics(key, title){
+    const body = document.getElementById("lyricsBody");
+    document.getElementById("lyricsTitle").textContent = title + " · " + lyricLabel();
+    body.innerHTML = "";
+    lyricNodes = [];
+    activeLyric = -1;
+    const db = await ensureLyrics();
+    (db[key] || []).forEach(([t, text]) => {
+      const line = document.createElement("div");
+      line.className = "lyric-line";
+      line.textContent = text;
+      line.dataset.t = t;
+      line.addEventListener("click", () => {
+        audio.currentTime = t;
+        if (audio.paused) audio.play().catch(() => {});
+      });
+      body.appendChild(line);
+      lyricNodes.push(line);
+    });
+    body.scrollTop = 0;
+  }
+
+  function syncLyrics(){
+    if (!lyricNodes.length) return;
+    const now = audio.currentTime;
+    let idx = -1;
+    for (let i = 0; i < lyricNodes.length; i++) {
+      if (parseFloat(lyricNodes[i].dataset.t) <= now + 0.15) idx = i; else break;
+    }
+    if (idx === activeLyric) return;
+    if (lyricNodes[activeLyric]) lyricNodes[activeLyric].classList.remove("active");
+    activeLyric = idx;
+    const line = lyricNodes[idx];
+    if (!line) return;
+    line.classList.add("active");
+    const layer = document.getElementById("lyricsLayer");
+    if (layer.classList.contains("on")) {
+      const body = document.getElementById("lyricsBody");
+      body.scrollTo({ top: line.offsetTop - body.clientHeight / 2 + line.clientHeight / 2, behavior: "smooth" });
+    }
+  }
+
+  const _playTrack = playTrack;
+  playTrack = function(key){
+    _playTrack(key);
+    const song = songDB[key];
+    if (song) setLyrics(key, song.title);
+  };
+
+  document.getElementById("pLyric").addEventListener("click", () => {
+    const layer = document.getElementById("lyricsLayer");
+    if (!lyricNodes.length) { toast(currentLang === "en" ? "No lyrics for this track" : "这首歌暂无歌词"); return; }
+    layer.classList.toggle("on");
+    if (layer.classList.contains("on")) syncLyrics();
+  });
+  document.getElementById("lyricsClose").addEventListener("click", () => {
+    document.getElementById("lyricsLayer").classList.remove("on");
+  });
+  audio.addEventListener("timeupdate", syncLyrics);
 </script>
 </body>
 </html>
