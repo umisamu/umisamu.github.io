@@ -243,7 +243,6 @@
 
   @media (max-width:900px){
     .nav-links{display:none}
-    .nav-actions .nav-mini.qq,.nav-actions .nav-mini.bili{display:none}
     .lang-switch{margin-left:0}
   }
   @media (max-width:860px){
@@ -398,8 +397,6 @@
       <a href="#support" data-i18n="nav_support">支持</a>
     </nav>
     <div class="nav-actions">
-      <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener" class="nav-mini qq"><span data-i18n="pf_qq">QQ音乐</span></a>
-      <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener" class="nav-mini bili"><span data-i18n="pf_bili">B站</span></a>
       
       <div class="lang-switch" id="langSwitch">
         <button class="lang-toggle" id="langToggle" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言">
@@ -1178,35 +1175,14 @@
 
     function expand() {
       busy = true;
-      items.forEach(function (el, i) {
-        el.style.transitionDelay = (i * 70) + 'ms';
-        el.classList.add('shown', 'enter');
-      });
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          items.forEach(function (el) { el.classList.remove('enter'); });
-        });
-      });
-      window.setTimeout(function () {
-        items.forEach(function (el) { el.style.transitionDelay = ''; });
-        busy = false;
-      }, 70 * items.length + 420);
+      items.forEach(function (el, i) { foldItem(el, true, i * 70); });
+      window.setTimeout(function () { busy = false; }, 70 * items.length + 480);
     }
 
     function collapse() {
       busy = true;
-      items.forEach(function (el, i) {
-        el.style.transitionDelay = (i * 45) + 'ms';
-        el.classList.add('leave');
-      });
-      items.forEach(function (el) { el.classList.remove('enter'); });
-      window.setTimeout(function () {
-        items.forEach(function (el) {
-          el.classList.remove('leave', 'shown');
-          el.style.transitionDelay = '';
-        });
-        busy = false;
-      }, 45 * items.length + 360);
+      items.forEach(function (el, i) { foldItem(el, false, i * 45); });
+      window.setTimeout(function () { busy = false; }, 45 * items.length + 430);
     }
 
     more.addEventListener('click', function () {
@@ -1612,30 +1588,41 @@
   }
   function foldItem(el, show, delay) {
     delay = delay || 0;
-    el.style.transition = 'opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1)';
+    var isList = el.hasAttribute('data-more');
     el.style.transitionDelay = delay + 'ms';
     if (show) {
       el.classList.add('in');
-      el.hidden = false;
+      if (isList) { el.hidden = false; } else { el.classList.add('shown'); }
+      var h = el.scrollHeight;
+      el.style.transition = 'none';
+      el.style.overflow = 'hidden';
+      el.style.maxHeight = '0px';
       el.style.opacity = '0';
       el.style.transform = 'translateY(16px) scale(.97)';
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          el.style.opacity = '';
-          el.style.transform = '';
-        });
-      });
-      window.setTimeout(function () { el.style.transition = ''; el.style.transitionDelay = ''; }, delay + 420);
-    } else {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(10px) scale(.98)';
+      void el.offsetHeight;
+      el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1)';
+      el.style.maxHeight = h + 'px';
+      el.style.opacity = '';
+      el.style.transform = '';
       window.setTimeout(function () {
-        el.hidden = true;
-        el.style.opacity = '';
-        el.style.transform = '';
-        el.style.transition = '';
-        el.style.transitionDelay = '';
-      }, delay + 340);
+        el.style.maxHeight = ''; el.style.transition = '';
+        el.style.overflow = ''; el.style.transitionDelay = '';
+      }, delay + 450);
+    } else {
+      var h2 = el.offsetHeight;
+      el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .3s ease';
+      el.style.overflow = 'hidden';
+      el.style.maxHeight = h2 + 'px';
+      void el.offsetHeight;
+      el.style.maxHeight = '0px';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      window.setTimeout(function () {
+        if (isList) { el.hidden = true; } else { el.classList.remove('shown'); }
+        el.style.maxHeight = ''; el.style.transition = '';
+        el.style.overflow = ''; el.style.opacity = '';
+        el.style.transform = ''; el.style.transitionDelay = '';
+      }, delay + 400);
     }
   }
 
