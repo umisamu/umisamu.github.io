@@ -376,6 +376,9 @@
   .expand-btn,.disco-more{transition:opacity .22s ease,transform .22s ease,color .2s,border-color .2s}
   .expand-btn:active,.disco-more:active{transform:scale(.965)}
   .label-swap{opacity:0;transform:translateY(-5px)}
+
+  @keyframes btnBounce{0%{transform:scale(.955)}55%{transform:scale(1.018)}100%{transform:scale(1)}}
+  .btn-bounce{animation:btnBounce .36s cubic-bezier(.2,.8,.2,1)}
 </style>
 </head>
 <body>
@@ -1210,8 +1213,7 @@
       if (busy) return;
       var open = !grid.classList.contains('expanded');
       grid.classList.toggle('expanded', open);
-      more.classList.add('label-swap');
-      window.setTimeout(function () { sync(); more.classList.remove('label-swap'); }, 110);
+      foldSwapLabel(more, sync);
       if (open) { expand(); } else { collapse(); }
     });
 
@@ -1599,7 +1601,14 @@
   // ---- 折叠动效工具 ----
   function foldSwapLabel(host, apply) {
     host.classList.add('label-swap');
-    window.setTimeout(function () { apply(); host.classList.remove('label-swap'); }, 110);
+    apply();                                   // 同一帧换字，不再等 110ms
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { host.classList.remove('label-swap'); });
+    });
+    host.classList.remove('btn-bounce');
+    void host.offsetWidth;                     // 重置动画
+    host.classList.add('btn-bounce');
+    window.setTimeout(function () { host.classList.remove('btn-bounce'); }, 380);
   }
   function foldItem(el, show, delay) {
     delay = delay || 0;
