@@ -64,13 +64,17 @@ img{display:block;max-width:100%}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .sec-head h2{font-size:15px;font-weight:800;letter-spacing:.02em}
 .sec-head small{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:800;display:block;margin-bottom:4px;text-transform:uppercase}
-.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px}
-.mem{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);
-  border-radius:14px;background:var(--panel);transition:.25s}
-.mem:hover{border-color:rgba(45,212,191,.5);transform:translateY(-2px)}
-.ava{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  font-size:15px;font-weight:800;color:#04141a;background:linear-gradient(135deg,var(--accent),var(--gold))}
-.mem .nm{font-size:14px;font-weight:700;margin-bottom:6px}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:12px}
+.mem{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);
+  border-radius:14px;background:var(--panel);transition:border-color .25s,transform .25s,background .25s}
+.mem:hover{border-color:rgba(45,212,191,.55);transform:translateY(-2px);background:var(--panel-2)}
+.ava{flex:0 0 44px;width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;
+  background:var(--panel-2);border:1px solid var(--line);transition:border-color .25s}
+.mem:hover .ava{border-color:var(--accent)}
+.mem .mb{min-width:0}
+.mem .nm{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.mem .ext{font-size:10px;color:var(--muted);font-weight:400}
+.mem:hover .ext{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips span{font-size:10px;line-height:1;padding:4px 7px;border-radius:6px;
   background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
@@ -124,34 +128,55 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     <div class="wrap">
       <div class="sec-head"><div><small>Members</small><h2>核心成员</h2></div></div>
       <div class="mem-grid">
-      <div class="mem">
-        <div class="ava">林</div>
-        <div><div class="nm">林竹海寒</div><div class="chips"><span>作曲</span><span>编曲</span><span>作词</span><span>调教</span><span>混音</span><span>母带</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">く</div>
-        <div><div class="nm">くれぴい</div><div class="chips"><span>作曲</span><span>编曲</span><span>作词</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">零</div>
-        <div><div class="nm">零度时界</div><div class="chips"><span>作词</span><span>曲绘</span><span>PV / 视频</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">c</div>
-        <div><div class="nm">czdxy-曹贼</div><div class="chips"><span>作词</span><span>PV / 视频</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">C</div>
-        <div><div class="nm">ChopinLight-肖邦灯</div><div class="chips"><span>PV / 视频</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">核</div>
-        <div><div class="nm">核弹coin_103</div><div class="chips"><span>曲绘</span></div></div>
-      </div>
-      <div class="mem">
-        <div class="ava">之</div>
-        <div><div class="nm">之心OwO</div><div class="chips"><span>曲绘</span></div></div>
-      </div>
+      <a class="mem" href="https://space.bilibili.com/294687254" target="_blank" rel="noopener" title="林竹海寒 · bilibili">
+        <img class="ava" src="/members/umisamu.jpg" alt="林竹海寒" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">林竹海寒<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>作曲</span><span>编曲</span><span>作词</span><span>调教</span><span>混音</span><span>母带</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/3546932167314263" target="_blank" rel="noopener" title="くれぴい · bilibili">
+        <img class="ava" src="/members/kurep.jpg" alt="くれぴい" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">くれぴい<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>作曲</span><span>编曲</span><span>作词</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/3546604017551646" target="_blank" rel="noopener" title="零度时界 · bilibili">
+        <img class="ava" src="/members/zerotime.jpg" alt="零度时界" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">零度时界<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>作词</span><span>曲绘</span><span>PV / 视频</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/3493082968361663" target="_blank" rel="noopener" title="czdxy-曹贼 · bilibili">
+        <img class="ava" src="/members/czdxy.jpg" alt="czdxy-曹贼" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">czdxy-曹贼<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>作词</span><span>PV / 视频</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/519836742" target="_blank" rel="noopener" title="ChopinLight-肖邦灯 · bilibili">
+        <img class="ava" src="/members/chopin.jpg" alt="ChopinLight-肖邦灯" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">ChopinLight-肖邦灯<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>PV / 视频</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/492357934" target="_blank" rel="noopener" title="核弹coin_103 · bilibili">
+        <img class="ava" src="/members/nucleon.jpg" alt="核弹coin_103" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">核弹coin_103<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>曲绘</span></div>
+        </div>
+      </a>
+      <a class="mem" href="https://space.bilibili.com/1607619788" target="_blank" rel="noopener" title="之心OwO · bilibili">
+        <img class="ava" src="/members/kokoro.jpg" alt="之心OwO" width="200" height="200" loading="lazy" decoding="async">
+        <div class="mb">
+          <div class="nm">之心OwO<span class="ext">bilibili ↗</span></div>
+          <div class="chips"><span>曲绘</span></div>
+        </div>
+      </a>
       </div>
     </div>
   </section>
