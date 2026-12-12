@@ -262,6 +262,7 @@
   .pi-yt{--i:url("icons/youtube.svg");background-color:#ff0033}
   .pi-sp{--i:url("icons/spotify.svg");background-color:#1db954}
   .pi-am{--i:url("icons/applemusic.svg");background-color:#fa243c}
+  .pi-mail{--i:url("icons/mail.svg");background-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -860,7 +861,7 @@
       { re: /open\.spotify\.com/, cls: 'pi-sp' },
       { re: /music\.apple\.com/, cls: 'pi-am' }
     ];
-    const dots = { 'dot-yun': 'pi-yun', 'dot-qq': 'pi-qq', 'dot-bili': 'pi-bili', 'dot-yt': 'pi-yt', 'dot-sp': 'pi-sp', 'dot-am': 'pi-am' };
+    const dots = { 'dot-yun': 'pi-yun', 'dot-qq': 'pi-qq', 'dot-bili': 'pi-bili', 'dot-yt': 'pi-yt', 'dot-sp': 'pi-sp', 'dot-am': 'pi-am', 'dot-mail': 'pi-mail' };
     const icon = (cls) => {
       const s = document.createElement('span');
       s.className = 'pi ' + cls;
