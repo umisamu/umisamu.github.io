@@ -314,7 +314,7 @@
   .disco-year{display:flex;align-items:center;gap:14px;margin:26px 0 16px;font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:800}
   .disco-year i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
   .disco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .disco-item{border:1px solid transparent;border-radius:14px;padding:8px;transition:background .25s,border-color .25s;cursor:default}
+  .disco-item{border:1px solid transparent;border-radius:14px;padding:8px;cursor:default;transition:background .25s,border-color .25s,opacity .34s ease,transform .34s cubic-bezier(.2,.8,.2,1)}
   .disco-item:hover{background:var(--panel);border-color:var(--line)}
   .disco-cov{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 12px 30px -16px #000}
   .disco-cov img{width:100%;height:100%;object-fit:cover}
@@ -362,11 +362,13 @@
 
   /* DISCO 折叠 */
   .disco-grid .disco-item.folded{display:none}
-  .disco-grid.expanded .disco-item.folded{display:block}
+  .disco-grid .disco-item.folded.shown{display:block}
+  .disco-item.enter{opacity:0;transform:translateY(16px) scale(.97)}
+  .disco-item.leave{opacity:0;transform:translateY(10px) scale(.98)}
   .disco-more{display:flex;align-items:center;gap:7px;margin:20px auto 0;padding:10px 22px;
     border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--muted);transition:.2s}
   .disco-more:hover{color:var(--accent);border-color:var(--accent)}
-  .disco-more svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .25s}
+  .disco-more svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
   .disco-grid.expanded + .disco-more svg{transform:rotate(180deg)}
 </style>
 </head>
@@ -1146,18 +1148,66 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   })();
 
-  // ---- 作品集折叠 ----
+  // ---- 作品集折叠（带动效）----
   (function initDiscoFold() {
     var grid = document.getElementById('discoGrid');
     var more = document.getElementById('discoMore');
     if (!grid || !more) return;
     var label = more.querySelector('span');
+    var items = Array.prototype.slice.call(grid.querySelectorAll('.disco-item.folded'));
+    var busy = false;
+
+    function dict() {
+      return (typeof i18n !== 'undefined' && i18n[currentLang]) || (typeof i18n !== 'undefined' ? i18n.zh : {});
+    }
     function sync() {
       var open = grid.classList.contains('expanded');
-      var dict = (typeof i18n !== 'undefined' && i18n[currentLang]) || (typeof i18n !== 'undefined' ? i18n.zh : {});
-      if (label) label.textContent = open ? (dict.expand_less || '收起') : (dict.expand_more || '展开全部作品');
+      var d = dict();
+      if (label) label.textContent = open ? (d.expand_less || '收起') : (d.expand_more || '展开全部作品');
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    more.addEventListener('click', function () { grid.classList.toggle('expanded'); sync(); });
+
+    function expand() {
+      busy = true;
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = (i * 70) + 'ms';
+        el.classList.add('shown', 'enter');
+      });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          items.forEach(function (el) { el.classList.remove('enter'); });
+        });
+      });
+      window.setTimeout(function () {
+        items.forEach(function (el) { el.style.transitionDelay = ''; });
+        busy = false;
+      }, 70 * items.length + 420);
+    }
+
+    function collapse() {
+      busy = true;
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = (i * 45) + 'ms';
+        el.classList.add('leave');
+      });
+      items.forEach(function (el) { el.classList.remove('enter'); });
+      window.setTimeout(function () {
+        items.forEach(function (el) {
+          el.classList.remove('leave', 'shown');
+          el.style.transitionDelay = '';
+        });
+        busy = false;
+      }, 45 * items.length + 360);
+    }
+
+    more.addEventListener('click', function () {
+      if (busy) return;
+      var open = !grid.classList.contains('expanded');
+      grid.classList.toggle('expanded', open);
+      sync();
+      if (open) { expand(); } else { collapse(); }
+    });
+
     window.__syncDiscoFold = sync;
     sync();
   })();
