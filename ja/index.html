@@ -114,6 +114,7 @@
 
   /* RELEASES & COVER IMG */
   .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  #releaseGrid{grid-template-columns:repeat(auto-fit,minmax(230px,420px));justify-content:start}
   .release{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s}
   .release:hover{transform:translateY(-5px);border-color:#2a4260}
   .cover{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(145deg,var(--c1),var(--c2));overflow:hidden}
@@ -430,9 +431,6 @@
 
   /* 平台按钮统一收进弹窗，卡面不再外露 */
   .disco-item .disco-links{display:none}
-  .track .links{display:none}
-  .track{cursor:pointer}
-  .track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   .release .platforms{display:none}
   .release{cursor:pointer}
@@ -1368,7 +1366,7 @@
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .track, .release'), function (item) {
+    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .release'), function (item) {
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
       item.addEventListener('click', function (e) {
@@ -1824,8 +1822,9 @@
       if (!items.length) return;
       items.sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
       items.forEach(el => group.appendChild(el));
+      const limit = (group.id === 'releaseGrid') ? 1 : 3;
       items.forEach((el, i) => {
-        if (i < 3) { el.removeAttribute('data-more'); el.hidden = false; }
+        if (i < limit) { el.removeAttribute('data-more'); el.hidden = false; }
         else { el.setAttribute('data-more', ''); el.hidden = true; }
         const num = el.querySelector('.num');
         if (num) num.textContent = String(i + 1).padStart(2, '0');
