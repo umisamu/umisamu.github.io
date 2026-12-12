@@ -608,20 +608,21 @@
 
   // 网易云音频接口（无需 iframe，绕过安全策略）
   const songDB = {
-    'yuhui': { id: '3352827791', title: '余晖' }, 
-    'bingji': { id: '3321646501', title: '冰继' }, 
-    'zero': { id: '3425565619', title: 'ぜったいレイド（绝对零度）' } 
+    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3', title: '余晖' }, 
+    'bingji': { id: '3321646501', src: 'audio/bingji.mp3', title: '冰继' }, 
+    'zero': { id: '3425565619', src: 'audio/zero.mp3', title: 'ぜったいレイド（绝对零度）' } 
   };
 
   function playTrack(songKey) {
     const song = songDB[songKey];
-    if (!song || !song.id) {
+    if (!song || !song.src) {
       toast(currentLang === 'zh' ? '这首暂无外链配置' : 'No embed link');
       return;
     }
 
     // 直接使用网易云音频流直链
-    audio.src = `https://music.163.com/song/media/outer/url?id=${song.id}.mp3`;
+    // 本地托管，不依赖网易云直链（防盗链/限流都不影响）
+    audio.src = song.src;
     pTitle.textContent = song.title;
     
     playerContainer.classList.add('on');
