@@ -789,13 +789,15 @@
     const n = peaks.length;
     if (!n) return;
     const gap = w > 420 ? 3 : 2;
-    const bw = Math.max(1, (w - gap * (n - 1)) / n);
+    const padX = 14;
+    const innerW = Math.max(1, w - padX * 2);
+    const bw = Math.max(1, (innerW - gap * (n - 1)) / n);
     const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : 30;
     const prog = Math.min(1, (audio.currentTime || 0) / dur);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2dd4bf';
     for (let i = 0; i < n; i++) {
-      const bh = Math.max(2, peaks[i] * h * 0.9);
-      const x = i * (bw + gap), y = (h - bh) / 2;
+      const bh = Math.max(2, peaks[i] * (h - 8));
+      const x = padX + i * (bw + gap), y = (h - bh) / 2;
       const played = (i + 0.5) / n <= prog;
       wctx.fillStyle = played ? accent : 'rgba(143,162,184,.34)';
       wctx.beginPath();
