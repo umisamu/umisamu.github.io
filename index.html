@@ -128,9 +128,8 @@
   .platforms a.yt{color:#ff5f6d;border-color:rgba(255,95,109,.35)}
   .platforms a.sp{color:#1db954;border-color:rgba(29,185,84,.35)}
   .platforms a.am{color:#fa243c;border-color:rgba(250,36,60,.35)}
-  .preview-note{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:11px;color:var(--muted);flex-wrap:wrap}
-  .preview-note a{color:var(--accent);border-bottom:1px solid rgba(125,211,252,.4);transition:.2s}
-  .preview-note a:hover{opacity:.7}
+  .trial-note{font-size:12px;color:var(--muted);line-height:1.75;margin:-16px 0 32px;letter-spacing:.2px}
+  .trial-note b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 
   /* TRACKS */
   .track{display:grid;grid-template-columns:34px 1fr auto auto;gap:18px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
@@ -373,10 +372,6 @@
               <a class="sp" href="https://open.spotify.com/track/1SBQ8wT61PFZnsFosFdelI" target="_blank" rel="noopener">Spotify</a>
               <a class="am" href="https://music.apple.com/cn/album/%E5%86%B0%E7%BB%A7/1855775286?i=1855775289" target="_blank" rel="noopener">Apple Music</a>
             </div>
-            <div class="preview-note">
-              <span data-i18n="preview_tag">副歌试听 30 秒</span>
-              <a href="https://music.163.com/song?id=3321646501" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
-            </div>
           </div>
         </article>
 
@@ -395,10 +390,6 @@
               <a class="yt" href="https://www.youtube.com/watch?v=8MF4nNg-ACU" target="_blank" rel="noopener">YouTube</a>
               <a class="sp" href="https://open.spotify.com/track/5pUIQX9Eey7QJxpvr9LUxt" target="_blank" rel="noopener">Spotify</a>
               <a class="am" href="https://music.apple.com/cn/album/%E4%BD%99%E6%99%96/1879711410?i=1879711413" target="_blank" rel="noopener">Apple Music</a>
-            </div>
-            <div class="preview-note">
-              <span data-i18n="preview_tag">副歌试听 30 秒</span>
-              <a href="https://music.163.com/song?id=3352827791" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
             </div>
           </div>
         </article>
@@ -420,10 +411,6 @@
               <a class="sp" href="https://open.spotify.com/track/1Zdxz8clZJoaEE2AODEXGf" target="_blank" rel="noopener">Spotify</a>
               <a class="am" href="https://music.apple.com/cn/album/%E7%BB%9D%E5%AF%B9%E9%9B%B6%E5%BA%A6/6804600711?i=6804600713" target="_blank" rel="noopener">Apple Music</a>
             </div>
-            <div class="preview-note">
-              <span data-i18n="preview_tag">副歌试听 30 秒</span>
-              <a href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
-            </div>
           </div>
         </article>
       </div>
@@ -436,6 +423,7 @@
         <h2 class="section-title"><small>Selected Tracks</small><span data-i18n="sec_tracks">精选作品</span></h2>
         <span class="more" onclick="openModal()" data-i18n="sec_links">全部播放列表 →</span>
       </div>
+      <p class="trial-note reveal" data-i18n-html="trial_note">为了保护作者的权益，在此网页仅可试听 <b>30s</b>。</p>
 
       <div class="reveal">
         <div class="track">
@@ -670,7 +658,7 @@
       card_mail: '合作联系', card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。', btn_mail: '发邮件',
       contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建', footer_host: '该网页由 GitHub Pages 驱动',
       modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
-      preview_tag: '副歌试听 30 秒', preview_full: '完整版',
+      trial_note: '为了保护作者的权益，在此网页仅可试听 <b>30s</b>。',
     },
     'zh-Hant': {
       logo: '林竹海寒', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
@@ -692,7 +680,7 @@
       card_mail: '合作聯繫', card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。', btn_mail: '寄信',
       contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置', footer_host: '該網頁由 GitHub Pages 驅動',
       modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
-      preview_tag: '副歌試聽 30 秒', preview_full: '完整版',
+      trial_note: '為了保護作者的權益，在此網頁僅可試聽 <b>30s</b>。',
     },
     en: {
       logo: 'Umisamu', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
@@ -714,7 +702,7 @@
       card_mail: 'Business Inquiries', card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.', btn_mail: 'Email Me',
       contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Built with DeepSeek', footer_host: 'Hosted on GitHub Pages',
       modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
-      preview_tag: '30s chorus preview', preview_full: 'Full version',
+      trial_note: 'To protect the artist’s rights, only <b>30s</b> previews are available on this site.',
     },
     ja: {
       logo: 'うみさむ', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
@@ -736,7 +724,7 @@
       card_mail: 'お問い合わせ', card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。', btn_mail: 'メールを送る',
       contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'DeepSeek で構築', footer_host: 'このページは GitHub Pages で配信されています',
       modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
-      preview_tag: 'サビ30秒試聴', preview_full: 'フル尺',
+      trial_note: '作者の権利を保護するため、このページでは <b>30秒</b> の試聴のみ提供しています。',
     }
   };
 
