@@ -393,6 +393,12 @@
   .back-top:active{transform:scale(.94)}
   .back-top.lift{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   html[data-theme="light"] .back-top{background:rgba(255,255,255,.9)}
+
+  /* 首屏标题：移动端按行宽自适应 */
+  @media (max-width:700px){
+    .hero h1{font-size:clamp(1.35rem,7.3vw,2.6rem);line-height:1.14;letter-spacing:-.01em}
+    .hero h1 .grad{display:inline}
+  }
 </style>
 </head>
 <body>
@@ -1116,6 +1122,7 @@
     const staffLinks = document.querySelectorAll('a[data-i18n="nav_staff"], a[data-staff-link]');
     staffLinks.forEach(a => { a.href = (LANG_PATH[lang] || '/') + 'staff/'; });
     if (window.__syncDiscoFold) window.__syncDiscoFold();
+    if (window.__fitHeroTitle) window.setTimeout(window.__fitHeroTitle, 30);
   }
 
   function closeLangMenu() {
@@ -1144,6 +1151,29 @@
     document.addEventListener('click', closeLangMenu);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
   })();
+
+
+  // ---- 首屏标题自适应：让最长的一行刚好撑满容器宽度 ----
+  function fitHeroTitle() {
+    var h1 = document.querySelector('.hero h1');
+    if (!h1) return;
+    h1.style.whiteSpace = '';
+    h1.style.fontSize = '';
+    if (window.innerWidth > 700) return;      // 桌面端交给 CSS
+    h1.style.whiteSpace = 'nowrap';
+    var avail = h1.clientWidth;
+    if (!avail) return;
+    var lo = 10, hi = 120, size = 40;
+    for (var i = 0; i < 16; i++) {
+      size = (lo + hi) / 2;
+      h1.style.fontSize = size + 'px';
+      if (h1.scrollWidth > avail) { hi = size; } else { lo = size; }
+    }
+    h1.style.fontSize = Math.floor(lo * 100) / 100 + 'px';
+  }
+  window.__fitHeroTitle = fitHeroTitle;
+  fitHeroTitle();
+  window.addEventListener('resize', function () { window.setTimeout(fitHeroTitle, 60); });
 
   // ---- 主题切换 ----
   (function initTheme() {
