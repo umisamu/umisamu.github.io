@@ -129,6 +129,8 @@
   .platforms a.yt{color:#ff5f6d;border-color:rgba(255,95,109,.35)}
   .platforms a.sp{color:#1db954;border-color:rgba(29,185,84,.35)}
   .platforms a.am{color:#fa243c;border-color:rgba(250,36,60,.35)}
+  .platforms a.ytm{color:#ff0033;border-color:rgba(255,0,51,.32)}
+  .cover .badge.excl{left:auto;right:12px;background:rgba(226,59,67,.88);letter-spacing:.06em}
   .trial-note{font-size:12px;color:var(--muted);line-height:1.75;margin:-16px 0 32px;letter-spacing:.2px}
   .trial-note b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 
@@ -139,6 +141,7 @@
   .track .name{font-weight:600;font-size:15px}
   .track .note{font-size:12px;color:var(--muted);margin-top:2px}
   .track .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .track .links.wide{grid-column:3 / -1}
   .track .links a{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.2s;white-space:nowrap}
   .track .links a:hover{border-color:var(--accent);color:var(--accent)}
   .play-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.22s}
@@ -244,6 +247,7 @@
     .track{grid-template-columns:26px 1fr auto;gap:10px 12px}
     .track .play-btn{grid-column:3;grid-row:1}
     .track .links{grid-column:2 / -1;grid-row:2;justify-content:flex-start;margin-top:2px}
+    .track .links.wide{grid-column:2 / -1}
     .track .links a{font-size:10px;padding:3px 8px}
     .hero-meta{gap:20px}
     .all-track{flex-direction:column;align-items:flex-start;gap:10px}
@@ -399,7 +403,6 @@
 
         <article class="release reveal">
           <div class="cover" style="--c1:#2d1f4a;--c2:#a78bfa">
-            <span class="badge">NEW</span>
             <div class="disc"></div>
             <img src="cover3.jpg" alt="绝对零度封面" class="cover-img" onerror="this.style.display='none'">
           </div>
@@ -409,10 +412,29 @@
             <div class="platforms">
               <a class="yun" href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank" rel="noopener">QQ音乐</a>
-              <a class="bili" href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank" rel="noopener">B站</a>
+              <a class="bili" href="https://www.bilibili.com/video/BV1Mg8t6NEnx" target="_blank" rel="noopener">B站</a>
               <a class="yt" href="https://www.youtube.com/watch?v=ZYFkXiaSsJQ" target="_blank" rel="noopener">YouTube</a>
               <a class="sp" href="https://open.spotify.com/track/1Zdxz8clZJoaEE2AODEXGf" target="_blank" rel="noopener">Spotify</a>
               <a class="am" href="https://music.apple.com/cn/album/%E7%BB%9D%E5%AF%B9%E9%9B%B6%E5%BA%A6/6804600711?i=6804600713" target="_blank" rel="noopener">Apple Music</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <div class="cover" style="--c1:#2a1230;--c2:#f472b6">
+            <span class="badge">NEW</span>
+            <span class="badge excl" data-i18n="badge_excl">网易云独家</span>
+            <div class="disc"></div>
+            <img src="cover4.jpg" alt="绝对零度（中文版）封面" class="cover-img" onerror="this.style.display='none'">
+          </div>
+          <div class="release-body">
+            <h3>绝对零度（中文版）</h3>
+            <div class="meta">洛天依 & Umisamu · 2026.08.22</div>
+            <div class="platforms">
+              <a class="yun" href="https://music.163.com/song?id=3425001706" target="_blank" rel="noopener">网易云</a>
+              <a class="bili" href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank" rel="noopener">B站</a>
+              <a class="ytm" href="https://music.youtube.com/watch?v=NQM-dR3fkE0" target="_blank" rel="noopener">YouTube Music</a>
+              <a class="sp" href="https://open.spotify.com/track/3Wh7coje6HeS10G7Qk2Dru" target="_blank" rel="noopener">Spotify</a>
             </div>
           </div>
         </article>
@@ -444,8 +466,13 @@
         <div class="track">
           <span class="num">03</span>
           <div><div class="name">ぜったいレイド（绝对零度）</div><div class="note" data-i18n="track3_note">Umisamu & くれぴい & 初音ミク · 日语 / 电子</div></div>
-          <span class="links"><a href="https://music.163.com/song?id=3425565619" target="_blank">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank">QQ音乐</a><a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank">B站 MV</a><a href="https://www.youtube.com/watch?v=9PhQ1ILH5EA" target="_blank">YouTube MV</a></span>
+          <span class="links"><a href="https://music.163.com/song?id=3425565619" target="_blank">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank">QQ音乐</a><a href="https://www.bilibili.com/video/BV1Mg8t6NEnx" target="_blank">B站 MV</a><a href="https://www.youtube.com/watch?v=9PhQ1ILH5EA" target="_blank">YouTube MV</a></span>
           <button class="play-btn" data-song="zero" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="track">
+          <span class="num">04</span>
+          <div><div class="name">绝对零度（中文版）</div><div class="note" data-i18n="track4_note">洛天依 & Umisamu · 中文版</div></div>
+          <span class="links wide"><a href="https://music.163.com/song?id=3425001706" target="_blank">网易云</a><a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank">B站 MV</a><a href="https://music.youtube.com/watch?v=NQM-dR3fkE0" target="_blank">YouTube Music</a><a href="https://open.spotify.com/track/3Wh7coje6HeS10G7Qk2Dru" target="_blank">Spotify</a></span>
         </div>
       </div>
     </div>
@@ -586,8 +613,20 @@
         <div class="t-links" onclick="event.stopPropagation()">
           <a href="https://music.163.com/song?id=3425565619" target="_blank">网易云</a>
           <a href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank">QQ音乐</a>
-          <a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank">B站 MV</a>
+          <a href="https://www.bilibili.com/video/BV1Mg8t6NEnx" target="_blank">B站 MV</a>
           <a href="https://www.youtube.com/watch?v=9PhQ1ILH5EA" target="_blank">YouTube MV</a>
+        </div>
+      </div>
+      <div class="all-track">
+        <div class="info">
+          <span class="t-name">绝对零度（中文版）</span>
+          <span class="t-meta">洛天依 & 林竹海寒 · 网易云独家</span>
+        </div>
+        <div class="t-links" onclick="event.stopPropagation()">
+          <a href="https://music.163.com/song?id=3425001706" target="_blank">网易云</a>
+          <a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank">B站 MV</a>
+          <a href="https://music.youtube.com/watch?v=NQM-dR3fkE0" target="_blank">YouTube Music</a>
+          <a href="https://open.spotify.com/track/3Wh7coje6HeS10G7Qk2Dru" target="_blank">Spotify</a>
         </div>
       </div>
       <div class="all-track">
@@ -653,6 +692,7 @@
       hero_btn1: '▶ 去网易云听', hero_btn2: 'B站看现场', meta1: '创作歌曲', meta2: '合作艺人', meta3: '全流程制作', meta4_value: '20万+', meta4_label: '全球收听量',
       sec_releases: '最新发行', sec_more: '查看全部作品 →', sec_tracks: '精选作品', sec_links: '全部播放列表 →',
       track1_note: 'Umisamu & 洛天依 · 流行 / 古风意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日语 / 电子',
+      track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '网易云独家',
       avatar_fallback: 'Umisamu<br />VOCALOID 制作人 / 唱作人<br /><br />把 avatar.jpg 放同目录',
       about_title: '关于 林竹海寒', about_p1: '00后VOCALOID制作人、歌手。作曲、编曲、制作全流程一人包办，合作艺人包括洛天依与初音ミク。作品以流行旋律为底，常融入电子质感和古风意象。',
       about_p2: '代表作《余晖》《冰继》《ぜったいレイド（绝对零度）》。其中《余晖》与洛天依合作，《冰继》同样由洛天依演唱、Umisamu担任作曲/制作，《绝对零度》则与くれぴい、初音ミク合作，是一首日语电子曲。',
@@ -675,6 +715,7 @@
       hero_btn1: '▶ 去網易雲聽', hero_btn2: 'B站看現場', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作', meta4_value: '20萬+', meta4_label: '全球收聽量',
       sec_releases: '最新發行', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
       track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
+      track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '網易雲獨家',
       avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
       about_title: '關於 林竹海寒', about_p1: '00後VOCALOID製作人、歌手。作曲、編曲、製作全流程一人包辦，合作藝人包括洛天依與初音ミク。作品以流行旋律為底，常融入電子質感與古風意象。',
       about_p2: '代表作《餘暉》《冰繼》《ぜったいレイド（絕對零度）》。其中《餘暉》與洛天依合作，《冰繼》同樣由洛天依演唱、Umisamu擔任作曲/製作，《絕對零度》則與くれぴい、初音ミク合作，是一首日語電子曲。',
@@ -697,6 +738,7 @@
       hero_btn1: '▶ Listen on NetEase', hero_btn2: 'Watch on Bilibili', meta1: 'Songs Written', meta2: 'Collaborators', meta3: 'All-in-one Production', meta4_value: '200K+', meta4_label: 'Global Streams',
       sec_releases: 'Latest Releases', sec_more: 'View All Works →', sec_tracks: 'Selected Tracks', sec_links: 'Full Playlist →',
       track1_note: 'Umisamu & Luo Tianyi · Pop / Ancient Vibe', track2_note: 'Luo Tianyi & Umisamu · Pop', track3_note: 'Umisamu & Kurepii & Hatsune Miku · J-Pop / Electronic',
+      track4_note: 'Luo Tianyi & Umisamu · Chinese ver.', badge_excl: 'NetEase Exclusive',
       avatar_fallback: 'Umisamu<br />VOCALOID Producer / Singer<br /><br />Put avatar.jpg here',
       about_title: 'About Umisamu', about_p1: 'Post-00s VOCALOID producer and singer. Fully handles composition, arrangement, and production. Collaborates include Luo Tianyi and Hatsune Miku. Blends pop melodies with electronic textures and ancient imagery.',
       about_p2: 'Representative works include "Afterglow", "Ice Succession", and "Zettai Raid (Absolute Zero)". "Afterglow" and "Ice Succession" feature Luo Tianyi with Umisamu on composition. "Absolute Zero" is a Japanese electronic track co-created with Kurepii and Hatsune Miku.',
@@ -719,6 +761,7 @@
       hero_btn1: '▶ NetEaseで聴く', hero_btn2: 'Bilibiliで見る', meta1: '制作楽曲', meta2: 'コラボ', meta3: 'ワンストップ制作', meta4_value: '20万+', meta4_label: '全世界再生数',
       sec_releases: '最新リリース', sec_more: '全作品を見る →', sec_tracks: '選りすぐりの楽曲', sec_links: '全プレイリスト →',
       track1_note: 'Umisamu & 洛天依 · ポップ / 古風', track2_note: '洛天依 & Umisamu · ポップ', track3_note: 'Umisamu & くれぴい & 初音ミク · J-POP / エレクトロ',
+      track4_note: '洛天依 & Umisamu · 中国語版', badge_excl: '網易雲独占',
       avatar_fallback: 'Umisamu<br />VOCALOIDプロデューサー / シンガー<br /><br />avatar.jpgを配置',
       about_title: 'うみさむ について', about_p1: '00年代生まれのVOCALOIDプロデューサー、シンガー。作曲・編曲・制作の全工程を一人で担当。洛天依や初音ミクとのコラボ実績を持つ。ポップな旋律をベースに、エレクトロニックな質感と古風な世界観を融合させる。',
       about_p2: '代表作に「余晖（残照）」「冰继（氷の継承）」「ぜったいレイド（絶対零度）」。『残照』と『氷の継承』は洛天依が歌唱し、Umisamuが作曲・制作を担当。『絶対零度』はくれぴい、初音ミクとの共作による日本語エレクトロ曲。',
