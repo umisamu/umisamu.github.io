@@ -49,10 +49,15 @@ img{display:block;max-width:100%}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-home{font-size:13px;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:999px;transition:.2s}
 .nav-home:hover{color:var(--accent);border-color:var(--accent)}
-.langs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px}
-.langs a{font-size:11px;padding:4px 9px;border-radius:999px;color:var(--muted);transition:.2s}
-.langs a:hover{color:var(--accent)}
-.langs a.on{background:var(--line);color:var(--text);font-weight:600}
+.lang-switch{position:relative}
+.lang-toggle{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;line-height:1;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.2s;font-family:inherit}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.lang-toggle .globe{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);display:none;z-index:80}
+.lang-menu.on{display:block}
+.lang-item{display:block;width:100%;text-align:left;font-size:13px;padding:8px 10px;border-radius:8px;color:var(--muted);background:none;border:0;cursor:pointer;font-family:inherit;transition:.15s}
+.lang-item:hover{background:var(--panel-2);color:var(--text)}
+.lang-item.active{color:var(--accent);font-weight:600}
 .hero{padding:74px 0 34px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-220px;left:-120px;width:560px;height:560px;
   background:radial-gradient(circle,rgba(45,212,191,.18),transparent 66%);filter:blur(16px);pointer-events:none}
@@ -100,7 +105,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   .credit{grid-template-columns:64px 1fr;gap:12px;padding:13px}
   .credit .cv{width:64px;height:64px}
   .nav-home{display:none}
-  .langs a{padding:4px 7px}
 }
 </style>
 </head>
@@ -110,7 +114,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     <a href="/en/" class="logo" aria-label="Umisamu"><img class="logo-img logo-dark" src="/logo-white.png" alt=""><img class="logo-img logo-light" src="/logo-black.png" alt=""></a>
     <div class="nav-right">
       <a class="nav-home" href="/en/">Back to home</a>
-      <div class="langs"><a href="/staff/" class="" hreflang="zh-CN">中文</a><a href="/zh-hant/staff/" class="" hreflang="zh-Hant">繁體</a><a href="/en/staff/" class="on" hreflang="en">English</a><a href="/ja/staff/" class="" hreflang="ja">日本語</a></div>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-toggle" id="langToggle" aria-haspopup="menu" aria-expanded="false" aria-label="Language">
+          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.7 2.4 15.3 0 18M12 3c-2.4 2.7-2.4 15.3 0 18"/></svg>
+          <span id="langCurrent">EN</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <a class="lang-item" role="menuitem" href="/staff/" hreflang="zh-CN">中文</a>
+          <a class="lang-item" role="menuitem" href="/zh-hant/staff/" hreflang="zh-Hant">繁體</a>
+          <a class="lang-item active" role="menuitem" href="/en/staff/" hreflang="en">English</a>
+          <a class="lang-item" role="menuitem" href="/ja/staff/" hreflang="ja">日本語</a></div>
+      </div>
     </div>
   </div>
 </header>
@@ -232,6 +246,21 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     <span>Built with DeepSeek · Hosted on GitHub Pages</span>
   </div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var toggle = document.getElementById('langToggle');
+  var menu = document.getElementById('langMenu');
+  if (!toggle || !menu) return;
+  function close() { menu.classList.remove('on'); toggle.setAttribute('aria-expanded', 'false'); }
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.classList.toggle('on');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
