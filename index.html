@@ -9,6 +9,12 @@
 <meta property="og:title" content="林竹海寒 | VOCALOID 制作人" />
 <meta property="og:description" content="林竹海寒 — 00后VOCALOID制作人、唱作人。作词/作曲/编曲/制作全流程。合作艺人：洛天依、初音ミク。" />
 <meta property="og:url" content="https://umisamu.github.io/" />
+<link rel="canonical" href="https://umisamu.github.io/" />
+<link rel="alternate" hreflang="zh-CN" href="https://umisamu.github.io/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://umisamu.github.io/zh-hant/" />
+<link rel="alternate" hreflang="en" href="https://umisamu.github.io/en/" />
+<link rel="alternate" hreflang="ja" href="https://umisamu.github.io/ja/" />
+<link rel="alternate" hreflang="x-default" href="https://umisamu.github.io/" />
 <meta property="og:image" content="https://umisamu.github.io/cover1.jpg" />
 <meta property="og:image:alt" content="林竹海寒《余晖》封面" />
 <meta property="og:site_name" content="林竹海寒" />
@@ -728,8 +734,29 @@
     try { localStorage.setItem(LANG_STORE_KEY, lang); } catch (e) {}
   }
 
+  const LANG_PATH = { zh: '/', 'zh-Hant': '/zh-hant/', en: '/en/', ja: '/ja/' };
+
+  // 由地址决定语言：/en/ /ja/ /zh-hant/；根目录不强制，交给记忆和浏览器语言
+  function pathLang() {
+    const p = location.pathname.toLowerCase();
+    if (p.indexOf('/en/') === 0) return 'en';
+    if (p.indexOf('/ja/') === 0) return 'ja';
+    if (p.indexOf('/zh-hant/') === 0) return 'zh-Hant';
+    return null;
+  }
+
+  // 把地址切到当前语言，方便直接复制分享
+  function syncPath(lang) {
+    const target = LANG_PATH[lang] || '/';
+    if (location.pathname !== target) {
+      try { history.replaceState(null, '', target + (location.hash || '')); } catch (e) {}
+    }
+  }
+
   // 浏览器语言猜一个：zh-TW/HK/MO/Hant → 繁；zh / zh-CN / zh-SG → 简；ja → 日；en → EN
   function detectLang() {
+    const fromPath = pathLang();
+    if (fromPath) return fromPath;
     const saved = readSavedLang();
     if (saved && i18n[saved]) return saved;
     const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
@@ -825,6 +852,7 @@
   }
 
   function applyLang(lang, btn) {
+    if (!i18n[lang]) return;
     currentLang = lang;
     const target = btn || document.querySelector('.lang-item[data-lang="' + lang + '"]');
     document.querySelectorAll('.lang-item').forEach(b => b.classList.toggle('active', b === target));
@@ -842,6 +870,7 @@
     const cur = document.getElementById('langCurrent');
     if (cur) cur.textContent = LANG_LABEL[lang] || '中';
     applyArtistName();
+    syncPath(lang);
   }
 
   function closeLangMenu() {
