@@ -388,7 +388,7 @@
   .btn-bounce{animation:btnBounce .36s cubic-bezier(.2,.8,.2,1)}
 
   /* BACK TO TOP */
-  .back-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
+  .back-top{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:70;
     width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
     background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--line);color:var(--muted);box-shadow:0 12px 32px -14px rgba(0,0,0,.65);
@@ -399,7 +399,7 @@
   .back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .back-top.show:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
   .back-top:active{transform:scale(.94)}
-  .back-top.lift{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .back-top.lift{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   html[data-theme="light"] .back-top{background:rgba(255,255,255,.9)}
 
   /* 首屏标题：移动端按行宽自适应 */
@@ -460,6 +460,18 @@
 
   .drawer-foot .share-btn{margin-bottom:8px}
   .share-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 右下角分享按钮（回顶下方） */
+  .share-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    box-shadow:0 12px 32px -14px rgba(0,0,0,.65);
+    transition:opacity .26s ease,visibility .26s,color .2s,border-color .2s,transform .2s}
+  .share-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .share-fab:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  .share-fab:active{transform:scale(.94)}
+  .share-fab.hide{opacity:0;visibility:hidden;pointer-events:none}
+  html[data-theme="light"] .share-fab{background:rgba(255,255,255,.92)}
 </style>
 </head>
 <body>
@@ -941,6 +953,9 @@
     <div class="work-links" id="wmLinks"></div>
   </div>
 </div>
+<button class="share-fab" id="shareFab" aria-label="分享本站" title="分享本站">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4 8.5 7.5M12 4l3.5 3.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>
+</button>
 <button class="back-top" id="backTop" aria-label="回到顶部" title="回到顶部">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -1341,6 +1356,8 @@
       var open = !!(player && player.classList.contains('on'));
       btn.classList.toggle('show', y > THRESHOLD && !open);
       btn.classList.toggle('lift', open);
+      var fab2 = document.getElementById('shareFab');
+      if (fab2) fab2.classList.toggle('hide', open);
       btn.setAttribute('aria-hidden', (y > THRESHOLD && !open) ? 'false' : 'true');
     }
 
@@ -1359,6 +1376,12 @@
     btn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    var fab = document.getElementById('shareFab');
+    if (fab) {
+      fab.addEventListener('click', function () {
+        if (window.__shareSite) window.__shareSite();
+      });
+    }
   })();
 
 
@@ -1440,7 +1463,7 @@
       document.body.removeChild(ta);
       if (typeof toast === 'function') toast(dict().share_copied || '链接已复制');
     }
-    btn.addEventListener('click', function () {
+    function doShare() {
       var url = location.origin + '/';
       var d = dict();
       var data = { title: d.share_text || document.title, text: d.share_text || '', url: url };
@@ -1453,7 +1476,9 @@
       } else {
         fallbackCopy(url);
       }
-    });
+    }
+    btn.addEventListener('click', doShare);
+    window.__shareSite = doShare;
   })();
 
   document.getElementById('year').textContent = new Date().getFullYear();
