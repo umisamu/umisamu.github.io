@@ -285,6 +285,7 @@
         <button class="lang-btn active" data-lang="zh" onclick="setLang('zh', this)">中</button>
         <button class="lang-btn" data-lang="en" onclick="setLang('en', this)">EN</button>
         <button class="lang-btn" data-lang="ja" onclick="setLang('ja', this)">日</button>
+        <button class="lang-btn" data-lang="zh-Hant" onclick="setLang('zh-Hant', this)">繁</button>
       </div>
     </div>
   </div>
@@ -608,6 +609,27 @@
       contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建',
       modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
     },
+    'zh-Hant': {
+      logo: '林竹海寒<span>.</span>Umisamu', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
+      hero_tag: '最新合作曲《餘暉》· Umisamu & 洛天依', hero_title: '把程式碼寫成旋律<br /><span class="grad">讓虛擬歌手開口</span>',
+      hero_desc: '00後VOCALOID製作人 / 唱作人。作曲、作詞、編曲、製作全包，合作過洛天依與初音ミク。風格在流行、電子與古風意象之間游走。',
+      hero_btn1: '▶ 去網易雲聽', hero_btn2: 'B站看現場', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作',
+      sec_releases: '最新發行', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
+      track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象', track2_note: '洛天依 & Umisamu · BPM 103', track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
+      avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
+      about_title: '關於 Umisamu (林竹海寒)', about_p1: '00後VOCALOID製作人、歌手。作曲、作詞、編曲、製作全流程一人包辦，合作藝人包括洛天依與初音ミク。作品以流行旋律為底，常融入電子質感與古風意象。',
+      about_p2: '代表作《餘暉》《冰繼》《ぜったいレイド（絕對零度）》。其中《餘暉》與洛天依合作，《冰繼》同樣由洛天依演唱、Umisamu擔任作曲/作詞/製作，《絕對零度》則與くれぴい、初音ミク合作，是一首日語電子曲。',
+      tag1: '流行', tag2: '電子', tag3: '古風意象', tag4: '詞曲編曲', tag5: '製作人', sec_support: '支持 Umisamu',
+      card_yun: '網易雲音樂', card_yun_p: '關注歌手主頁，收藏單曲，第一時間收到新歌通知。', btn_yun: '去關注',
+      card_qq: 'QQ 音樂', card_qq_p: '在 QQ 音樂關注歌手，把歌單分享給朋友，也是支持。', btn_qq: '去 QQ 音樂',
+      card_bili: '嗶哩嗶哩', card_bili_p: '看 PV、調校現場、製作幕後，B 站空間第一手更新。', btn_bili: '去 B 站空間',
+      card_yt: 'YouTube', card_yt_p: '訂閱頻道，新歌 MV 與製作花絮第一時間看到。', btn_yt: '去 YouTube',
+      card_sp: 'Spotify', card_sp_p: '在 Spotify 關注歌手，把喜歡的曲子加進歌單。', btn_sp: '去 Spotify',
+      card_am: 'Apple Music', card_am_p: '在 Apple Music 關注歌手，隨時離線收聽。', btn_am: '去 Apple Music',
+      card_mail: '合作聯繫', card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。', btn_mail: '寄信',
+      contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置',
+      modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
+    },
     en: {
       logo: 'Umisamu<span>.</span>Music', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
       hero_tag: 'Latest Collab: Afterglow · Umisamu & Luo Tianyi', hero_title: 'Writing code into melodies<br /><span class="grad">Giving virtual singers a voice</span>',
@@ -666,8 +688,7 @@
       const key = el.getAttribute('data-i18n-html');
       if (dict[key]) el.innerHTML = dict[key];
     });
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-  }
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
   const io = new IntersectionObserver((entries) => {
@@ -705,7 +726,7 @@
   function playTrack(songKey) {
     const song = songDB[songKey];
     if (!song || !song.src) {
-      toast(currentLang === 'zh' ? '这首暂无外链配置' : 'No embed link');
+      toast(currentLang === 'zh' ? '这首暂无外链配置' : currentLang === 'zh-Hant' ? '這首暫無外鏈設定' : 'No embed link');
       return;
     }
 
@@ -778,7 +799,7 @@
   let activeLyric = -1;
 
   function lyricLabel(){
-    return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : "歌词";
+    return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : currentLang === "zh" ? "歌词" : "歌詞";
   }
 
   async function ensureLyrics(){
@@ -843,7 +864,7 @@
 
   document.getElementById("pLyric").addEventListener("click", () => {
     const layer = document.getElementById("lyricsLayer");
-    if (!lyricNodes.length) { toast(currentLang === "en" ? "No lyrics for this track" : "这首歌暂无歌词"); return; }
+    if (!lyricNodes.length) { toast(currentLang === "en" ? "No lyrics for this track" : currentLang === "zh-Hant" ? "這首歌暫無歌詞" : "这首歌暂无歌词"); return; }
     layer.classList.toggle("on");
     if (layer.classList.contains("on")) syncLyrics();
   });
