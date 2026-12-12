@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<base href="/" />
 <meta charset="UTF-8" />
+<base href="/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-u-32.png" />
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-u-64.png" />
@@ -63,6 +63,8 @@
   .nav-links a:hover{color:var(--accent)}
   .nav-actions{display:flex;gap:8px;align-items:center}
   .nav-mini{font-size:12px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.2s;white-space:nowrap;cursor:pointer;}
+  .nav-mini.staff-mobile{display:none}
+  @media (max-width:900px){ .nav-mini.staff-mobile{display:inline-flex;align-items:center} }
   .nav-mini:hover{color:var(--accent);border-color:var(--accent)}
   
   .lang-switch{position:relative;margin-left:6px}
@@ -305,6 +307,27 @@
   .pi-sp{--i:url("icons/spotify.svg");background-color:#1db954}
   .pi-am{--i:url("icons/applemusic.svg");background-color:#fa243c}
   .pi-mail{--i:url("icons/mail.svg");background-color:var(--gold)}
+
+  /* DISCOGRAPHY */
+  .disco-group{margin-bottom:8px}
+  .disco-year{display:flex;align-items:center;gap:14px;margin:26px 0 16px;font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  .disco-year i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .disco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .disco-item{display:block;border:1px solid transparent;border-radius:14px;padding:8px;transition:background .25s,border-color .25s,transform .25s}
+  .disco-item:hover{background:var(--panel);border-color:var(--line);transform:translateY(-3px)}
+  .disco-cov{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 12px 30px -16px #000}
+  .disco-cov img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+  .disco-item:hover .disco-cov img{transform:scale(1.05)}
+  .disco-play{position:absolute;right:7px;bottom:7px;width:30px;height:30px;border-radius:50%;background:rgba(45,212,191,.93);display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.25s}
+  .disco-play svg{width:14px;height:14px;fill:#04141a;margin-left:2px}
+  .disco-item:hover .disco-play{opacity:1;transform:none}
+  .disco-info{padding:9px 3px 2px}
+  .disco-info b{display:block;font-size:13.5px;font-weight:700;line-height:1.35;margin-bottom:3px}
+  .disco-info span{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+  .disco-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .disco-links a{font-size:10px;line-height:1;padding:4px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);transition:.2s}
+  .disco-links a:hover{color:var(--accent);border-color:var(--accent)}
+  @media(max-width:700px){.disco-grid{grid-template-columns:repeat(2,1fr);gap:10px}.disco-info b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -317,8 +340,10 @@
       <a href="#tracks" data-i18n="nav_tracks">作品</a>
       <a href="#about" data-i18n="nav_about">关于</a>
       <a href="#support" data-i18n="nav_support">支持</a>
+      <a href="/staff/" data-i18n="nav_staff">团队</a>
     </nav>
     <div class="nav-actions">
+      <a href="/staff/" class="nav-mini staff-mobile" data-i18n="nav_staff">团队</a>
       <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener" class="nav-mini qq">QQ音乐</a>
       <a href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener" class="nav-mini bili">B站</a>
       
@@ -479,6 +504,63 @@
         </div>
       </div>
       <button class="expand-btn" type="button" data-more-btn="trackList" data-i18n="expand_more">展开全部作品</button>
+    </div>
+  </section>
+
+  <section class="section" id="discography">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title"><small>Discography</small><span data-i18n="sec_disco">作品集</span></h2>
+        <span class="more" data-i18n="disco_count">4 张发行 · 2025—2026</span>
+      </div>
+      <div class="reveal">
+        <div class="disco-grid">
+        <a class="disco-item" href="https://music.163.com/song?id=3425001706" target="_blank" rel="noopener" title="绝对零度（中文版）">
+          <div class="disco-cov">
+            <img src="/covers/394163800.jpg" alt="绝对零度（中文版） 封面" width="600" height="600" loading="lazy" decoding="async">
+            <span class="disco-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="disco-info">
+            <b>绝对零度（中文版）</b>
+            <span>洛天依 & 林竹海寒 · 2026.08.22</span>
+            <div class="disco-links"><a href="https://music.163.com/song?id=3425001706" target="_blank" rel="noopener">网易云</a><a href="https://www.bilibili.com/video/BV1ty8269Eno" target="_blank" rel="noopener">B站 MV</a><a href="https://open.spotify.com/track/3Wh7coje6HeS10G7Qk2Dru" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </a>
+        <a class="disco-item" href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener" title="ぜったいレイド（绝对零度）">
+          <div class="disco-cov">
+            <img src="/covers/394417990.jpg" alt="ぜったいレイド（绝对零度） 封面" width="600" height="600" loading="lazy" decoding="async">
+            <span class="disco-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="disco-info">
+            <b>ぜったいレイド（绝对零度）</b>
+            <span>林竹海寒 & くれぴい & 初音ミク · 2026.08.21</span>
+            <div class="disco-links"><a href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/003wOpoD3kObJT" target="_blank" rel="noopener">QQ音乐</a><a href="https://music.apple.com/cn/album/6804600711?i=6804600713" target="_blank" rel="noopener">Apple</a><a href="https://www.bilibili.com/video/BV1Mg8t6NEnx" target="_blank" rel="noopener">B站 MV</a><a href="https://www.youtube.com/watch?v=9PhQ1ILH5EA" target="_blank" rel="noopener">YouTube MV</a><a href="https://open.spotify.com/track/1Zdxz8clZJoaEE2AODEXGf" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </a>
+        <a class="disco-item" href="https://music.163.com/song?id=3352827791" target="_blank" rel="noopener" title="余晖">
+          <div class="disco-cov">
+            <img src="/covers/363422653.jpg" alt="余晖 封面" width="600" height="600" loading="lazy" decoding="async">
+            <span class="disco-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="disco-info">
+            <b>余晖</b>
+            <span>洛天依 & 林竹海寒 · 2026.02.23</span>
+            <div class="disco-links"><a href="https://music.163.com/song?id=3352827791" target="_blank" rel="noopener">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/001tjXj61YH3M5" target="_blank" rel="noopener">QQ音乐</a><a href="https://music.apple.com/cn/album/1879711410?i=1879711413" target="_blank" rel="noopener">Apple</a><a href="https://www.bilibili.com/video/BV1EgfqB7EZn" target="_blank" rel="noopener">B站 MV</a><a href="https://www.youtube.com/watch?v=DmZyOQcU9HY" target="_blank" rel="noopener">YouTube MV</a></div>
+          </div>
+        </a>
+        <a class="disco-item" href="https://music.163.com/song?id=3321646501" target="_blank" rel="noopener" title="冰继">
+          <div class="disco-cov">
+            <img src="/covers/351840710.jpg" alt="冰继 封面" width="600" height="600" loading="lazy" decoding="async">
+            <span class="disco-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="disco-info">
+            <b>冰继</b>
+            <span>洛天依 & 林竹海寒 · 2025.11.23</span>
+            <div class="disco-links"><a href="https://music.163.com/song?id=3321646501" target="_blank" rel="noopener">网易云</a><a href="https://y.qq.com/n/ryqq/songDetail/002dAsfT1Vkqjb" target="_blank" rel="noopener">QQ音乐</a><a href="https://music.apple.com/cn/album/1855775286?i=1855775289" target="_blank" rel="noopener">Apple</a><a href="https://www.bilibili.com/video/BV1kUS4BME9K" target="_blank" rel="noopener">B站 MV</a><a href="https://www.youtube.com/watch?v=Q4WdnQlral0" target="_blank" rel="noopener">YouTube MV</a><a href="https://open.spotify.com/track/1SBQ8wT61PFZnsFosFdelI" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -691,11 +773,11 @@
   // 语言字典保持不变
   const i18n = {
     zh: {
-      logo: '林竹海寒', nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
+      logo: '林竹海寒', nav_staff: '团队', nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
       hero_tag: '最新合作曲《绝对零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br /><span class="grad">传达心中的想法。</span>',
       hero_desc: '00后VOCALOID制作人 / 唱作人。作曲、编曲、制作全包，合作过洛天依与初音ミク。风格在流行、电子与古风意象之间游走。',
       hero_btn1: '▶ 去网易云听', hero_btn2: 'B站看现场', meta1: '创作歌曲', meta2: '合作艺人', meta3: '全流程制作', meta4_value: '20万+', meta4_label: '全球收听量',
-      sec_releases: '最新发行', sec_more: '查看全部作品 →', sec_tracks: '精选作品', sec_links: '全部播放列表 →',
+      sec_releases: '最新发行', sec_disco: '作品集', disco_count: '4 张发行 · 2025—2026', sec_more: '查看全部作品 →', sec_tracks: '精选作品', sec_links: '全部播放列表 →',
       track1_note: 'Umisamu & 洛天依 · 流行 / 古风意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日语 / 电子',
       track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '网易云独家',
       avatar_fallback: 'Umisamu<br />VOCALOID 制作人 / 唱作人<br /><br />把 avatar.jpg 放同目录',
@@ -715,11 +797,11 @@
       expand_more: '展开全部作品', expand_less: '收起',
     },
     'zh-Hant': {
-      logo: '林竹海寒', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
+      logo: '林竹海寒', nav_staff: '團隊', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
       hero_tag: '最新合作曲《絕對零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br /><span class="grad">傳達心中的想法。</span>',
       hero_desc: '00後VOCALOID製作人 / 唱作人。作曲、編曲、製作全包，合作過洛天依與初音ミク。風格在流行、電子與古風意象之間游走。',
       hero_btn1: '▶ 去網易雲聽', hero_btn2: 'B站看現場', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作', meta4_value: '20萬+', meta4_label: '全球收聽量',
-      sec_releases: '最新發行', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
+      sec_releases: '最新發行', sec_disco: '作品集', disco_count: '4 張發行 · 2025—2026', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
       track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
       track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '網易雲獨家',
       avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
@@ -739,11 +821,11 @@
       expand_more: '展開全部作品', expand_less: '收合',
     },
     en: {
-      logo: 'Umisamu', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
+      logo: 'Umisamu', nav_staff: 'Staff', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
       hero_tag: 'Latest Collab: "Absolute Zero" · Umisamu & Kurepii & Hatsune Miku', hero_title: 'In my own way,<br /><span class="grad">conveying what is in my heart.</span>',
       hero_desc: 'Post-00s VOCALOID producer and singer-songwriter. Composing, arranging, and producing all in one. Collaborated with Luo Tianyi and Hatsune Miku. A style wandering between pop, electronic, and ancient imagery.',
       hero_btn1: '▶ Listen on NetEase', hero_btn2: 'Watch on Bilibili', meta1: 'Songs Written', meta2: 'Collaborators', meta3: 'All-in-one Production', meta4_value: '200K+', meta4_label: 'Global Streams',
-      sec_releases: 'Latest Releases', sec_more: 'View All Works →', sec_tracks: 'Selected Tracks', sec_links: 'Full Playlist →',
+      sec_releases: 'Latest Releases', sec_disco: 'Discography', disco_count: '4 releases · 2025—2026', sec_more: 'View All Works →', sec_tracks: 'Selected Tracks', sec_links: 'Full Playlist →',
       track1_note: 'Umisamu & Luo Tianyi · Pop / Ancient Vibe', track2_note: 'Luo Tianyi & Umisamu · Pop', track3_note: 'Umisamu & Kurepii & Hatsune Miku · J-Pop / Electronic',
       track4_note: 'Luo Tianyi & Umisamu · Chinese ver.', badge_excl: 'NetEase Exclusive',
       avatar_fallback: 'Umisamu<br />VOCALOID Producer / Singer<br /><br />Put avatar.jpg here',
@@ -763,11 +845,11 @@
       expand_more: 'Show all works', expand_less: 'Show less',
     },
     ja: {
-      logo: 'うみさむ', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
+      logo: 'うみさむ', nav_staff: 'スタッフ', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
       hero_tag: '最新コラボ曲「絶対零度」· Umisamu & くれぴい & 初音ミク', hero_title: '自分なりのやり方で、<br /><span class="grad">心の中の想いを伝える。</span>',
       hero_desc: '00年代生まれのVOCALOIDプロデューサー、シンガーソングライター。作曲・編曲・制作を一人で手掛け、洛天依（ルォ・テンイ）や初音ミクとのコラボ経験を持つ。ポップス、エレクトロニカ、古風なイメージが交錯するスタイル。',
       hero_btn1: '▶ NetEaseで聴く', hero_btn2: 'Bilibiliで見る', meta1: '制作楽曲', meta2: 'コラボ', meta3: 'ワンストップ制作', meta4_value: '20万+', meta4_label: '全世界再生数',
-      sec_releases: '最新リリース', sec_more: '全作品を見る →', sec_tracks: '選りすぐりの楽曲', sec_links: '全プレイリスト →',
+      sec_releases: '最新リリース', sec_disco: 'ディスコグラフィー', disco_count: '4作品 · 2025—2026', sec_more: '全作品を見る →', sec_tracks: '選りすぐりの楽曲', sec_links: '全プレイリスト →',
       track1_note: 'Umisamu & 洛天依 · ポップ / 古風', track2_note: '洛天依 & Umisamu · ポップ', track3_note: 'Umisamu & くれぴい & 初音ミク · J-POP / エレクトロ',
       track4_note: '洛天依 & Umisamu · 中国語版', badge_excl: '網易雲独占',
       avatar_fallback: 'Umisamu<br />VOCALOIDプロデューサー / シンガー<br /><br />avatar.jpgを配置',
@@ -938,6 +1020,8 @@
     const logoLink = document.querySelector('a.logo');
     if (logoLink) logoLink.setAttribute('aria-label', logoName);
     syncPath(lang);
+    const staffLinks = document.querySelectorAll('a[data-i18n="nav_staff"]');
+    staffLinks.forEach(a => { a.href = (LANG_PATH[lang] || '/') + 'staff/'; });
   }
 
   function closeLangMenu() {
