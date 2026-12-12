@@ -383,9 +383,12 @@
     width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
     background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--line);color:var(--muted);box-shadow:0 12px 32px -14px rgba(0,0,0,.65);
-    transition:bottom .38s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s,transform .2s,background .2s}
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);
+    transition:opacity .28s ease,visibility .28s,transform .28s cubic-bezier(.2,.8,.2,1),
+      bottom .38s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s,background .2s}
+  .back-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   .back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .back-top:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  .back-top.show:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
   .back-top:active{transform:scale(.94)}
   .back-top.lift{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   html[data-theme="light"] .back-top{background:rgba(255,255,255,.9)}
@@ -1213,22 +1216,33 @@
   })();
 
 
-  // ---- 回到顶部 ----
+  // ---- 回到顶部（滚动后出现，到顶消失）----
   (function initBackTop() {
     var btn = document.getElementById('backTop');
     var player = document.getElementById('playerContainer');
     if (!btn) return;
+    var THRESHOLD = 300;
+
     function sync() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       var open = !!(player && player.classList.contains('on'));
+      btn.classList.toggle('show', y > THRESHOLD && !open);
       btn.classList.toggle('lift', open);
-      btn.setAttribute('aria-hidden', open ? 'true' : 'false');
-      btn.style.pointerEvents = open ? 'none' : '';
-      btn.style.opacity = open ? '0' : '';
+      btn.setAttribute('aria-hidden', (y > THRESHOLD && !open) ? 'false' : 'true');
     }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { sync(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', sync);
     if (player && window.MutationObserver) {
       new MutationObserver(sync).observe(player, { attributes: true, attributeFilter: ['class'] });
     }
     sync();
+
     btn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
