@@ -95,9 +95,6 @@
   .release-body h3{font-size:16px;font-weight:700}
   .release-body .meta{font-size:12px;color:var(--muted);margin-top:5px}
   .platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-  .embed{margin-top:14px}
-  .embed-label{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
-  .embed iframe{display:block;width:100%;max-width:400px;border:0;border-radius:12px;background:#0d1420;overflow:hidden}
   .platforms a{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s}
   .platforms a:hover{color:var(--accent);border-color:var(--accent)}
   .platforms a.yun{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
@@ -237,7 +234,6 @@
     .hero::after { background: radial-gradient(circle, rgba(2,132,199,.12), transparent 65%); }
     .btn-primary { color: #06231f; }
     .release:hover, .card:hover, .release:hover .cover, .card:hover .cover { border-color: #c3cfe0; }
-    .embed iframe { background: #ffffff; }
     .portrait { background: #e9eef6; box-shadow: 0 20px 40px -20px rgba(15,23,42,.16); }
     .portrait .fallback {
       background:
@@ -283,9 +279,9 @@
       
       <div class="lang-switch">
         <button class="lang-btn active" data-lang="zh" onclick="setLang('zh', this)">中</button>
+        <button class="lang-btn" data-lang="zh-Hant" onclick="setLang('zh-Hant', this)">繁</button>
         <button class="lang-btn" data-lang="en" onclick="setLang('en', this)">EN</button>
         <button class="lang-btn" data-lang="ja" onclick="setLang('ja', this)">日</button>
-        <button class="lang-btn" data-lang="zh-Hant" onclick="setLang('zh-Hant', this)">繁</button>
       </div>
     </div>
   </div>
@@ -364,10 +360,6 @@
               <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
-            </div>
-            <div class="embed">
-              <div class="embed-label">网易云试听</div>
-              <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="96" src="https://music.163.com/m/outchain/player?type=2&amp;id=3425565619&amp;auto=0&amp;height=66" loading="lazy" allow="autoplay"></iframe>
             </div>
           </div>
         </article>
