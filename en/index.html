@@ -370,6 +370,12 @@
   .disco-more:hover{color:var(--accent);border-color:var(--accent)}
   .disco-more svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
   .disco-grid.expanded + .disco-more svg{transform:rotate(180deg)}
+
+  /* FOLD MOTION（三处折叠统一） */
+  .track{transition:background .2s,opacity .34s ease,transform .34s cubic-bezier(.2,.8,.2,1)}
+  .expand-btn,.disco-more{transition:opacity .22s ease,transform .22s ease,color .2s,border-color .2s}
+  .expand-btn:active,.disco-more:active{transform:scale(.965)}
+  .label-swap{opacity:0;transform:translateY(-5px)}
 </style>
 </head>
 <body>
@@ -1204,7 +1210,8 @@
       if (busy) return;
       var open = !grid.classList.contains('expanded');
       grid.classList.toggle('expanded', open);
-      sync();
+      more.classList.add('label-swap');
+      window.setTimeout(function () { sync(); more.classList.remove('label-swap'); }, 110);
       if (open) { expand(); } else { collapse(); }
     });
 
@@ -1589,6 +1596,40 @@
     });
   })();
 
+  // ---- 折叠动效工具 ----
+  function foldSwapLabel(host, apply) {
+    host.classList.add('label-swap');
+    window.setTimeout(function () { apply(); host.classList.remove('label-swap'); }, 110);
+  }
+  function foldItem(el, show, delay) {
+    delay = delay || 0;
+    el.style.transition = 'opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1)';
+    el.style.transitionDelay = delay + 'ms';
+    if (show) {
+      el.classList.add('in');
+      el.hidden = false;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px) scale(.97)';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.style.opacity = '';
+          el.style.transform = '';
+        });
+      });
+      window.setTimeout(function () { el.style.transition = ''; el.style.transitionDelay = ''; }, delay + 420);
+    } else {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(10px) scale(.98)';
+      window.setTimeout(function () {
+        el.hidden = true;
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.transition = '';
+        el.style.transitionDelay = '';
+      }, delay + 340);
+    }
+  }
+
   // 排序：按 data-date 倒序，最新的三个默认在前，其余收起
   (function sortWorks(){
     document.querySelectorAll('[data-sort]').forEach(group => {
@@ -1605,20 +1646,27 @@
     });
   })();
 
-  // 折叠：每次只显示前 3 个，其余收起
+  // 折叠：每次只显示前 3 个，其余收起（带动效）
   (function setupCollapse(){
     document.querySelectorAll('[data-more-btn]').forEach(btn => {
       const group = document.getElementById(btn.getAttribute('data-more-btn'));
       if (!group) return;
       const extras = Array.from(group.querySelectorAll('[data-more]'));
       if (!extras.length) { btn.remove(); return; }
+      let busy = false;
+      btn.setAttribute('aria-expanded', 'false');
       btn.addEventListener('click', () => {
-        const open = btn.classList.toggle('open');
-        extras.forEach(el => { el.hidden = !open; });
+        if (busy) return;
+        busy = true;
+        const open = !btn.classList.contains('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         const key = open ? 'expand_less' : 'expand_more';
         btn.setAttribute('data-i18n', key);
         const dict = i18n[currentLang] || i18n.zh;
-        btn.textContent = dict[key] || '';
+        foldSwapLabel(btn, () => { btn.textContent = dict[key] || ''; });
+        extras.forEach((el, i) => foldItem(el, open, i * 70));
+        window.setTimeout(() => { busy = false; }, extras.length * 70 + 430);
       });
     });
   })();
