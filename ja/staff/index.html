@@ -144,6 +144,21 @@ html[data-theme="light"] .theme-toggle .t-dark{display:inline}
 .back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .back-top.show:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
 .back-top.show:active{transform:scale(.94)}
+
+.credit{position:relative;cursor:pointer}
+.credit::after{content:"";position:absolute;right:16px;top:22px;width:8px;height:8px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.credit.open::after{transform:rotate(-135deg);border-color:var(--accent)}
+.credit:hover::after{border-color:var(--accent)}
+.credit h3{padding-right:26px}
+.credit .rows{max-height:0;opacity:0;overflow:hidden;margin:0;
+  transition:max-height .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease,margin .3s ease}
+.credit.open .rows{max-height:520px;opacity:1;margin-bottom:10px}
+.credit .mv{max-height:0;opacity:0;overflow:hidden;margin:0;
+  transition:max-height .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease,margin .3s ease}
+.credit.open .mv{max-height:44px;opacity:1;margin-top:10px}
+.credit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -365,6 +380,27 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }, { passive: true });
   sync();
   btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+
+(function () {
+  var cards = document.querySelectorAll('.credit');
+  Array.prototype.forEach.call(cards, function (c) {
+    c.setAttribute('role', 'button');
+    c.setAttribute('tabindex', '0');
+    c.setAttribute('aria-expanded', 'false');
+    function toggle() {
+      var open = c.classList.toggle('open');
+      c.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      toggle();
+    });
+    c.addEventListener('keydown', function (e) {
+      if (e.target !== c) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
 })();
 </script>
 <button class="back-top" id="backTop" aria-label="back to top" title="back to top">
