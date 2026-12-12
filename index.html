@@ -100,6 +100,9 @@
   .platforms a.yun{color:#ff6b6b;border-color:rgba(255,107,107,.35)}
   .platforms a.qq{color:#31c27c;border-color:rgba(49,194,124,.35)}
   .platforms a.bili{color:#fb7299;border-color:rgba(251,114,153,.35)}
+  .preview-note{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .preview-note a{color:var(--accent);border-bottom:1px solid rgba(125,211,252,.4);transition:.2s}
+  .preview-note a:hover{opacity:.7}
 
   /* TRACKS */
   .track{display:grid;grid-template-columns:34px 1fr auto auto;gap:18px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
@@ -329,6 +332,10 @@
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
             </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3352827791" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
+            </div>
           </div>
         </article>
 
@@ -345,6 +352,10 @@
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
             </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3321646501" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
+            </div>
           </div>
         </article>
 
@@ -360,6 +371,10 @@
               <a class="yun" href="https://163cn.tv/bm3b1F3v" target="_blank" rel="noopener">网易云</a>
               <a class="qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=t6XQSytnqF4x" target="_blank" rel="noopener">QQ音乐</a>
               <a class="bili" href="https://bili2233.cn/XDsRyJc" target="_blank" rel="noopener">B站</a>
+            </div>
+            <div class="preview-note">
+              <span data-i18n="preview_tag">副歌试听 30 秒</span>
+              <a href="https://music.163.com/song?id=3425565619" target="_blank" rel="noopener"><span data-i18n="preview_full">完整版</span> →</a>
             </div>
           </div>
         </article>
@@ -600,6 +615,7 @@
       card_mail: '合作联系', card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。', btn_mail: '发邮件',
       contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建',
       modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
+      preview_tag: '副歌试听 30 秒', preview_full: '完整版',
     },
     'zh-Hant': {
       logo: '林竹海寒<span>.</span>Umisamu', nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
@@ -621,6 +637,7 @@
       card_mail: '合作聯繫', card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。', btn_mail: '寄信',
       contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置',
       modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
+      preview_tag: '副歌試聽 30 秒', preview_full: '完整版',
     },
     en: {
       logo: 'Umisamu<span>.</span>Music', nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
@@ -642,6 +659,7 @@
       card_mail: 'Business Inquiries', card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.', btn_mail: 'Email Me',
       contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Built with DeepSeek',
       modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
+      preview_tag: '30s chorus preview', preview_full: 'Full version',
     },
     ja: {
       logo: '林竹海寒<span>.</span>Umisamu', nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
@@ -663,6 +681,7 @@
       card_mail: 'お問い合わせ', card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。', btn_mail: 'メールを送る',
       contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'DeepSeek で構築',
       modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
+      preview_tag: 'サビ30秒試聴', preview_full: 'フル尺',
     }
   };
 
@@ -742,9 +761,9 @@
 
   // 网易云音频接口（无需 iframe，绕过安全策略）
   const songDB = {
-    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3', title: '余晖' }, 
-    'bingji': { id: '3321646501', src: 'audio/bingji.mp3', title: '冰继' }, 
-    'zero': { id: '3425565619', src: 'audio/zero.mp3', title: 'ぜったいレイド（绝对零度）' } 
+    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3?v=2', title: '余晖' }, 
+    'bingji': { id: '3321646501', src: 'audio/bingji.mp3?v=2', title: '冰继' }, 
+    'zero': { id: '3425565619', src: 'audio/zero.mp3?v=2', title: 'ぜったいレイド（绝对零度）' } 
   };
 
   function playTrack(songKey) {
@@ -814,7 +833,7 @@
 
   audio.addEventListener('ended', () => {
     pPlay.innerHTML = ICON_PLAY;
-    pState.textContent = 'Ended';
+    pState.textContent = currentLang === 'zh' ? '试听结束' : currentLang === 'zh-Hant' ? '試聽結束' : currentLang === 'en' ? 'Preview ended' : '試聴終了';
     progressBar.style.width = '0%';
   });
   // ================= 实时歌词 =================
