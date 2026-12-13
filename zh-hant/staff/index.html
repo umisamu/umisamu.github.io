@@ -254,6 +254,66 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 
   .foot .ver{font-style:normal;opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:2px}
 </style>
+<script>
+/* GEO LANG V1 */
+(function () {
+  var KEY = 'umisamu-geo';
+  var force = /[?&]geo=1/.test(location.search);
+  if (!force) {
+    try {
+      if (sessionStorage.getItem(KEY)) return;
+      if (localStorage.getItem('umisamu-lang')) return;
+    } catch (e) {}
+  }
+  var ua = navigator.userAgent || '';
+  if (navigator.webdriver || /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|preview|headless|googlebot|bingbot|baiduspider|yandex/i.test(ua)) return;
+
+  var MAP = { CN: 'zh', SG: 'zh', TW: 'zh-hant', HK: 'zh-hant', MO: 'zh-hant', JP: 'ja' };
+  var p = location.pathname;
+  var m = p.match(/^\/(en|ja|zh-hant)(\/|$)/);
+  var urlLang = m ? m[1] : 'zh';
+  var inStaff = /\/staff\/?$/.test(p);
+
+  function path(lang) {
+    if (lang === 'zh') return inStaff ? '/staff/' : '/';
+    return '/' + lang + (inStaff ? '/staff/' : '/');
+  }
+  function mark(v) { try { sessionStorage.setItem(KEY, v); } catch (e) {} }
+
+  function apply(cc) {
+    var lang = MAP[cc] || 'en';
+    mark(lang);
+    if (lang !== urlLang) {
+      var q = location.search;
+      if (force) {
+        var parts = q.replace(/^\?/, '').split('&').filter(function (x) { return x && x !== 'geo=1'; });
+        q = parts.length ? '?' + parts.join('&') : '';
+      }
+      location.replace(path(lang) + q + location.hash);
+      return;
+    }
+    var live = window.__currentLang;
+    if (live && live !== lang && typeof window.__applyLang === 'function') {
+      try { window.__applyLang(lang); } catch (e) {}
+    }
+  }
+
+  function get(url, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var o = ctl ? { signal: ctl.signal } : {};
+    if (ctl) setTimeout(function () { ctl.abort(); }, ms);
+    return fetch(url, o).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
+
+  get('https://api.country.is/', 1500)
+    .then(function (d) { return d && d.country; })
+    .catch(function () {
+      return get('https://ipwho.is/', 1800).then(function (d) { return d && d.country_code; });
+    })
+    .then(function (cc) { if (cc) apply(cc); else mark('none'); })
+    .catch(function () { mark('none'); });
+})();
+</script>
 </head>
 <body>
 <!-- SPLASH V2 -->
