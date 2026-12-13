@@ -23,6 +23,10 @@
 <script>
 (function () {
   try {
+    if (localStorage.getItem('umisamu-theme-ver') !== '4') {
+      localStorage.removeItem('umisamu-theme-mode');
+      localStorage.setItem('umisamu-theme-ver', '4');
+    }
     var m = localStorage.getItem('umisamu-theme-mode') || 'auto';
     var light = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
     var root = document.documentElement;
@@ -144,6 +148,28 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   html[data-theme-mode="dark"] .theme-toggle .i-moon{display:block}
   html[data-theme-mode="dark"] .theme-toggle .t-dark{display:inline}
   .theme-toggle .i-auto path{fill:currentColor;stroke:none}
+  /* 主题展开面板 */
+  .theme-group .theme-toggle{position:relative}
+  .theme-toggle .chev{width:14px;height:14px;margin-left:auto;flex:none;opacity:.65;transition:transform .3s ease}
+  .theme-group.open .theme-toggle .chev{transform:rotate(180deg)}
+  .theme-group.open .theme-toggle{border-color:var(--accent);color:var(--accent)}
+  .theme-menu{max-height:0;overflow:hidden;opacity:0;transform:translateY(-4px);
+    transition:max-height .34s cubic-bezier(.4,0,.2,1),opacity .26s ease,transform .3s ease,margin-top .3s ease}
+  .theme-group.open .theme-menu{max-height:176px;opacity:1;transform:none;margin-top:8px}
+  .theme-opt{display:flex;align-items:center;gap:9px;width:100%;padding:9px 12px;border-radius:9px;
+    font-size:12.5px;color:var(--muted);transition:background .18s,color .18s;text-align:left}
+  .theme-opt svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .theme-opt .i-auto path{fill:currentColor;stroke:none}
+  .theme-opt .check{margin-left:auto;width:13px;height:13px;opacity:0;stroke-width:2.4}
+  .theme-opt:hover{background:var(--panel-2);color:var(--text)}
+  html[data-theme-mode="auto"] .theme-opt[data-tmode="auto"],
+  html[data-theme-mode="light"] .theme-opt[data-tmode="light"],
+  html[data-theme-mode="dark"] .theme-opt[data-tmode="dark"]{color:var(--accent)}
+  html[data-theme-mode="auto"] .theme-opt[data-tmode="auto"] .check,
+  html[data-theme-mode="light"] .theme-opt[data-tmode="light"] .check,
+  html[data-theme-mode="dark"] .theme-opt[data-tmode="dark"] .check{opacity:1}
+
 .back-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--muted);box-shadow:0 12px 32px -14px rgba(0,0,0,.45);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .28s ease,visibility .28s,transform .28s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s}
 .back-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .back-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -265,14 +291,20 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4 8.5 7.5M12 4l3.5 3.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>
       <span>このサイトをシェア</span>
     </button>
-    <button class="theme-toggle" id="themeToggle">
+    <div class="theme-group" id="themeGroup">
+    <button class="theme-toggle" id="themeToggle" aria-expanded="false" aria-controls="themeMenu">
       <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <span class="t-auto">システム</span>
-      <span class="t-light">ライトモード</span>
-      <span class="t-dark">ダークモード</span>
+      <span class="t-auto">システム</span><span class="t-light">ライトモード</span><span class="t-dark">ダークモード</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
+    <div class="theme-menu" id="themeMenu">
+      <button class="theme-opt" data-tmode="auto"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg><span>システム</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
+      <button class="theme-opt" data-tmode="light"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>ライトモード</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
+      <button class="theme-opt" data-tmode="dark"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>ダークモード</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
+    </div>
+  </div>
   </div>
 </aside>
 
@@ -412,7 +444,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 (function () {
   var root = document.documentElement;
-  var tBtn = document.getElementById('themeToggle');
+  var tmGroup = document.getElementById('themeGroup');
+  var tmBtn = document.getElementById('themeToggle');
+  var tmMenu = document.getElementById('themeMenu');
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   try { localStorage.removeItem('umisamu-theme'); } catch (e) {}
     function mode() { return root.getAttribute('data-theme-mode') || 'auto'; }
@@ -421,14 +455,31 @@ document.getElementById('year').textContent = new Date().getFullYear();
       root.setAttribute('data-theme', m === 'auto' ? ((mq && mq.matches) ? 'light' : 'dark') : m);
       try { localStorage.setItem('umisamu-theme-mode', m); } catch (e) {}
     }
-  if (tBtn) tBtn.addEventListener('click', function () {
-    apply({ auto: 'light', light: 'dark', dark: 'auto' }[mode()] || 'auto');
-  });
-  if (mq) {
-    var onSys = function () { if (mode() === 'auto') apply('auto'); };
-    if (mq.addEventListener) mq.addEventListener('change', onSys);
-    else if (mq.addListener) mq.addListener(onSys);
-  }
+    function shut() {
+      if (!tmGroup) return;
+      tmGroup.classList.remove('open');
+      if (tmBtn) tmBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (tmBtn && tmGroup) tmBtn.addEventListener('click', function () {
+      var open = tmGroup.classList.toggle('open');
+      tmBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (tmMenu) {
+      var opts = tmMenu.querySelectorAll('[data-tmode]');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].addEventListener('click', function () {
+          apply(this.getAttribute('data-tmode'));
+          shut();
+        });
+      }
+    }
+    if (mq) {
+      var onSys = function () { if (mode() === 'auto') apply('auto'); };
+      if (mq.addEventListener) mq.addEventListener('change', onSys);
+      else if (mq.addListener) mq.addListener(onSys);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+
   var btn = document.getElementById('burgerBtn');
   var drawer = document.getElementById('drawer');
   var mask = document.getElementById('drawerMask');
