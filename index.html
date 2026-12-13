@@ -471,9 +471,61 @@
   .share-fab:active{transform:scale(.94)}
   .share-fab.hide{opacity:0;visibility:hidden;pointer-events:none}
   html[data-theme="light"] .share-fab{background:rgba(255,255,255,.92)}
+  /* === SPLASH V1 === */
+  #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;
+    animation:splashOut .55s cubic-bezier(.4,0,.2,1) 1.55s forwards}
+  #splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:20px}
+  #splash .sp-av{position:relative;width:84px;height:84px;border-radius:50%;background:var(--panel-2);
+    opacity:0;transform:scale(.86);
+    animation:spAvIn .65s cubic-bezier(.22,.8,.3,1) .04s forwards;
+    box-shadow:0 22px 50px -24px rgba(45,212,191,.7)}
+  #splash .sp-av>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  #splash .sp-av::after{content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  #splash .sp-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--accent);
+    opacity:0;animation:spRing 1.7s cubic-bezier(.2,.6,.3,1) .12s 2}
+  #splash .sp-name{margin-top:2px;font-size:12.5px;font-weight:800;letter-spacing:.46em;text-indent:.46em;
+    text-transform:uppercase;color:var(--text);opacity:0;
+    animation:spUp .7s cubic-bezier(.22,.8,.3,1) .34s forwards}
+  #splash .sp-wave{width:132px;height:20px;overflow:visible;opacity:0;
+    animation:spFade .35s ease .5s forwards}
+  #splash .sp-wave path{fill:none;stroke:url(#spGrad);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:200;stroke-dashoffset:200;
+    animation:spDraw .85s cubic-bezier(.4,0,.2,1) .56s forwards}
+  @keyframes spAvIn{to{opacity:1;transform:scale(1)}}
+  @keyframes spRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+  @keyframes spUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes spFade{to{opacity:1}}
+  @keyframes spDraw{to{stroke-dashoffset:0}}
+  @keyframes splashOut{to{opacity:0;visibility:hidden}}
+  html.sp-lock,html.sp-lock body{overflow:hidden !important}
+  @media (prefers-reduced-motion:reduce){#splash{display:none !important}}
+  /* === /SPLASH V1 === */
 </style>
 </head>
 <body>
+<!-- SPLASH V1 -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <div class="sp-av">
+      <img src="/members/umisamu.jpg" alt="">
+      <span class="sp-ring"></span>
+    </div>
+    <div class="sp-name">Umisamu</div>
+    <svg class="sp-wave" viewBox="0 0 132 20" aria-hidden="true">
+      <defs>
+        <linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
+          <stop offset=".45" stop-color="#2dd4bf"/>
+          <stop offset="1" stop-color="#38bdf8" stop-opacity=".85"/>
+        </linearGradient>
+      </defs>
+      <path d="M2 10H52l4 -8 5 16 4 -8H80M88 10H130"/>
+    </svg>
+  </div>
+</div>
+<!-- /SPLASH V1 -->
+
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -1953,6 +2005,24 @@
 
   // 首屏语言：上次的选择 > 浏览器语言 > 简体
   applyLang(detectLang());
+</script>
+<script>
+/* SPLASH V1 */
+(function () {
+  var s = document.getElementById('splash');
+  if (!s) return;
+  var root = document.documentElement;
+  var rm = function () {
+    if (s && s.parentNode) s.parentNode.removeChild(s);
+    root.classList.remove('sp-lock');
+  };
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) { rm(); return; }
+  root.classList.add('sp-lock');
+  setTimeout(function () { s.style.pointerEvents = 'none'; }, 1520);
+  setTimeout(rm, 2150);
+})();
 </script>
 </body>
 </html>
