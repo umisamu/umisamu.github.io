@@ -161,47 +161,48 @@ html[data-theme="light"] .theme-toggle .t-dark{display:inline}
 .credit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .drawer-foot .share-btn{margin-bottom:8px}
 .share-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  /* === SPLASH V1 === */
+  /* === SPLASH V2 === */
   #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;
-    animation:splashOut .55s cubic-bezier(.4,0,.2,1) 1.55s forwards}
-  #splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:20px}
-  #splash .sp-av{position:relative;width:84px;height:84px;border-radius:50%;background:var(--panel-2);
-    opacity:0;transform:scale(.86);
-    animation:spAvIn .65s cubic-bezier(.22,.8,.3,1) .04s forwards;
-    box-shadow:0 22px 50px -24px rgba(45,212,191,.7)}
-  #splash .sp-av>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-  #splash .sp-av::after{content:"";position:absolute;inset:0;border-radius:50%;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-  #splash .sp-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--accent);
-    opacity:0;animation:spRing 1.7s cubic-bezier(.2,.6,.3,1) .12s 2}
-  #splash .sp-name{margin-top:2px;font-size:12.5px;font-weight:800;letter-spacing:.46em;text-indent:.46em;
-    text-transform:uppercase;color:var(--text);opacity:0;
-    animation:spUp .7s cubic-bezier(.22,.8,.3,1) .34s forwards}
-  #splash .sp-wave{width:132px;height:20px;overflow:visible;opacity:0;
-    animation:spFade .35s ease .5s forwards}
+    animation:splashOut .55s cubic-bezier(.4,0,.2,1) 1.6s forwards}
+  #splash .sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px}
+  #splash .sp-glow{position:absolute;left:50%;top:30%;width:min(84vw,420px);aspect-ratio:1;
+    transform:translate(-50%,-50%) scale(.55);border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,rgba(45,212,191,.22),rgba(56,189,248,.06) 46%,transparent 68%);
+    animation:spGlow 2s ease-out .08s forwards}
+  html[data-theme="light"] #splash .sp-glow{
+    background:radial-gradient(circle,rgba(13,148,136,.15),rgba(2,132,199,.05) 46%,transparent 68%)}
+  #splash .sp-logo{position:relative;width:clamp(180px,52vw,248px);opacity:0;transform:scale(1.1);
+    animation:spLogoIn .85s cubic-bezier(.2,.75,.25,1) .06s forwards}
+  #splash .sp-logo img{width:100%;height:auto}
+  #splash .sp-logo .lgt{display:none}
+  html[data-theme="light"] #splash .sp-logo .lgt{display:block}
+  html[data-theme="light"] #splash .sp-logo .drk{display:none}
+  #splash .sp-wave{width:168px;height:20px;overflow:visible;opacity:0;
+    animation:spFade .35s ease .55s forwards}
   #splash .sp-wave path{fill:none;stroke:url(#spGrad);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:200;stroke-dashoffset:200;
-    animation:spDraw .85s cubic-bezier(.4,0,.2,1) .56s forwards}
-  @keyframes spAvIn{to{opacity:1;transform:scale(1)}}
-  @keyframes spRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
-  @keyframes spUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    animation:spDraw .9s cubic-bezier(.4,0,.2,1) .6s forwards}
+  @keyframes spLogoIn{to{opacity:1;transform:scale(1)}}
+  @keyframes spGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+    42%{opacity:1;transform:translate(-50%,-50%) scale(.94)}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
   @keyframes spFade{to{opacity:1}}
   @keyframes spDraw{to{stroke-dashoffset:0}}
   @keyframes splashOut{to{opacity:0;visibility:hidden}}
   html.sp-lock,html.sp-lock body{overflow:hidden !important}
   @media (prefers-reduced-motion:reduce){#splash{display:none !important}}
-  /* === /SPLASH V1 === */
+  /* === /SPLASH V2 === */
 </style>
 </head>
 <body>
-<!-- SPLASH V1 -->
+<!-- SPLASH V2 -->
 <div id="splash" aria-hidden="true">
   <div class="sp-in">
-    <div class="sp-av">
-      <img src="/members/umisamu.jpg" alt="">
-      <span class="sp-ring"></span>
+    <span class="sp-glow"></span>
+    <div class="sp-logo">
+      <img class="drk" src="/logo-white.png" alt="Umisamu">
+      <img class="lgt" src="/logo-black.png" alt="">
     </div>
-    <div class="sp-name">Umisamu</div>
     <svg class="sp-wave" viewBox="0 0 132 20" aria-hidden="true">
       <defs>
         <linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="0">
@@ -214,7 +215,7 @@ html[data-theme="light"] .theme-toggle .t-dark{display:inline}
     </svg>
   </div>
 </div>
-<!-- /SPLASH V1 -->
+<!-- /SPLASH V2 -->
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -496,7 +497,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 <script>
-/* SPLASH V1 */
+/* SPLASH V2 */
 (function () {
   var s = document.getElementById('splash');
   if (!s) return;
@@ -509,8 +510,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (reduce) { rm(); return; }
   root.classList.add('sp-lock');
-  setTimeout(function () { s.style.pointerEvents = 'none'; }, 1520);
-  setTimeout(rm, 2150);
+  setTimeout(function () { s.style.pointerEvents = 'none'; }, 1570);
+  setTimeout(rm, 2200);
 })();
 </script>
 </body>
