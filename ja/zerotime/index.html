@@ -55,11 +55,11 @@
       media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
 <link rel="apple-touch-startup-image" href="/splash/splash-750x1334-light.png"
       media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-<title>零度时界 | ZERO</title>
-<meta name="description" content="零度时界（ZERO）— 作詞、PV／映像、アルバムジャケット。" />
+<title>零度时界 | REIDO</title>
+<meta name="description" content="零度时界（REIDO）— 作詞、PV／映像、アルバムジャケット。" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="零度时界 | ZERO" />
-<meta property="og:description" content="零度时界（ZERO）— 作詞、PV／映像、アルバムジャケット。" />
+<meta property="og:title" content="零度时界 | REIDO" />
+<meta property="og:description" content="零度时界（REIDO）— 作詞、PV／映像、アルバムジャケット。" />
 <meta property="og:url" content="https://umisamu.github.io/ja/staff/" />
 <meta property="og:site_name" content="Umisamu" />
 <meta property="og:image" content="https://umisamu.github.io/cover1.jpg" />
@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 .credit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .drawer-foot .share-btn{margin-bottom:8px}
 .share-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  /* === ZERO SPLASH V1 === */
+  /* === REIDO SPLASH V1 === */
   #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;
     animation:splashOut .55s cubic-bezier(.4,0,.2,1) 2.05s forwards}
   #splash .sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -270,9 +270,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   #splash .sp-zero{grid-area:1/1;justify-self:center;font-weight:900;font-size:clamp(26px,7.4vw,38px);
     letter-spacing:.34em;text-indent:.34em;color:var(--text);opacity:0;transform:scale(1.16);
     animation:spZeroIn .62s cubic-bezier(.2,.75,.25,1) 1.02s forwards}
-  #splash .sp-wave{width:168px;height:20px;overflow:visible;opacity:0;animation:spFade .35s ease 1.5s forwards}
-  #splash .sp-wave path{fill:none;stroke:url(#spGrad);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:200;stroke-dashoffset:200;animation:spDraw .9s cubic-bezier(.4,0,.2,1) 1.55s forwards}
   @keyframes spTempIn{to{opacity:1;transform:scale(1)}}
   @keyframes spTempOut{to{opacity:0;transform:scale(1.1)}}
   @keyframes spZeroIn{0%{opacity:0;transform:scale(1.16);letter-spacing:.5em}
@@ -280,14 +277,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   @keyframes spGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
     42%{opacity:1;transform:translate(-50%,-50%) scale(.94)}
     100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
-  @keyframes spFade{to{opacity:1}}
-  @keyframes spDraw{to{stroke-dashoffset:0}}
   @keyframes splashOut{to{opacity:0;visibility:hidden}}
   html.sp-lock,html.sp-lock body{overflow:hidden !important}
   @media (prefers-reduced-motion:reduce){#splash{display:none !important}}
-  /* === /ZERO SPLASH V1 === */
+  /* === /REIDO SPLASH V1 === */
 
-  /* ZERO PAGE */
+  /* REIDO PAGE */
   .logo.z-logo{font-weight:900;letter-spacing:.3em;font-size:15px;text-indent:.3em}
   .credit .chips{margin-top:10px}
   .zlink{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid var(--line);
@@ -378,33 +373,23 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 </script>
 </head>
 <body>
-<!-- ZERO SPLASH V1 -->
+<!-- REIDO SPLASH V1 -->
 <div id="splash" aria-hidden="true">
   <div class="sp-in">
     <span class="sp-glow"></span>
     <div class="sp-stage">
       <span class="sp-temp">0<em>°C</em></span>
-      <span class="sp-zero">ZERO</span>
+      <span class="sp-zero">REIDO</span>
     </div>
-    <svg class="sp-wave" viewBox="0 0 132 20" aria-hidden="true">
-      <defs>
-        <linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
-          <stop offset=".45" stop-color="#2dd4bf"/>
-          <stop offset="1" stop-color="#38bdf8" stop-opacity=".85"/>
-        </linearGradient>
-      </defs>
-      <path d="M2 10H52l4 -8 5 16 4 -8H80M88 10H130"/>
-    </svg>
   </div>
 </div>
-<!-- /ZERO SPLASH V1 -->
+<!-- /REIDO SPLASH V1 -->
 
 <header class="nav">
   <div class="wrap nav-inner">
     <div class="nav-left">
       <button class="burger" id="burgerBtn" aria-label="menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <a href="/ja/zerotime/" class="logo z-logo" aria-label="ZERO">ZERO</a>
+      <a href="/ja/zerotime/" class="logo z-logo" aria-label="REIDO">REIDO</a>
     </div>
     <div class="nav-right">
       <a class="nav-home" href="/ja/">トップへ戻る</a>
@@ -465,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   <section class="hero">
     <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <span class="tag">ZERO</span>
+      <span class="tag">REIDO</span>
       <h1>零度时界</h1>
       <p>作詞、PV／映像、アルバムジャケットを手がける。</p>
       <div class="chips" style="margin-top:18px"><span>作詞</span><span>PV / 映像</span><span>アルバムジャケット</span></div>
