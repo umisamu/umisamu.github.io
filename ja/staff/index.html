@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-ui="glass">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -81,6 +81,8 @@
     var root = document.documentElement;
     root.setAttribute('data-theme-mode', m);
     root.setAttribute('data-theme', m === 'auto' ? (light ? 'light' : 'dark') : m);
+    var ui = localStorage.getItem('umisamu-ui') || 'glass';
+    root.setAttribute('data-ui', ui);
   } catch (e) {}
 })();
 </script>
@@ -303,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 
   .foot .ver{font-style:normal;opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:2px}
   /* === LIQUID GLASS V1 === */
-  :root{
+  html[data-ui="glass"]{
     --lg-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
     --lg-sep:rgba(148,163,184,.13);
     --lg-sep-strong:rgba(148,163,184,.24);
@@ -328,7 +330,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     --lg-ctl-shadow:0 12px 30px -14px rgba(0,0,0,.55);
     --lg-shadow-card:0 10px 28px -22px rgba(0,0,0,.45);
   }
-  html[data-theme="light"]{
+  html[data-theme="light"][data-ui="glass"]{
     --lg-sep:rgba(15,23,42,.09);
     --lg-sep-strong:rgba(15,23,42,.16);
     --lg-fill:rgba(15,23,42,.055);
@@ -348,123 +350,95 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     --lg-ctl-shadow:0 10px 26px -16px rgba(15,23,42,.18);
     --lg-shadow-card:0 8px 24px -20px rgba(15,23,42,.16);
   }
-
-  /* 字体与正文优先 */
-  body{font-family:var(--lg-font);letter-spacing:.002em}
-  h1,h2,.section-title{letter-spacing:-.01em}
-  .section-title small{color:var(--accent)}
-  .grad{background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
-
-  /* ---- 控制层：导航栏 ---- */
-  .nav{background:var(--lg-nav-bg) !important;backdrop-filter:var(--lg-blur) !important;
+  html[data-ui="glass"] body{font-family:var(--lg-font);letter-spacing:.002em}
+  html[data-ui="glass"] h1, html[data-ui="glass"] h2, html[data-ui="glass"] .section-title{letter-spacing:-.01em}
+  html[data-ui="glass"] .section-title small{color:var(--accent)}
+  html[data-ui="glass"] .grad{background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+  html[data-ui="glass"] .nav{background:var(--lg-nav-bg) !important;backdrop-filter:var(--lg-blur) !important;
     -webkit-backdrop-filter:var(--lg-blur) !important;
     border-bottom:1px solid var(--lg-sep) !important;box-shadow:none}
-  .burger,.lang-toggle{background:var(--lg-ctl-bg);backdrop-filter:var(--lg-ctl-blur);
+  html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle{background:var(--lg-ctl-bg);backdrop-filter:var(--lg-ctl-blur);
     -webkit-backdrop-filter:var(--lg-ctl-blur);border:1px solid var(--lg-ctl-border);
     box-shadow:var(--lg-ctl-hi);color:var(--text)}
-  .burger:hover,.lang-toggle:hover{border-color:var(--lg-ctl-border);color:var(--accent)}
-  .nav-home{border-color:transparent;background:var(--lg-fill);color:var(--text)}
-  .nav-home:hover{background:var(--lg-fill-hover);color:var(--accent)}
-
-  /* ---- 控制层：按钮与工具控件（玻璃胶囊/小圆钮） ---- */
-  .btn-ghost,.theme-toggle,.socials a,.platforms a,.zlink,.play-btn{
+  html[data-ui="glass"] .burger:hover, html[data-ui="glass"] .lang-toggle:hover{border-color:var(--lg-ctl-border);color:var(--accent)}
+  html[data-ui="glass"] .nav-home{border-color:transparent;background:var(--lg-fill);color:var(--text)}
+  html[data-ui="glass"] .nav-home:hover{background:var(--lg-fill-hover);color:var(--accent)}
+  html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink, html[data-ui="glass"] .play-btn{
     background:var(--lg-fill);border:1px solid transparent;color:var(--text);
     box-shadow:none}
-  .btn-ghost{border-radius:14px;padding:12px 22px}
-  .theme-toggle{border-radius:12px;padding:10px 12px;color:var(--text)}
-  .theme-toggle:hover,.btn-ghost:hover,.socials a:hover,.platforms a:hover,.zlink:hover,.play-btn:hover{
+  html[data-ui="glass"] .btn-ghost{border-radius:14px;padding:12px 22px}
+  html[data-ui="glass"] .theme-toggle{border-radius:12px;padding:10px 12px;color:var(--text)}
+  html[data-ui="glass"] .theme-toggle:hover, html[data-ui="glass"] .btn-ghost:hover, html[data-ui="glass"] .socials a:hover, html[data-ui="glass"] .platforms a:hover, html[data-ui="glass"] .zlink:hover, html[data-ui="glass"] .play-btn:hover{
     background:var(--lg-fill-hover);border-color:transparent;color:var(--accent)}
-  .zlink{border-radius:14px}
-  .theme-group.open .theme-toggle{border-color:var(--lg-sep-strong);background:var(--lg-fill);color:var(--accent)}
-
-  /* 浮动按钮：玻璃圆片 */
-  .back-top,.share-fab{background:var(--lg-ctl-bg) !important;backdrop-filter:var(--lg-ctl-blur) !important;
+  html[data-ui="glass"] .zlink{border-radius:14px}
+  html[data-ui="glass"] .theme-group.open .theme-toggle{border-color:var(--lg-sep-strong);background:var(--lg-fill);color:var(--accent)}
+  html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab{background:var(--lg-ctl-bg) !important;backdrop-filter:var(--lg-ctl-blur) !important;
     -webkit-backdrop-filter:var(--lg-ctl-blur) !important;border:1px solid var(--lg-ctl-border) !important;
     box-shadow:var(--lg-ctl-shadow),var(--lg-ctl-hi) !important;color:var(--text) !important}
-  .back-top:hover,.share-fab:hover{color:var(--accent) !important}
-
-  /* 播放器条（常驻工具条） */
-  .player{background:var(--lg-ctl-bg);backdrop-filter:var(--lg-ctl-blur);
+  html[data-ui="glass"] .back-top:hover, html[data-ui="glass"] .share-fab:hover{color:var(--accent) !important}
+  html[data-ui="glass"] .player{background:var(--lg-ctl-bg);backdrop-filter:var(--lg-ctl-blur);
     -webkit-backdrop-filter:var(--lg-ctl-blur);border:1px solid var(--lg-ctl-border);
     box-shadow:var(--lg-ctl-shadow),var(--lg-ctl-hi);border-radius:18px}
-
-  /* 主按钮：实心 accent，去掉厚渐变与外发光 */
-  .btn-primary{background:var(--accent) !important;color:#04201c !important;
+  html[data-ui="glass"] .btn-primary{background:var(--accent) !important;color:#04201c !important;
     box-shadow:none !important;font-weight:600}
-  .btn-primary:hover{filter:brightness(1.06)}
-  html[data-theme="light"] .btn-primary{background:#0f766e !important;color:#ffffff !important}
-
-  /* ---- 辅助层：抽屉 / 下拉 / 弹窗 / 提示 ---- */
-  .drawer{background:var(--lg-drawer-bg);backdrop-filter:var(--lg-drawer-blur);
+  html[data-ui="glass"] .btn-primary:hover{filter:brightness(1.06)}
+  html[data-theme="light"][data-ui="glass"] .btn-primary{background:#0f766e !important;color:#ffffff !important}
+  html[data-ui="glass"] .drawer{background:var(--lg-drawer-bg);backdrop-filter:var(--lg-drawer-blur);
     -webkit-backdrop-filter:var(--lg-drawer-blur);border-right:1px solid var(--lg-sep);
     box-shadow:24px 0 64px -32px rgba(0,0,0,.5)}
-  .drawer-head,.sec-head{border-bottom-color:var(--lg-sep)}
-  .lang-menu,.theme-menu{background:var(--lg-aux-bg) !important;
+  html[data-ui="glass"] .drawer-head, html[data-ui="glass"] .sec-head{border-bottom-color:var(--lg-sep)}
+  html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu{background:var(--lg-aux-bg) !important;
     backdrop-filter:var(--lg-aux-blur) !important;-webkit-backdrop-filter:var(--lg-aux-blur) !important;
     border:1px solid var(--lg-aux-border) !important;border-radius:16px !important;
     box-shadow:var(--lg-aux-shadow),var(--lg-aux-hi) !important}
-  .theme-menu::after{background:var(--lg-aux-bg) !important;border-color:transparent}
-  .theme-opt{border-radius:10px;color:var(--text)}
-  .theme-opt:hover{background:var(--lg-fill)}
-  .lang-item{border-radius:10px;color:var(--text)}
-  .lang-item:hover{background:var(--lg-fill)}
-
-  .modal,.work-mask{background:rgba(0,0,0,.32) !important;backdrop-filter:blur(10px);
+  html[data-ui="glass"] .theme-menu::after{background:var(--lg-aux-bg) !important;border-color:transparent}
+  html[data-ui="glass"] .theme-opt{border-radius:10px;color:var(--text)}
+  html[data-ui="glass"] .theme-opt:hover{background:var(--lg-fill)}
+  html[data-ui="glass"] .lang-item{border-radius:10px;color:var(--text)}
+  html[data-ui="glass"] .lang-item:hover{background:var(--lg-fill)}
+  html[data-ui="glass"] .modal, html[data-ui="glass"] .work-mask{background:rgba(0,0,0,.32) !important;backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px)}
-  html[data-theme="light"] .modal,html[data-theme="light"] .work-mask{background:rgba(15,23,42,.24) !important}
-  .modal-content,.work-card{background:var(--lg-aux-bg) !important;
+  html[data-theme="light"][data-ui="glass"] .modal, html[data-theme="light"][data-ui="glass"] .work-mask{background:rgba(15,23,42,.24) !important}
+  html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card{background:var(--lg-aux-bg) !important;
     backdrop-filter:var(--lg-aux-blur) !important;-webkit-backdrop-filter:var(--lg-aux-blur) !important;
     border:1px solid var(--lg-aux-border) !important;border-radius:22px !important;
     box-shadow:var(--lg-aux-shadow),var(--lg-aux-hi) !important}
-  .toast{background:var(--lg-aux-bg) !important;backdrop-filter:var(--lg-aux-blur) !important;
+  html[data-ui="glass"] .toast{background:var(--lg-aux-bg) !important;backdrop-filter:var(--lg-aux-blur) !important;
     -webkit-backdrop-filter:var(--lg-aux-blur) !important;border:1px solid var(--lg-aux-border) !important;
     box-shadow:var(--lg-aux-shadow),var(--lg-aux-hi) !important;border-radius:16px !important;color:var(--text)}
-  .lyrics-layer{background:var(--lg-nav-bg);backdrop-filter:blur(40px) saturate(180%);
+  html[data-ui="glass"] .lyrics-layer{background:var(--lg-nav-bg);backdrop-filter:blur(40px) saturate(180%);
     -webkit-backdrop-filter:blur(40px) saturate(180%)}
-  html[data-theme="light"] .lyrics-layer{background:rgba(245,247,251,.88)}
-
-  /* ---- 内容层：正文/卡片/列表保证清晰（实色 + hairline + 少阴影） ---- */
-  .card,.release,.mem,.credit{background:var(--lg-card) !important;border:1px solid var(--lg-sep) !important;
+  html[data-theme="light"][data-ui="glass"] .lyrics-layer{background:rgba(245,247,251,.88)}
+  html[data-ui="glass"] .card, html[data-ui="glass"] .release, html[data-ui="glass"] .mem, html[data-ui="glass"] .credit{background:var(--lg-card) !important;border:1px solid var(--lg-sep) !important;
     box-shadow:var(--lg-shadow-card) !important;border-radius:18px !important}
-  .card:hover,.release:hover,.mem:hover{background:var(--lg-card-hover) !important;
+  html[data-ui="glass"] .card:hover, html[data-ui="glass"] .release:hover, html[data-ui="glass"] .mem:hover{background:var(--lg-card-hover) !important;
     border-color:var(--lg-sep-strong) !important}
-  .track,.all-track{border-bottom:1px solid var(--lg-sep) !important}
-  .all-track{border-bottom-style:solid !important}
-  .chips span{background:var(--lg-fill) !important;border-color:transparent !important;color:var(--muted) !important}
-  .tag{border-color:var(--lg-sep-strong) !important}
-  .portrait{border-color:var(--lg-sep) !important;box-shadow:none !important}
-
-  /* 图标：统一细线宽、圆头（接近 SF Symbols 观感） */
-  .burger svg,.theme-toggle svg,.back-top svg,.share-fab svg,.lang-toggle svg,.zlink svg{
+  html[data-ui="glass"] .track, html[data-ui="glass"] .all-track{border-bottom:1px solid var(--lg-sep) !important}
+  html[data-ui="glass"] .all-track{border-bottom-style:solid !important}
+  html[data-ui="glass"] .chips span{background:var(--lg-fill) !important;border-color:transparent !important;color:var(--muted) !important}
+  html[data-ui="glass"] .tag{border-color:var(--lg-sep-strong) !important}
+  html[data-ui="glass"] .portrait{border-color:var(--lg-sep) !important;box-shadow:none !important}
+  html[data-ui="glass"] .burger svg, html[data-ui="glass"] .theme-toggle svg, html[data-ui="glass"] .back-top svg, html[data-ui="glass"] .share-fab svg, html[data-ui="glass"] .lang-toggle svg, html[data-ui="glass"] .zlink svg{
     stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-  /* ---- 无障碍：系统开启「降低透明度」时，玻璃全部退化为实色 ---- */
-  @media (prefers-reduced-transparency: reduce){
-    .nav,.drawer,.burger,.lang-toggle,.lang-menu,.theme-menu,.modal-content,.work-card,
-    .toast,.player,.back-top,.share-fab,.modal,.work-mask,.lyrics-layer{
+  @media (prefers-reduced-transparency: reduce){html[data-ui="glass"] .nav, html[data-ui="glass"] .drawer, html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu, html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card, html[data-ui="glass"] .toast, html[data-ui="glass"] .player, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .modal, html[data-ui="glass"] .work-mask, html[data-ui="glass"] .lyrics-layer{
       backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
     }
-    .nav{background:var(--panel) !important;border-bottom-color:var(--lg-sep-strong) !important}
-    .drawer,.lang-menu,.theme-menu,.modal-content,.work-card,.toast{background:var(--modal-solid) !important;
+  html[data-ui="glass"] .nav{background:var(--panel) !important;border-bottom-color:var(--lg-sep-strong) !important}
+  html[data-ui="glass"] .drawer, html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu, html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card, html[data-ui="glass"] .toast{background:var(--modal-solid) !important;
       border-color:var(--lg-sep-strong) !important;box-shadow:none !important}
-    .burger,.lang-toggle,.back-top,.share-fab{background:var(--lg-fill) !important}
-    .player{background:var(--lg-modal-solid);border-color:var(--lg-sep-strong)}
-    .modal,.work-mask{background:rgba(0,0,0,.55) !important}
-  }
-
-  /* ---- 无障碍：系统开启「增强对比度」时，提升文字与分隔线对比 ---- */
-  @media (prefers-contrast: more){
-    :root{--muted:#c6d3e3;--lg-sep:rgba(200,214,232,.34);--lg-sep-strong:rgba(200,214,232,.55);
+  html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab{background:var(--lg-fill) !important}
+  html[data-ui="glass"] .player{background:var(--lg-modal-solid);border-color:var(--lg-sep-strong)}
+  html[data-ui="glass"] .modal, html[data-ui="glass"] .work-mask{background:rgba(0,0,0,.55) !important}}
+  @media (prefers-contrast: more){html[data-ui="glass"]{--muted:#c6d3e3;--lg-sep:rgba(200,214,232,.34);--lg-sep-strong:rgba(200,214,232,.55);
       --lg-fill:rgba(200,214,232,.16);--lg-fill-hover:rgba(200,214,232,.24)}
-    html[data-theme="light"]{--muted:#3b4759;--lg-sep:rgba(15,23,42,.28);--lg-sep-strong:rgba(15,23,42,.42);
+  html[data-theme="light"][data-ui="glass"]{--muted:#3b4759;--lg-sep:rgba(15,23,42,.28);--lg-sep-strong:rgba(15,23,42,.42);
       --lg-fill:rgba(15,23,42,.08);--lg-fill-hover:rgba(15,23,42,.14)}
-    .theme-toggle,.btn-ghost,.socials a,.platforms a,.zlink,.lang-toggle,.burger{border-color:var(--lg-sep-strong)}
-    .card,.release,.mem,.credit{border-color:var(--lg-sep-strong) !important}
-    .grad{-webkit-text-fill-color:var(--accent)}
-  }
+  html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .burger{border-color:var(--lg-sep-strong)}
+  html[data-ui="glass"] .card, html[data-ui="glass"] .release, html[data-ui="glass"] .mem, html[data-ui="glass"] .credit{border-color:var(--lg-sep-strong) !important}
+  html[data-ui="glass"] .grad{-webkit-text-fill-color:var(--accent)}}
   /* === /LIQUID GLASS V1 === */
   /* === LIQUID GLASS V2 === */
-  :root{
+  html[data-ui="glass"]{
     --lg-spring:cubic-bezier(.22,1.25,.36,1);
     --lg-g-bg:rgba(22,31,45,.46);
     --lg-g-blur:blur(28px) saturate(190%) brightness(1.06);
@@ -477,7 +451,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     --lg-p-hi:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
     --lg-p-shadow:0 30px 72px -26px rgba(0,0,0,.62);
   }
-  html[data-theme="light"]{
+  html[data-theme="light"][data-ui="glass"]{
     --lg-g-bg:rgba(255,255,255,.56);
     --lg-g-blur:blur(28px) saturate(190%) brightness(1.03);
     --lg-g-border:rgba(255,255,255,.75);
@@ -489,101 +463,84 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     --lg-p-hi:inset 0 1px 0 rgba(255,255,255,1),inset 0 0 0 1px rgba(15,23,42,.06);
     --lg-p-shadow:0 28px 64px -26px rgba(15,23,42,.24);
   }
-
-  /* ---- 控制层：悬浮胶囊导航 ---- */
-  .nav{top:10px;width:calc(100% - 24px);max-width:1096px;margin:10px auto 0;border-radius:999px !important;
+  html[data-ui="glass"] .nav{top:10px;width:calc(100% - 24px);max-width:1096px;margin:10px auto 0;border-radius:999px !important;
     background:var(--lg-g-bg) !important;backdrop-filter:var(--lg-g-blur) !important;
     -webkit-backdrop-filter:var(--lg-g-blur) !important;
     border:1px solid var(--lg-g-border) !important;
     box-shadow:var(--lg-g-shadow),var(--lg-g-hi) !important}
-  .nav .nav-inner{height:56px}
-  .nav .wrap{padding:0 18px}
-
-  /* ---- 控制层：玻璃按钮（胶囊/圆片，高光 rim + 弹簧触控） ---- */
-  .burger,.lang-toggle,.back-top,.share-fab,.play-btn{
+  html[data-ui="glass"] .nav .nav-inner{height:56px}
+  html[data-ui="glass"] .nav .wrap{padding:0 18px}
+  html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .play-btn{
     background:var(--lg-g-bg) !important;backdrop-filter:var(--lg-g-blur) !important;
     -webkit-backdrop-filter:var(--lg-g-blur) !important;
     border:1px solid var(--lg-g-border) !important;
     box-shadow:var(--lg-g-hi),var(--lg-g-shadow) !important;color:var(--text) !important}
-  .burger,.lang-toggle{border-radius:999px !important}
-  .lang-toggle{padding:7px 14px}
-
-  .btn-ghost,.theme-toggle,.socials a,.platforms a,.zlink{
+  html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle{border-radius:999px !important}
+  html[data-ui="glass"] .lang-toggle{padding:7px 14px}
+  html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink{
     background:var(--lg-g-bg) !important;backdrop-filter:var(--lg-g-blur) !important;
     -webkit-backdrop-filter:var(--lg-g-blur) !important;
     border:1px solid var(--lg-g-border) !important;border-radius:999px !important;
     box-shadow:var(--lg-g-hi) !important;color:var(--text) !important;
     transition:transform .3s var(--lg-spring),box-shadow .25s ease,color .2s ease}
-  .btn-ghost,.zlink{padding:12px 22px}
-  .btn-ghost:hover,.zlink:hover,.theme-toggle:hover,.socials a:hover,.platforms a:hover{
+  html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .zlink{padding:12px 22px}
+  html[data-ui="glass"] .btn-ghost:hover, html[data-ui="glass"] .zlink:hover, html[data-ui="glass"] .theme-toggle:hover, html[data-ui="glass"] .socials a:hover, html[data-ui="glass"] .platforms a:hover{
     background:var(--lg-g-bg) !important;box-shadow:var(--lg-g-hi),var(--lg-g-shadow) !important;
     color:var(--accent) !important;border-color:var(--lg-g-border) !important}
-  .btn-ghost:active,.theme-toggle:active,.socials a:active,.zlink:active,.btn:active,.burger:active,.lang-toggle:active,.play-btn:active{
+  html[data-ui="glass"] .btn-ghost:active, html[data-ui="glass"] .theme-toggle:active, html[data-ui="glass"] .socials a:active, html[data-ui="glass"] .zlink:active, html[data-ui="glass"] .btn:active, html[data-ui="glass"] .burger:active, html[data-ui="glass"] .lang-toggle:active, html[data-ui="glass"] .play-btn:active{
     transform:scale(.955)}
-
-  .btn-primary{border-radius:999px !important;
+  html[data-ui="glass"] .btn-primary{border-radius:999px !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 12px 28px -14px rgba(45,212,191,.5) !important;
     transition:transform .3s var(--lg-spring),filter .2s ease}
-  html[data-theme="light"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -14px rgba(15,118,110,.45) !important}
-
-  /* 播放器条：悬浮玻璃胶囊 */
-  .player{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
+  html[data-theme="light"][data-ui="glass"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -14px rgba(15,118,110,.45) !important}
+  html[data-ui="glass"] .player{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
     -webkit-backdrop-filter:var(--lg-p-blur) !important;border:1px solid var(--lg-p-border) !important;
     border-radius:24px !important;box-shadow:var(--lg-p-hi),var(--lg-p-shadow) !important}
-
-  /* ---- 辅助层：连续大圆角玻璃面板 ---- */
-  .drawer{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
+  html[data-ui="glass"] .drawer{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
     -webkit-backdrop-filter:var(--lg-p-blur) !important;border-right:1px solid var(--lg-p-border) !important;
     box-shadow:inset -1px 0 0 rgba(255,255,255,.08),24px 0 64px -32px rgba(0,0,0,.5) !important}
-  html[data-theme="light"] .drawer{box-shadow:inset -1px 0 0 rgba(15,23,42,.05),24px 0 64px -32px rgba(15,23,42,.2) !important}
-  .lang-menu,.theme-menu{background:var(--lg-p-bg) !important;
+  html[data-theme="light"][data-ui="glass"] .drawer{box-shadow:inset -1px 0 0 rgba(15,23,42,.05),24px 0 64px -32px rgba(15,23,42,.2) !important}
+  html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu{background:var(--lg-p-bg) !important;
     backdrop-filter:var(--lg-p-blur) !important;-webkit-backdrop-filter:var(--lg-p-blur) !important;
     border:1px solid var(--lg-p-border) !important;border-radius:20px !important;
     box-shadow:var(--lg-p-hi),var(--lg-p-shadow) !important}
-  .theme-menu::after{background:var(--lg-p-bg) !important}
-  .theme-opt{border-radius:12px !important}
-  .modal-content,.work-card{background:var(--lg-p-bg) !important;
+  html[data-ui="glass"] .theme-menu::after{background:var(--lg-p-bg) !important}
+  html[data-ui="glass"] .theme-opt{border-radius:12px !important}
+  html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card{background:var(--lg-p-bg) !important;
     backdrop-filter:var(--lg-p-blur) !important;-webkit-backdrop-filter:var(--lg-p-blur) !important;
     border:1px solid var(--lg-p-border) !important;border-radius:28px !important;
     box-shadow:var(--lg-p-hi),var(--lg-p-shadow) !important}
-  .toast{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
+  html[data-ui="glass"] .toast{background:var(--lg-p-bg) !important;backdrop-filter:var(--lg-p-blur) !important;
     -webkit-backdrop-filter:var(--lg-p-blur) !important;border:1px solid var(--lg-p-border) !important;
     border-radius:999px !important;box-shadow:var(--lg-p-hi),var(--lg-p-shadow) !important}
-
-  /* ---- 无障碍（置于最后，覆盖以上所有 !important） ---- */
-  @media (prefers-reduced-motion: reduce){
-    .btn-ghost:active,.theme-toggle:active,.socials a:active,.zlink:active,.btn:active,
-    .burger:active,.lang-toggle:active,.play-btn:active{transform:none}
-    .btn-ghost,.theme-toggle,.zlink,.btn-primary{transition:none}
-  }
-  @media (prefers-reduced-transparency: reduce){
-    .nav,.burger,.lang-toggle,.back-top,.share-fab,.play-btn,.btn-ghost,.theme-toggle,.socials a,.platforms a,.zlink,
-    .drawer,.lang-menu,.theme-menu,.modal-content,.work-card,.toast,.player,.modal,.work-mask,.lyrics-layer{
+  @media (prefers-reduced-motion: reduce){html[data-ui="glass"] .btn-ghost:active, html[data-ui="glass"] .theme-toggle:active, html[data-ui="glass"] .socials a:active, html[data-ui="glass"] .zlink:active, html[data-ui="glass"] .btn:active, html[data-ui="glass"] .burger:active, html[data-ui="glass"] .lang-toggle:active, html[data-ui="glass"] .play-btn:active{transform:none}
+  html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .zlink, html[data-ui="glass"] .btn-primary{transition:none}}
+  @media (prefers-reduced-transparency: reduce){html[data-ui="glass"] .nav, html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .play-btn, html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink, html[data-ui="glass"] .drawer, html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu, html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card, html[data-ui="glass"] .toast, html[data-ui="glass"] .player, html[data-ui="glass"] .modal, html[data-ui="glass"] .work-mask, html[data-ui="glass"] .lyrics-layer{
       backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
     }
-    .nav{background:var(--panel) !important;border-color:var(--lg-sep-strong) !important;box-shadow:none !important}
-    .burger,.lang-toggle,.back-top,.share-fab,.play-btn,.btn-ghost,.theme-toggle,.socials a,.platforms a,.zlink,.player{
+  html[data-ui="glass"] .nav{background:var(--panel) !important;border-color:var(--lg-sep-strong) !important;box-shadow:none !important}
+  html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .play-btn, html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink, html[data-ui="glass"] .player{
       background:var(--panel) !important;border-color:var(--lg-sep-strong) !important;box-shadow:none !important}
-    .drawer,.lang-menu,.theme-menu,.modal-content,.work-card,.toast{background:var(--lg-modal-solid) !important;
+  html[data-ui="glass"] .drawer, html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu, html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card, html[data-ui="glass"] .toast{background:var(--lg-modal-solid) !important;
       border-color:var(--lg-sep-strong) !important;box-shadow:none !important}
-    .theme-menu::after{background:var(--lg-modal-solid) !important}
-    .btn-primary{background:var(--accent) !important;color:#04201c !important;box-shadow:none !important}
-    html[data-theme="light"] .btn-primary{background:#0f766e !important;color:#ffffff !important}
-  }
-  @media (prefers-contrast: more){
-    .nav,.burger,.lang-toggle,.back-top,.share-fab,.play-btn,.btn-ghost,.theme-toggle,.socials a,.platforms a,.zlink{
+  html[data-ui="glass"] .theme-menu::after{background:var(--lg-modal-solid) !important}
+  html[data-ui="glass"] .btn-primary{background:var(--accent) !important;color:#04201c !important;box-shadow:none !important}
+  html[data-theme="light"][data-ui="glass"] .btn-primary{background:#0f766e !important;color:#ffffff !important}}
+  @media (prefers-contrast: more){html[data-ui="glass"] .nav, html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .play-btn, html[data-ui="glass"] .btn-ghost, html[data-ui="glass"] .theme-toggle, html[data-ui="glass"] .socials a, html[data-ui="glass"] .platforms a, html[data-ui="glass"] .zlink{
       border-color:rgba(200,214,232,.55) !important}
-    .drawer,.lang-menu,.theme-menu,.modal-content,.work-card,.toast,.player{
+  html[data-ui="glass"] .drawer, html[data-ui="glass"] .lang-menu, html[data-ui="glass"] .theme-menu, html[data-ui="glass"] .modal-content, html[data-ui="glass"] .work-card, html[data-ui="glass"] .toast, html[data-ui="glass"] .player{
       border-color:rgba(200,214,232,.55) !important}
-    html[data-theme="light"] .nav,html[data-theme="light"] .burger,html[data-theme="light"] .lang-toggle,
-    html[data-theme="light"] .back-top,html[data-theme="light"] .share-fab,html[data-theme="light"] .play-btn,
-    html[data-theme="light"] .btn-ghost,html[data-theme="light"] .theme-toggle,html[data-theme="light"] .socials a,
-    html[data-theme="light"] .platforms a,html[data-theme="light"] .zlink,
-    html[data-theme="light"] .drawer,html[data-theme="light"] .lang-menu,html[data-theme="light"] .theme-menu,
-    html[data-theme="light"] .modal-content,html[data-theme="light"] .work-card,html[data-theme="light"] .toast,
-    html[data-theme="light"] .player{border-color:rgba(15,23,42,.45) !important}
-  }
+  html[data-theme="light"][data-ui="glass"] .nav, html[data-theme="light"][data-ui="glass"] .burger, html[data-theme="light"][data-ui="glass"] .lang-toggle, html[data-theme="light"][data-ui="glass"] .back-top, html[data-theme="light"][data-ui="glass"] .share-fab, html[data-theme="light"][data-ui="glass"] .play-btn, html[data-theme="light"][data-ui="glass"] .btn-ghost, html[data-theme="light"][data-ui="glass"] .theme-toggle, html[data-theme="light"][data-ui="glass"] .socials a, html[data-theme="light"][data-ui="glass"] .platforms a, html[data-theme="light"][data-ui="glass"] .zlink, html[data-theme="light"][data-ui="glass"] .drawer, html[data-theme="light"][data-ui="glass"] .lang-menu, html[data-theme="light"][data-ui="glass"] .theme-menu, html[data-theme="light"][data-ui="glass"] .modal-content, html[data-theme="light"][data-ui="glass"] .work-card, html[data-theme="light"][data-ui="glass"] .toast, html[data-theme="light"][data-ui="glass"] .player{border-color:rgba(15,23,42,.45) !important}}
   /* === /LIQUID GLASS V2 === */
+
+  /* === UI STYLE SWITCH === */
+  .ui-style-btn .u-glass-icon,.ui-style-btn .u-classic-icon{display:none}
+  html[data-ui="glass"] .ui-style-btn .u-glass-icon{display:block}
+  html[data-ui="classic"] .ui-style-btn .u-classic-icon{display:block}
+  .ui-style-btn .u-glass-label,.ui-style-btn .u-classic-label{display:none}
+  html[data-ui="glass"] .ui-style-btn .u-glass-label{display:inline}
+  html[data-ui="classic"] .ui-style-btn .u-classic-label{display:inline}
+  /* === /UI STYLE SWITCH === */
 </style>
 <script>
 /* GEO LANG V1 */
@@ -726,6 +683,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
       <button class="theme-opt" data-tmode="dark"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>ダークモード</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
     </div>
   </div>
+    <button class="theme-toggle ui-style-btn" id="uiStyleToggle" aria-label="リキッドグラス"><svg class="u-glass-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.4 13.6a2.8 2.8 0 0 0 1.9 2.5"/></svg><svg class="u-classic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span class="u-glass-label">リキッドグラス</span><span class="u-classic-label">クラシック</span></button>
+
   </div>
 </aside>
 
@@ -1006,6 +965,19 @@ document.getElementById('year').textContent = new Date().getFullYear();
   root.classList.add('sp-lock');
   setTimeout(function () { s.style.pointerEvents = 'none'; }, 1570);
   setTimeout(rm, 2200);
+})();
+</script>
+<script>
+/* UI STYLE TOGGLE */
+(function () {
+  var btn = document.getElementById('uiStyleToggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var root = document.documentElement;
+    var next = (root.getAttribute('data-ui') || 'glass') === 'glass' ? 'classic' : 'glass';
+    root.setAttribute('data-ui', next);
+    try { localStorage.setItem('umisamu-ui', next); } catch (e) {}
+  });
 })();
 </script>
 </body>
