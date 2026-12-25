@@ -267,12 +267,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     animation:spTempIn .55s cubic-bezier(.22,.8,.3,1) .04s forwards, spTempOut .4s cubic-bezier(.4,0,.7,1) .94s forwards}
   html[data-theme="light"] #splash .sp-temp{background:linear-gradient(135deg,#0369a1,#0284c7 45%,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
   #splash .sp-temp em{font-style:normal;font-size:.5em;font-weight:800;margin-left:.06em;vertical-align:.52em;letter-spacing:0}
-  #splash .sp-zero{grid-area:1/1;justify-self:center;font-weight:900;font-size:clamp(26px,7.4vw,38px);
+  #splash .sp-reido{grid-area:1/1;justify-self:center;font-weight:900;font-size:clamp(26px,7.4vw,38px);
     letter-spacing:.34em;text-indent:.34em;color:var(--text);opacity:0;transform:scale(1.16);
-    animation:spZeroIn .62s cubic-bezier(.2,.75,.25,1) 1.02s forwards}
+    animation:spReidoIn .62s cubic-bezier(.2,.75,.25,1) 1.02s forwards}
   @keyframes spTempIn{to{opacity:1;transform:scale(1)}}
   @keyframes spTempOut{to{opacity:0;transform:scale(1.1)}}
-  @keyframes spZeroIn{0%{opacity:0;transform:scale(1.16);letter-spacing:.5em}
+  @keyframes spReidoIn{0%{opacity:0;transform:scale(1.16);letter-spacing:.5em}
     100%{opacity:1;transform:scale(1);letter-spacing:.34em}}
   @keyframes spGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
     42%{opacity:1;transform:translate(-50%,-50%) scale(.94)}
@@ -379,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     <span class="sp-glow"></span>
     <div class="sp-stage">
       <span class="sp-temp">0<em>°C</em></span>
-      <span class="sp-zero">REIDO</span>
+      <span class="sp-reido">REIDO</span>
     </div>
   </div>
 </div>
