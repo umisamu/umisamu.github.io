@@ -477,7 +477,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     border:1px solid var(--lg-g-border) !important;
     box-shadow:var(--lg-g-shadow),var(--lg-g-hi) !important}
   html[data-ui="glass"] .nav .nav-inner{height:56px}
-  html[data-ui="glass"] .nav .wrap{padding:0 18px 0 10px}
+  html[data-ui="glass"] .nav .wrap{padding:0 18px}
   html[data-ui="glass"] .burger, html[data-ui="glass"] .lang-toggle, html[data-ui="glass"] .back-top, html[data-ui="glass"] .share-fab, html[data-ui="glass"] .play-btn{
     background:var(--lg-g-bg) !important;backdrop-filter:var(--lg-g-blur) !important;
     -webkit-backdrop-filter:var(--lg-g-blur) !important;
@@ -781,6 +781,30 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   html[data-ui="glass"] .theme-opt[data-uimode="glass"] .check,
   html[data-ui="classic"] .theme-opt[data-uimode="classic"] .check{opacity:1}
   /* === /LG-UI-MERGE === */
+  /* === LIQUID GLASS V3 === */
+  html[data-ui="glass"] .nav{border-radius:29px !important;height:58px !important;padding:0 !important}
+  html[data-ui="glass"] .nav .nav-inner{height:56px}
+  html[data-ui="glass"] .nav .wrap{padding-left:0 !important;padding-right:14px !important}
+  html[data-ui="glass"] .nav .nav-left{height:100%;align-items:center;gap:6px}
+  /* 汉堡按钮：56×56 圆（半径 28），贴住标题栏内左缘 → 圆心 x=1+28=29，与标题栏左弧圆心 (29,29) 完全重合 */
+  html[data-ui="glass"] .nav .burger{
+    width:56px;height:56px;margin:0;flex:none;border-radius:28px !important;border-width:0 !important;
+    background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    border-color:transparent !important;box-shadow:none !important;
+    color:var(--text) !important;
+    transition:background .2s ease,color .2s ease,transform .3s var(--lg-spring, cubic-bezier(.22,1.25,.36,1));
+  }
+  html[data-ui="glass"] .nav .burger:hover{background:var(--lg-fill) !important;color:var(--accent) !important}
+  html[data-ui="glass"] .nav .burger:active{background:var(--lg-fill-hover) !important;transform:scale(.92)}
+  html[data-ui="glass"] .nav .burger svg{width:18px;height:18px}
+  @media (prefers-reduced-motion: reduce){
+    html[data-ui="glass"] .nav .burger:active{transform:none}
+    html[data-ui="glass"] .nav .burger{transition:background .2s ease,color .2s ease}
+  }
+  @media (prefers-contrast: more){
+    html[data-ui="glass"] .nav .burger{box-shadow:inset 0 0 0 1px currentColor !important;opacity:.95}
+  }
+  /* === /LIQUID GLASS V3 === */
 </style>
 <script>
 /* GEO LANG V1 */
