@@ -541,238 +541,28 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   html[data-ui="glass"] .ui-style-btn .u-glass-label{display:inline}
   html[data-ui="classic"] .ui-style-btn .u-classic-label{display:inline}
   /* === /UI STYLE SWITCH === */
-  /* === LG-IOS-DROPDOWN: iOS 26 Liquid Glass 下拉弹层（语言 / 主题） === */
-  html[data-ui="glass"]{
-    --lgd-fill-a:rgba(39,55,78,.62);
-    --lgd-fill-b:rgba(11,18,30,.7);
-    --lgd-sheen:rgba(255,255,255,.22);
-    --lgd-rim:linear-gradient(140deg,rgba(255,255,255,.76) 0%,rgba(255,255,255,.22) 24%,rgba(255,255,255,.06) 52%,rgba(255,255,255,.12) 74%,rgba(128,222,255,.52) 100%);
-    --lgd-inner:inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 -1.5px 1.5px rgba(255,255,255,.1),inset 0 0 22px rgba(140,225,255,.08),inset 0 -28px 44px -30px rgba(120,210,255,.4);
-    --lgd-outer:0 0 0 1px rgba(255,255,255,.05),0 26px 58px -18px rgba(0,0,0,.78),0 10px 22px -10px rgba(0,0,0,.5);
-    --lgd-hover:rgba(255,255,255,.13);
-    --lgd-active:rgba(255,255,255,.1);
-  }
-  html[data-theme="light"][data-ui="glass"]{
-    --lgd-fill-a:rgba(255,255,255,.78);
-    --lgd-fill-b:rgba(242,247,253,.68);
-    --lgd-sheen:rgba(255,255,255,.85);
-    --lgd-rim:linear-gradient(140deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.55) 26%,rgba(15,23,42,.08) 55%,rgba(255,255,255,.55) 78%,rgba(140,200,255,.62) 100%);
-    --lgd-inner:inset 0 1.5px 1px rgba(255,255,255,.96),inset 0 -1.5px 1.5px rgba(15,23,42,.06),inset 0 0 22px rgba(160,215,255,.16),inset 0 -28px 44px -32px rgba(90,160,255,.24);
-    --lgd-outer:0 0 0 1px rgba(15,23,42,.05),0 24px 54px -20px rgba(15,23,42,.28),0 8px 20px -10px rgba(15,23,42,.16);
-    --lgd-hover:rgba(15,23,42,.07);
-    --lgd-active:rgba(15,23,42,.05);
-  }
-  html[data-ui="glass"] .lang-switch .lang-menu,
-  html[data-ui="glass"] .theme-group .theme-menu{
-    padding:8px !important;
-    border:1.5px solid transparent !important;
-    border-radius:22px !important;
-    background:
-      radial-gradient(170px 140px at var(--lgd-x,50%) var(--lgd-y,0%),var(--lgd-sheen),transparent 70%) padding-box,
-      linear-gradient(158deg,var(--lgd-fill-a),var(--lgd-fill-b)) padding-box,
-      var(--lgd-rim) border-box !important;
-    backdrop-filter:blur(44px) saturate(190%) brightness(1.06) !important;
-    -webkit-backdrop-filter:blur(44px) saturate(190%) brightness(1.06) !important;
-    box-shadow:var(--lgd-inner),var(--lgd-outer) !important;
-    overflow:hidden;
-  }
-  html[data-ui="glass"] .nav:has(.lang-menu.on){backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-  html[data-ui="glass"] .drawer:has(.theme-group.open){backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-  html[data-ui="glass"] .lang-switch .lang-menu{min-width:152px;transform-origin:top right}
-  html[data-ui="glass"] .lang-switch .lang-menu.on{display:block;animation:lgdPop .46s cubic-bezier(.2,1.22,.32,1) both}
-  @keyframes lgdPop{
-    0%{opacity:0;transform:translateY(-9px) scale(.84)}
-    60%{opacity:1;transform:translateY(1px) scale(1.025)}
-    100%{opacity:1;transform:translateY(0) scale(1)}
-  }
-  html[data-ui="glass"] .theme-group .theme-menu{
-    transform-origin:bottom center;
-    opacity:0;visibility:hidden;transform:translateY(9px) scale(.86);
-    transition:opacity .24s ease,transform .5s cubic-bezier(.2,1.22,.32,1),visibility .3s !important;
-  }
-  html[data-ui="glass"] .theme-group.open .theme-menu{opacity:1;visibility:visible;transform:none}
-  html[data-ui="glass"] .theme-group .theme-menu::after{display:none !important}
-  html[data-ui="glass"] .lang-switch .lang-item,
-  html[data-ui="glass"] .theme-group .theme-opt{
-    min-height:38px;
-    border-radius:13px !important;
-    padding:10px 13px !important;
-    font-size:13.5px !important;
+  /* === LIQUID GLASS V3 === */
+  html[data-ui="glass"] .nav .nav-inner{height:56px}
+  html[data-ui="glass"] .nav .wrap{padding-left:0 !important;padding-right:14px !important}
+  html[data-ui="glass"] .nav .nav-left{height:100%;align-items:center;gap:6px}
+  html[data-ui="glass"] .nav .burger{
+    width:56px;height:56px;margin:0;flex:none;border-radius:999px;
+    background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    border-color:transparent !important;box-shadow:none !important;
     color:var(--text) !important;
-    transition:background .18s ease,color .18s ease,transform .32s cubic-bezier(.22,1.2,.36,1) !important;
+    transition:background .2s ease,color .2s ease,transform .3s var(--lg-spring, cubic-bezier(.22,1.25,.36,1));
   }
-  html[data-ui="glass"] .lang-switch .lang-item:hover,
-  html[data-ui="glass"] .theme-group .theme-opt:hover{
-    background:var(--lgd-hover) !important;
-    color:var(--text) !important;
-  }
-  html[data-ui="glass"] .lang-switch .lang-item:active,
-  html[data-ui="glass"] .theme-group .theme-opt:active{transform:scale(.97)}
-  html[data-ui="glass"] .lang-switch .lang-item.active{
-    background:var(--lgd-active) !important;
-    color:var(--accent) !important;
-    font-weight:600 !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
-  }
-  html[data-ui="glass"] .lang-switch .lang-item.active::after{
-    content:"✓";float:right;margin-left:16px;font-size:12px;line-height:1.4;color:var(--accent);
-  }
-  html[data-ui="glass"] .lang-toggle[aria-expanded="true"],
-  html[data-ui="glass"] .theme-group.open .theme-toggle{
-    background:var(--lgd-hover) !important;
-    border-color:rgba(255,255,255,.34) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 24px -12px rgba(0,0,0,.55) !important;
-    color:var(--accent) !important;
-  }
-  html[data-theme="light"][data-ui="glass"] .lang-toggle[aria-expanded="true"],
-  html[data-theme="light"][data-ui="glass"] .theme-group.open .theme-toggle{
-    border-color:rgba(15,23,42,.2) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 22px -14px rgba(15,23,42,.25) !important;
-  }
+  html[data-ui="glass"] .nav .burger:hover{background:var(--lg-fill) !important;color:var(--accent) !important}
+  html[data-ui="glass"] .nav .burger:active{background:var(--lg-fill-hover) !important;transform:scale(.92)}
+  html[data-ui="glass"] .nav .burger svg{width:18px;height:18px}
   @media (prefers-reduced-motion: reduce){
-    html[data-ui="glass"] .lang-switch .lang-menu.on{animation:none}
-    html[data-ui="glass"] .theme-group .theme-menu{transition:opacity .18s ease !important}
+    html[data-ui="glass"] .nav .burger:active{transform:none}
+    html[data-ui="glass"] .nav .burger{transition:background .2s ease,color .2s ease}
   }
-  @media (prefers-reduced-transparency: reduce){
-    html[data-ui="glass"] .lang-switch .lang-menu,
-    html[data-ui="glass"] .theme-group .theme-menu{
-      background:var(--lg-modal-solid) !important;
-      backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
-    }
+  @media (prefers-contrast: more){
+    html[data-ui="glass"] .nav .burger{box-shadow:inset 0 0 0 1px currentColor !important;opacity:.95}
   }
-  /* === /LG-IOS-DROPDOWN === */
-  /* === LG-IOS-DRAWER: iOS 26 Liquid Glass 左侧抽屉菜单 === */
-  html[data-ui="glass"]{
-    --lgw-fill-a:rgba(42,58,80,.62);
-    --lgw-fill-b:rgba(11,18,30,.74);
-    --lgw-sheen:rgba(255,255,255,.22);
-    --lgw-rim:linear-gradient(160deg,rgba(255,255,255,.76) 0%,rgba(255,255,255,.22) 22%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.12) 76%,rgba(128,222,255,.5) 100%);
-    --lgw-inner:inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 -1.5px 1.5px rgba(255,255,255,.1),inset 0 0 26px rgba(140,225,255,.08),inset 24px 0 44px -34px rgba(120,210,255,.4);
-    --lgw-outer:0 0 0 1px rgba(255,255,255,.05),0 34px 80px -22px rgba(0,0,0,.85),0 12px 28px -12px rgba(0,0,0,.55);
-    --lgw-item-hover:rgba(255,255,255,.13);
-    --lgw-close-bg:rgba(22,32,46,.42);
-    --lgw-close-border:rgba(255,255,255,.32);
-  }
-  html[data-theme="light"][data-ui="glass"]{
-    --lgw-fill-a:rgba(255,255,255,.8);
-    --lgw-fill-b:rgba(241,246,252,.7);
-    --lgw-sheen:rgba(255,255,255,.85);
-    --lgw-rim:linear-gradient(160deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.55) 24%,rgba(15,23,42,.08) 52%,rgba(255,255,255,.55) 78%,rgba(140,200,255,.6) 100%);
-    --lgw-inner:inset 0 1.5px 1px rgba(255,255,255,.96),inset 0 -1.5px 1.5px rgba(15,23,42,.06),inset 0 0 24px rgba(160,215,255,.16),inset 24px 0 44px -36px rgba(90,160,255,.24);
-    --lgw-outer:0 0 0 1px rgba(15,23,42,.05),0 30px 70px -24px rgba(15,23,42,.3),0 10px 24px -12px rgba(15,23,42,.16);
-    --lgw-item-hover:rgba(15,23,42,.07);
-    --lgw-close-bg:rgba(255,255,255,.6);
-    --lgw-close-border:rgba(255,255,255,.92);
-  }
-  html[data-ui="glass"] .drawer-mask{
-    background:rgba(4,8,14,.3) !important;
-    backdrop-filter:blur(16px) saturate(130%) !important;
-    -webkit-backdrop-filter:blur(16px) saturate(130%) !important;
-    transition:opacity .42s ease,visibility .42s ease !important;
-  }
-  html[data-theme="light"][data-ui="glass"] .drawer-mask{background:rgba(15,23,42,.18) !important}
-  html[data-ui="glass"] .drawer{
-    top:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;
-    width:min(296px,calc(84vw - 8px));
-    padding:16px 14px;
-    border-radius:32px !important;
-    border:1.5px solid transparent !important;
-    background:
-      radial-gradient(240px 300px at var(--lgw-x,30%) var(--lgw-y,0%),var(--lgw-sheen),transparent 68%) padding-box,
-      linear-gradient(160deg,var(--lgw-fill-a),var(--lgw-fill-b)) padding-box,
-      var(--lgw-rim) border-box !important;
-    backdrop-filter:blur(48px) saturate(195%) brightness(1.06) !important;
-    -webkit-backdrop-filter:blur(48px) saturate(195%) brightness(1.06) !important;
-    box-shadow:var(--lgw-inner),var(--lgw-outer) !important;
-    overflow:hidden;
-    transform:translateX(-112%) scale(.97);
-    transform-origin:left center;
-    opacity:0;
-    transition:transform .56s cubic-bezier(.2,1.18,.3,1),opacity .34s ease !important;
-  }
-  html[data-ui="glass"] .drawer.on{transform:none;opacity:1}
-  html[data-ui="glass"] .drawer .drawer-head{
-    border-bottom:1px solid var(--lgw-item-hover) !important;
-    padding:4px 6px 14px;margin-bottom:10px;
-  }
-  html[data-ui="glass"] .drawer .drawer-close{
-    width:32px;height:32px;border-radius:50% !important;
-    background:var(--lgw-close-bg) !important;
-    border:1px solid var(--lgw-close-border) !important;
-    color:var(--text) !important;
-    backdrop-filter:blur(18px) saturate(180%);
-    -webkit-backdrop-filter:blur(18px) saturate(180%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px -10px rgba(0,0,0,.55) !important;
-    transition:transform .36s var(--lg-spring),background .2s ease,color .2s ease !important;
-  }
-  html[data-ui="glass"] .drawer .drawer-close:hover{
-    background:var(--lgw-item-hover) !important;
-    color:var(--accent) !important;
-    transform:scale(1.06);
-  }
-  html[data-ui="glass"] .drawer .drawer-close:active{transform:scale(.9)}
-  html[data-ui="glass"] .drawer .drawer-nav{gap:4px}
-  html[data-ui="glass"] .drawer .drawer-nav a{
-    border-radius:14px !important;
-    padding:12px 13px !important;
-    border:1px solid transparent;
-    background:transparent;
-    box-shadow:none;
-    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .32s cubic-bezier(.22,1.2,.36,1) !important;
-  }
-  html[data-ui="glass"] .drawer .drawer-nav a:hover{
-    background:var(--lgw-item-hover) !important;
-    border-color:rgba(255,255,255,.16);
-    color:var(--accent) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
-  }
-  html[data-theme="light"][data-ui="glass"] .drawer .drawer-nav a:hover{
-    border-color:rgba(15,23,42,.12);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-  }
-  html[data-ui="glass"] .drawer .drawer-nav a:active{transform:scale(.975)}
-  html[data-ui="glass"] .drawer .drawer-nav a span.arw{transition:transform .34s var(--lg-spring),color .2s ease}
-  html[data-ui="glass"] .drawer .drawer-nav a:hover span.arw{color:var(--accent);transform:translateX(3px)}
-  html[data-ui="glass"] .drawer .drawer-foot{border-top:1px solid var(--lgw-item-hover) !important}
-  html[data-ui="glass"] .drawer .theme-toggle{
-    background:var(--lgw-item-hover) !important;
-    border:1px solid rgba(255,255,255,.16) !important;
-    border-radius:14px !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16) !important;
-    color:var(--text) !important;
-  }
-  html[data-ui="glass"] .drawer .theme-toggle:hover{
-    background:rgba(255,255,255,.18) !important;
-    color:var(--accent) !important;
-  }
-  html[data-theme="light"][data-ui="glass"] .drawer .theme-toggle{
-    background:rgba(15,23,42,.05) !important;
-    border-color:rgba(15,23,42,.1) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7) !important;
-  }
-  html[data-theme="light"][data-ui="glass"] .drawer .theme-toggle:hover{background:rgba(15,23,42,.09) !important}
-  @media (prefers-reduced-motion: reduce){
-    html[data-ui="glass"] .drawer{transform:translateX(-102%);transition:transform .24s ease,opacity .2s ease !important}
-    html[data-ui="glass"] .drawer.on{transform:none}
-    html[data-ui="glass"] .drawer .drawer-nav a:active{transform:none}
-  }
-  @media (prefers-reduced-transparency: reduce){
-    html[data-ui="glass"] .drawer{
-      background:var(--lg-modal-solid) !important;
-      backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
-    }
-    html[data-ui="glass"] .drawer-mask{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-  }
-  /* === /LG-IOS-DRAWER === */
-  /* === LG-UI-MERGE: 主题与界面风格聚合 === */
-  .theme-sep{height:1px;margin:6px 4px;background:var(--line)}
-  html[data-ui="glass"] .theme-sep{background:rgba(148,163,184,.18)}
-  .theme-cap{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:5px 12px 4px;opacity:.8}
-  html[data-ui="glass"] .theme-opt[data-uimode="glass"],
-  html[data-ui="classic"] .theme-opt[data-uimode="classic"]{color:var(--accent) !important}
-  html[data-ui="glass"] .theme-opt[data-uimode="glass"] .check,
-  html[data-ui="classic"] .theme-opt[data-uimode="classic"] .check{opacity:1}
-  /* === /LG-UI-MERGE === */
+  /* === /LIQUID GLASS V3 === */
 </style>
 <script>
 /* GEO LANG V1 */
@@ -903,20 +693,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
     </button>
     <div class="theme-group" id="themeGroup">
     <button class="theme-toggle" id="themeToggle" aria-expanded="false" aria-controls="themeMenu">
-            <svg class="i-shirt" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-      <span>主题</span>
+      <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="t-auto">跟随系统</span><span class="t-light">浅色模式</span><span class="t-dark">深色模式</span>
       <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="theme-menu" id="themeMenu">
       <button class="theme-opt" data-tmode="auto"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg><span>跟随系统</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
       <button class="theme-opt" data-tmode="light"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>浅色模式</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
       <button class="theme-opt" data-tmode="dark"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>深色模式</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
-      <div class="theme-sep" role="separator"></div>
-      <div class="theme-cap"><span>界面风格</span></div>
-      <button class="theme-opt" data-uimode="glass" role="menuitemradio"><svg class="u-glass-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.4 13.6a2.8 2.8 0 0 0 1.9 2.5"/></svg><span>液态玻璃</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
-      <button class="theme-opt" data-uimode="classic" role="menuitemradio"><svg class="u-classic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>经典主题</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
     </div>
   </div>
+    <button class="theme-toggle ui-style-btn" id="uiStyleToggle" aria-label="液态玻璃"><svg class="u-glass-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.4 13.6a2.8 2.8 0 0 0 1.9 2.5"/></svg><svg class="u-classic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span class="u-glass-label">液态玻璃</span><span class="u-classic-label">经典主题</span></button>
 
   </div>
 </aside>
@@ -1037,7 +826,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有权利。</span>
-    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.2.0 · 2026.12.26</i></span>
+    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.1.0 · 2026.12.25</i></span>
   </div>
 </footer>
 <script>
@@ -1212,74 +1001,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
     try { localStorage.setItem('umisamu-ui', next); } catch (e) {}
   });
 })();
-</script>
-
-<script>
-  /* LG-IOS-DROPDOWN: 指针位置驱动下拉弹层的玻璃高光 */
-  (function () {
-    var els = document.querySelectorAll('.lang-menu, .theme-menu');
-    Array.prototype.forEach.call(els, function (el) {
-      function move(e) {
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        var x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
-        var y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100));
-        el.style.setProperty('--lgd-x', x.toFixed(1) + '%');
-        el.style.setProperty('--lgd-y', y.toFixed(1) + '%');
-      }
-      el.addEventListener('pointermove', move);
-      el.addEventListener('pointerdown', move);
-      el.addEventListener('pointerleave', function () {
-        el.style.removeProperty('--lgd-x');
-        el.style.removeProperty('--lgd-y');
-      });
-    });
-  })();
-</script>
-
-<script>
-  /* LG-IOS-DRAWER: 指针位置驱动左侧抽屉玻璃高光 */
-  (function () {
-    var d = document.getElementById('drawer');
-    if (!d) return;
-    function move(e) {
-      var r = d.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
-      var y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100));
-      d.style.setProperty('--lgw-x', x.toFixed(1) + '%');
-      d.style.setProperty('--lgw-y', y.toFixed(1) + '%');
-    }
-    d.addEventListener('pointermove', move);
-    d.addEventListener('pointerdown', move);
-    d.addEventListener('pointerleave', function () {
-      d.style.removeProperty('--lgw-x');
-      d.style.removeProperty('--lgw-y');
-    });
-  })();
-</script>
-
-<script>
-  /* LG-UI-MERGE: 主题菜单里的界面风格选择（液态玻璃 / 经典主题） */
-  (function () {
-    var menu = document.getElementById('themeMenu');
-    var group = document.getElementById('themeGroup');
-    var toggle = document.getElementById('themeToggle');
-    if (!menu) return;
-    function shut() {
-      if (group) group.classList.remove('open');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    }
-    var uis = menu.querySelectorAll('[data-uimode]');
-    Array.prototype.forEach.call(uis, function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-uimode') === 'classic' ? 'classic' : 'glass';
-        document.documentElement.setAttribute('data-ui', mode);
-        try { localStorage.setItem('umisamu-ui', mode); } catch (e) {}
-        shut();
-      });
-    });
-  })();
 </script>
 </body>
 </html>
