@@ -129,6 +129,13 @@ html[data-theme="light"] .logo .logo-light{display:block}
   border:1px solid rgba(45,212,191,.32);border-radius:999px;padding:5px 13px;margin-bottom:18px;font-weight:700}
 .hero h1{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
 .hero p{color:var(--muted);margin-top:12px;font-size:15px;max-width:560px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero-ava{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:18px;
+  border:2px solid rgba(45,212,191,.45);background:#0d1420;
+  box-shadow:0 0 0 6px rgba(45,212,191,.07),0 0 44px -6px rgba(45,212,191,.38),0 16px 36px -16px rgba(0,0,0,.65)}
+html[data-theme="light"] .hero-ava{box-shadow:0 0 0 6px rgba(45,212,191,.10),0 0 40px -8px rgba(45,212,191,.3),0 14px 30px -18px rgba(15,23,42,.28)}
+.hero .chips{justify-content:center}
+@media (min-width:760px){.hero-ava{width:176px;height:176px}}
 .section{padding:34px 0}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .sec-head h2{font-size:15px;font-weight:800;letter-spacing:.02em}
@@ -1032,6 +1039,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
   <section class="hero">
     <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
+      <img class="hero-ava" src="/members/zerotime.jpg" alt="零度时界 REIDO" width="200" height="200" decoding="async">
       <span class="tag">REIDO</span>
       <h1>零度时界</h1>
       <p>作詞、PV／影像、專輯封面設計。</p>
