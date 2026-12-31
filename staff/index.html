@@ -1148,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有权利。</span>
-    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.7.1 · 2027.01.01</i></span>
+    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.8.0 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -1730,5 +1730,127 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 <!-- /BIRTHDAY V3 -->
+<!-- ANNOUNCEMENT v1 -->
+<style id="ann-css">
+  /* ---- 公告条 ---- */
+  .ann-bar{position:relative;display:flex;align-items:center;gap:8px;
+    width:fit-content;max-width:calc(100% - 28px);margin:12px auto 0;padding:9px 10px 9px 14px;
+    border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel));
+    font-size:13px;font-weight:600;line-height:1.45;color:var(--text);
+    box-shadow:0 16px 38px -26px var(--accent);
+    animation:annIn .55s cubic-bezier(.2,.9,.3,1.2) both;
+    -webkit-tap-highlight-color:transparent}
+  .ann-bar + .ann-bar{margin-top:8px}
+  .ann-bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+  .ann-bar .ann-txt{min-width:0;overflow-wrap:anywhere}
+  .ann-bar .ann-txt a{color:var(--accent);text-decoration:none}
+  .ann-bar .ann-txt a:hover{text-decoration:underline}
+  .ann-bar .ann-date{flex:none;font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;
+    background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;white-space:nowrap}
+  .ann-bar .ann-x{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;
+    margin-left:2px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font-size:18px;line-height:1;cursor:pointer;transition:background .2s,color .2s;
+    -webkit-tap-highlight-color:transparent}
+  .ann-bar .ann-x:hover{background:rgba(255,255,255,.08);color:var(--text)}
+  .ann-bar.out{opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+  html[data-ui="glass"] .ann-bar{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
+    -webkit-backdrop-filter:var(--lg-p-blur);border:1px solid var(--lg-p-border);
+    box-shadow:var(--lg-p-hi),var(--lg-p-shadow)}
+  @keyframes annIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.ann-bar{animation:none}.ann-bar.out{transition:none}}
+</style>
+<script type="application/json" id="annData">[{"id":"2027-newyear","date":"2027.01.01","text":{"zh":"2027 新年快乐！新作品正在制作中，敬请期待","en":"Happy New Year 2027! New music is in the making — coming soon","ja":"2027年、あけましておめでとうございます！新曲を制作中です。お楽しみに","zh-hant":"2027 新年快樂！新作品正在製作中，敬請期待"},"href":""}]</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var dataEl = document.getElementById('annData');
+  if (!dataEl) return;
+  var list;
+  try { list = JSON.parse(dataEl.textContent || '[]'); } catch (e) { return; }
+  if (!list || !list.length) return;
+
+  var KEY = 'umisamu-ann-dismissed';
+  function dismissed() {
+    try {
+      var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return (a && typeof a.length === 'number') ? a : [];
+    } catch (e) { return []; }
+  }
+  function remember(id) {
+    try {
+      var a = dismissed();
+      if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(KEY, JSON.stringify(a.slice(-30))); }
+    } catch (e) {}
+  }
+  function langKey() {
+    var l = String(window.__currentLang || root.lang || 'zh').toLowerCase();
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    if (l.indexOf('zh-hant') === 0 || l === 'zh-tw' || l === 'zh-hk') return 'zh-hant';
+    return 'zh';
+  }
+  var X_LABEL = { zh: '关闭公告', en: 'Dismiss', ja: '閉じる', 'zh-hant': '關閉公告' };
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2v3.6c0 .6.4 1 1 1h2.9l4.6 3.6c.6.5 1.5.1 1.5-.7V5.7c0-.8-.9-1.2-1.5-.7L7.4 8.6H4.5c-.6 0-1 .4-1 1z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg>';
+
+  var seen = dismissed();
+  var items = [];
+  for (var i = 0; i < list.length && items.length < 3; i++) {
+    var it = list[i];
+    if (it && it.id && seen.indexOf(it.id) < 0) items.push(it);
+  }
+  if (!items.length) return;
+
+  var main = document.querySelector('main') || document.body;
+  var ref = main.firstElementChild;
+  var bars = [];
+
+  function fill(el, it) {
+    var k = langKey();
+    var t = it.text || {};
+    var txt = t[k] || t.zh || t.en || '';
+    var holder = el.querySelector('.ann-txt');
+    var link = holder.querySelector('a');
+    if (it.href) {
+      if (!link) { holder.textContent = ''; link = document.createElement('a'); holder.appendChild(link); }
+      link.setAttribute('href', it.href);
+      link.setAttribute('rel', 'noopener');
+      link.textContent = txt;
+    } else if (link) {
+      holder.textContent = txt;
+    } else {
+      holder.textContent = txt;
+    }
+    var x = el.querySelector('.ann-x');
+    if (x) x.setAttribute('aria-label', X_LABEL[k] || 'Dismiss');
+  }
+
+  items.forEach(function (it) {
+    var el = document.createElement('div');
+    el.className = 'ann-bar';
+    el.setAttribute('role', 'note');
+    el.setAttribute('data-ann-id', it.id);
+    el.innerHTML = ICON + '<span class="ann-txt"></span>'
+      + (it.date ? '<span class="ann-date"></span>' : '')
+      + '<button type="button" class="ann-x" aria-label="Dismiss">&times;</button>';
+    if (it.date) el.querySelector('.ann-date').textContent = it.date;
+    el._ann = it;
+    fill(el, it);
+    el.querySelector('.ann-x').addEventListener('click', function () {
+      remember(it.id);
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    });
+    main.insertBefore(el, ref);
+    bars.push(el);
+  });
+
+  window.__annText = function () {
+    for (var j = 0; j < bars.length; j++) fill(bars[j], bars[j]._ann);
+  };
+})();
+</script>
+<!-- /ANNOUNCEMENT v1 -->
 </body>
 </html>
