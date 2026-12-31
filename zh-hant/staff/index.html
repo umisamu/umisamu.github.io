@@ -1145,7 +1145,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有權利。</span>
-    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.4.0 · 2026.12.31</i></span>
+    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.5.0 · 2026.12.31</i></span>
   </div>
 </footer>
 <script>
@@ -1400,45 +1400,73 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
   })();
 </script>
-<!-- BIRTHDAY V1：生日模式（每年 1 月 28 日自动开启；1 月 22–27 日倒计时预热；?birthday=1 预览 / ?birthday=0 关闭） -->
+<!-- BIRTHDAY V2：生日模式豪华特效（每年 1 月 28 日自动开启；1 月 22–27 日倒计时预热；?birthday=1 预览 / ?birthday=0 关闭） -->
 <style id="bday-css">
-  .bday-bar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  .bday-bar{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
     width:fit-content;max-width:calc(100% - 28px);margin:14px auto 0;padding:9px 16px;
     border-radius:999px;border:1px solid var(--line);background:var(--panel);
     font-size:13px;font-weight:600;color:var(--text);line-height:1.2;letter-spacing:.01em;
     animation:bdayIn .6s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer;
     -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   .bday-bar:active{transform:scale(.97)}
+  .bday-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.5) 50%,transparent 72%);
+    background-size:220% 100%;animation:bdaySheen 3.4s linear infinite}
   .bday-bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
-    stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+    stroke-linecap:round;stroke-linejoin:round;color:var(--accent);transform-origin:50% 85%;
+    animation:bdayCandle 1.7s ease-in-out infinite}
   .bday-bar .bday-date{font-size:11px;letter-spacing:.14em;padding:3px 9px;border-radius:999px;
     background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700}
   html[data-ui="glass"] .bday-bar{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
     -webkit-backdrop-filter:var(--lg-p-blur);border:1px solid var(--lg-p-border);
     box-shadow:var(--lg-p-hi),var(--lg-p-shadow)}
   @keyframes bdayIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes bdaySheen{0%{background-position:220% 0}100%{background-position:-40% 0}}
+  @keyframes bdayCandle{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
   .bday-confetti{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
-  .bday-confetti i{position:absolute;top:-16vh;width:7px;height:13px;border-radius:2px;opacity:0;
+  .bday-confetti i{position:absolute;top:-18vh;width:7px;height:13px;border-radius:2px;opacity:0;
     will-change:transform;animation:bdayFall linear infinite}
+  .bday-confetti i.dot{width:6px;height:6px;border-radius:50%}
+  .bday-confetti i.ribbon{width:4px;height:18px;border-radius:1px}
+  .bday-confetti i.star{width:10px;height:10px;border-radius:0;
+    clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
   @keyframes bdayFall{
-    0%{transform:translate3d(0,-16vh,0) rotate(0deg);opacity:0}
+    0%{transform:translate3d(0,-18vh,0) rotate(0deg);opacity:0}
     7%{opacity:1}
-    100%{transform:translate3d(var(--dx,20px),118vh,0) rotate(var(--rot,540deg));opacity:.85}}
+    50%{transform:translate3d(var(--dx,20px),52vh,0) rotate(calc(var(--rot,540deg)*.55))}
+    100%{transform:translate3d(calc(var(--dx,20px)*-.5),122vh,0) rotate(var(--rot,540deg));opacity:.85}}
   .bday-pop{position:fixed;z-index:10001;width:8px;height:12px;border-radius:2px;pointer-events:none;
-    animation:bdayPop .9s cubic-bezier(.15,.85,.3,1) both}
+    animation:bdayPop .95s cubic-bezier(.15,.85,.3,1) both}
   @keyframes bdayPop{
     0%{transform:translate(-50%,-50%) scale(.6) rotate(0deg);opacity:1}
     100%{transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px))) scale(1) rotate(360deg);opacity:0}}
-  #splash .sp-bday{font-size:12px;letter-spacing:.42em;font-weight:800;color:var(--accent);
-    padding-left:.42em;opacity:0;animation:bdayIn .7s ease .55s forwards}
+  .bday-fx{position:fixed;inset:0;z-index:10002;pointer-events:none;width:100vw;height:100vh}
+  .bday-spark{position:fixed;z-index:9998;width:5px;height:5px;border-radius:50%;background:#fff3c4;
+    box-shadow:0 0 10px 3px rgba(255,236,150,.75),0 0 2px 1px #fff;pointer-events:none;
+    animation:bdayTw 2.8s ease-in-out infinite}
+  @keyframes bdayTw{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.95;transform:scale(1)}}
+
+  #splash .sp-aura{position:absolute;left:50%;top:38%;width:min(96vw,480px);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:.5;
+    background:conic-gradient(from 0deg,#2dd4bf,#38bdf8,#e8c87a,#f472b6,#a78bfa,#2dd4bf);
+    filter:blur(46px);animation:bdaySpin 10s linear infinite;mix-blend-mode:screen}
+  @keyframes bdaySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  #splash .sp-bday{position:relative;z-index:1;font-size:12px;letter-spacing:.42em;font-weight:800;padding-left:.42em;opacity:0;
+    background:linear-gradient(90deg,#2dd4bf,#38bdf8,#e8c87a,#f472b6,#a78bfa,#2dd4bf);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:bdayIn .7s ease .55s forwards,bdayHue 3s linear infinite}
+  @keyframes bdayHue{to{background-position:200% 50%}}
+
   @media (prefers-reduced-motion: reduce){
-    .bday-confetti,.bday-bar svg{display:none}
+    .bday-confetti,.bday-fx,.bday-spark,#splash .sp-aura{display:none}
     .bday-bar,#splash .sp-bday{animation:none;opacity:1}
+    .bday-bar::after,.bday-bar svg{animation:none}
     .bday-bar:active{transform:none}
   }
 </style>
 <script id="bday-js">
-/* BIRTHDAY V1：每年 1 月 28 日自动开启；1 月 22–27 日为倒计时预热；?birthday=1 强制预览、?birthday=0 关闭 */
+/* BIRTHDAY V2：生日模式豪华特效（1/28 自动开启；1/22–27 倒计时；?birthday=1 预览；?birthday=0 关闭） */
 (function () {
   var q = location.search || '';
   if (/[?&]birthday=0(&|$)/.test(q)) return;
@@ -1452,6 +1480,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (!state) return;
   var root = document.documentElement;
   root.setAttribute('data-bday', state);
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var TXT = {
     zh: { on: '林竹海寒 · 生日快乐', pre: function (n) { return '距离生日还有 ' + n + ' 天'; } },
@@ -1474,6 +1503,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 
   var CAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16v-6.8a2.7 2.7 0 0 0-2.7-2.7H6.7A2.7 2.7 0 0 0 4 13.7v6.8z"/><path d="M4 16.6c1.4 1.2 2.8 1.2 4.1 0s2.7-1.2 4.1 0 2.8 1.2 4.1 0 2.7-1.2 3.7-.7"/><path d="M12 11V8.4"/><path d="M12 6.6c.7-.9 1.2-1.6 1.2-2.2a1.2 1.2 0 0 0-2.4 0c0 .6.5 1.3 1.2 2.2z"/></svg>';
+  var COLORS = ['#2dd4bf', '#38bdf8', '#e8c87a', '#f472b6', '#a78bfa', '#34d399'];
 
   var bar, txtEl;
   function renderText() {
@@ -1494,46 +1524,121 @@ document.getElementById('year').textContent = new Date().getFullYear();
     bar.addEventListener('click', function () { burst(bar); });
   }
 
-  var COLORS = ['#2dd4bf', '#38bdf8', '#e8c87a', '#f472b6', '#a78bfa', '#34d399'];
   function confetti() {
     var wrap = document.createElement('div');
     wrap.className = 'bday-confetti';
     wrap.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 26; i++) {
+    var shapes = ['', 'dot', 'star', 'ribbon', '', 'dot', 'star'];
+    for (var i = 0; i < 40; i++) {
       var s = document.createElement('i');
+      var cls = shapes[i % shapes.length];
+      if (cls) s.className = cls;
       s.style.left = (Math.random() * 100) + 'vw';
       s.style.background = COLORS[i % COLORS.length];
-      s.style.animationDuration = (6.5 + Math.random() * 6).toFixed(2) + 's';
-      s.style.animationDelay = (-Math.random() * 12).toFixed(2) + 's';
-      s.style.setProperty('--dx', ((Math.random() * 160) - 80).toFixed(0) + 'px');
+      s.style.animationDuration = (6.5 + Math.random() * 6.5).toFixed(2) + 's';
+      s.style.animationDelay = (-Math.random() * 13).toFixed(2) + 's';
+      s.style.setProperty('--dx', ((Math.random() * 180) - 90).toFixed(0) + 'px');
       s.style.setProperty('--rot', Math.round(360 + Math.random() * 720) + 'deg');
-      if (i % 3 === 0) { s.style.width = '5px'; s.style.height = '5px'; s.style.borderRadius = '50%'; }
       wrap.appendChild(s);
     }
     document.body.appendChild(wrap);
   }
+  function sparkles() {
+    for (var i = 0; i < 10; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'bday-spark';
+      sp.setAttribute('aria-hidden', 'true');
+      sp.style.left = (8 + Math.random() * 84).toFixed(1) + 'vw';
+      sp.style.top = (8 + Math.random() * 70).toFixed(1) + 'vh';
+      sp.style.animationDelay = (-Math.random() * 2.8).toFixed(2) + 's';
+      sp.style.animationDuration = (2.2 + Math.random() * 1.6).toFixed(2) + 's';
+      document.body.appendChild(sp);
+    }
+  }
+
+  /* canvas 烟花 */
+  var fxBoom = null;
+  function fireworks() {
+    var cv = document.createElement('canvas');
+    cv.className = 'bday-fx';
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    function resize() { W = cv.width = Math.floor(window.innerWidth * DPR); H = cv.height = Math.floor(window.innerHeight * DPR); }
+    resize();
+    window.addEventListener('resize', resize);
+    var parts = [], raf = 0, last = 0;
+    function boom(x, y) {
+      var hue = Math.floor(Math.random() * 360);
+      var n = 42 + Math.floor(Math.random() * 20);
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2;
+        var sp = (1.2 + Math.random() * 4.8) * DPR;
+        parts.push({ x: x * DPR, y: y * DPR, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, dec: 0.012 + Math.random() * 0.014,
+          c: 'hsl(' + (hue + (Math.random() * 70 - 35)) + ',95%,' + Math.round(58 + Math.random() * 18) + '%)',
+          r: (1 + Math.random() * 1.6) * DPR });
+      }
+      if (!raf) raf = window.requestAnimationFrame(loop);
+    }
+    function loop(t) {
+      if (!last) last = t;
+      var dt = Math.min(50, t - last) / 16.67; last = t;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vy += 0.05 * DPR * dt;
+        p.vx *= 0.992; p.vy *= 0.992;
+        p.life -= p.dec * dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.5 + p.life * 0.5), 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      if (parts.length) { raf = window.requestAnimationFrame(loop); }
+      else { raf = 0; last = 0; ctx.clearRect(0, 0, W, H); }
+    }
+    function auto() {
+      if (!document.hidden) boom(window.innerWidth * (0.14 + Math.random() * 0.72), window.innerHeight * (0.12 + Math.random() * 0.42));
+      window.setTimeout(auto, 2100 + Math.random() * 2300);
+    }
+    window.setTimeout(auto, 500);
+    fxBoom = boom;
+  }
+
   function burst(from) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (REDUCE) return;
     var r = from.getBoundingClientRect();
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < 24; i++) {
       var s = document.createElement('i');
       s.className = 'bday-pop';
-      var ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
-      var dist = 70 + Math.random() * 90;
+      var ang = (Math.PI * 2 * i) / 24 + Math.random() * 0.35;
+      var dist = 60 + Math.random() * 120;
       s.style.left = cx + 'px'; s.style.top = cy + 'px';
       s.style.background = COLORS[i % COLORS.length];
       s.style.setProperty('--ex', (Math.cos(ang) * dist).toFixed(0) + 'px');
-      s.style.setProperty('--ey', (Math.sin(ang) * dist + 60).toFixed(0) + 'px');
+      s.style.setProperty('--ey', (Math.sin(ang) * dist + 70).toFixed(0) + 'px');
       document.body.appendChild(s);
-      (function (el) { setTimeout(function () { el.remove(); }, 1100); })(s);
+      (function (el) { window.setTimeout(function () { el.remove(); }, 1200); })(s);
     }
+    if (fxBoom) fxBoom(cx, cy);
   }
+
   function decorateSplash() {
     if (state !== 'on') return;
     var sp = document.getElementById('splash');
     var box = sp && sp.querySelector('.sp-in');
     if (!box) return;
+    var aura = document.createElement('span');
+    aura.className = 'sp-aura';
+    aura.setAttribute('aria-hidden', 'true');
+    box.insertBefore(aura, box.firstChild);
     var d = document.createElement('div');
     d.className = 'sp-bday';
     d.textContent = 'HAPPY BIRTHDAY';
@@ -1542,7 +1647,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   buildBar();
   decorateSplash();
-  if (state === 'on') confetti();
+  if (state === 'on' && !REDUCE) { confetti(); sparkles(); fireworks(); }
 
   if (typeof window.__applyLang === 'function') {
     var _al = window.__applyLang;
@@ -1554,6 +1659,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 })();
 </script>
-<!-- /BIRTHDAY V1 -->
+<!-- /BIRTHDAY V2 -->
 </body>
 </html>
