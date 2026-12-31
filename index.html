@@ -417,6 +417,7 @@
     font-size:14px;color:var(--text);transition:.18s}
   .drawer-nav a:hover{background:var(--panel-2);color:var(--accent)}
   .drawer-nav a span.arw{font-size:11px;color:var(--muted)}
+  .drawer-nav a small{display:block;font-size:11px;line-height:1.3;color:var(--muted);font-weight:400;margin-top:2px}
   .drawer-foot{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
   .theme-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:1px solid var(--line);
     border-radius:10px;font-size:13px;color:var(--muted);transition:.2s;text-align:left}
@@ -1455,6 +1456,7 @@
     <a href="#about"><span data-i18n="nav_about">关于</span><span class="arw">→</span></a>
     <a href="#support"><span data-i18n="nav_support">支持</span><span class="arw">→</span></a>
     <a href="/staff/"><span data-i18n="nav_staff">制作团队</span><span class="arw">→</span></a>
+    <a href="https://www.classsoftwarehub.cn/" target="_blank" rel="noopener"><span data-i18n-html="nav_friend">ClassSoftwareHub<br /><small>电教委员常用软件下载站</small></span><span class="arw">↗</span></a>
   </nav>
   <div class="drawer-foot">
     <button class="theme-toggle share-btn" id="shareBtn">
@@ -1776,7 +1778,7 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. <span data-i18n="footer_rights">保留所有权利。</span></span>
-    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.6.1 · 2027.01.01</i></span>
+    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.7.0 · 2027.01.01</i></span>
   </div>
 </footer>
 
@@ -1913,7 +1915,7 @@
   // 语言字典保持不变
   const i18n = {
     zh: {
-      logo: '林竹海寒', nav_staff: '制作团队', nav_home: '首页', share_btn: '分享本站', share_copied: '链接已复制', share_text: '林竹海寒 | VOCALOID 制作人', pf_yun: '网易云', pf_yun_full: '网易云音乐', pf_qq: 'QQ音乐', pf_qq_sp: 'QQ 音乐', pf_bili: 'B站', pf_bili_full: '哔哩哔哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '菜单', theme_auto: '跟随系统', theme_label: '主题', ui_glass: '液态玻璃', ui_classic: '经典主题', ui_section: '界面风格', theme_to_light: '浅色模式', theme_to_dark: '深色模式',nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
+      logo: '林竹海寒', nav_staff: '制作团队', nav_home: '首页', nav_friend: 'ClassSoftwareHub<br /><small>电教委员常用软件下载站</small>', share_btn: '分享本站', share_copied: '链接已复制', share_text: '林竹海寒 | VOCALOID 制作人', pf_yun: '网易云', pf_yun_full: '网易云音乐', pf_qq: 'QQ音乐', pf_qq_sp: 'QQ 音乐', pf_bili: 'B站', pf_bili_full: '哔哩哔哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '菜单', theme_auto: '跟随系统', theme_label: '主题', ui_glass: '液态玻璃', ui_classic: '经典主题', ui_section: '界面风格', theme_to_light: '浅色模式', theme_to_dark: '深色模式',nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
       hero_tag: '最新合作曲《绝对零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">传达给想听到它的人。</span>',
       hero_desc: '来自中国的00后VOCALOID制作人。担任作曲、编曲、制作人，风格多变。用最纯粹的情感，表达自己心中的想法。',
       hero_btn1: '流媒体平台主页', hero_staff: '制作团队', meta1: '创作歌曲', meta2: '合作艺人', meta3: '全流程制作', meta4_value: '20万+', meta_platforms: '作品发行至各大平台', meta4_label: '全球收听量',
@@ -1937,7 +1939,7 @@
       expand_more: '展开全部作品', expand_less: '收起',
     },
     'zh-Hant': {
-      logo: '林竹海寒', nav_staff: '製作團隊', nav_home: '首頁', share_btn: '分享本站', share_copied: '連結已複製', share_text: '林竹海寒 | VOCALOID 製作人', pf_yun: '網易雲', pf_yun_full: '網易雲音樂', pf_qq: 'QQ音樂', pf_qq_sp: 'QQ 音樂', pf_bili: 'B站', pf_bili_full: '嗶哩嗶哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小紅書', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '選單', theme_auto: '跟隨系統', theme_label: '主題', ui_glass: '液態玻璃', ui_classic: '經典主題', ui_section: '介面風格', theme_to_light: '淺色模式', theme_to_dark: '深色模式',nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
+      logo: '林竹海寒', nav_staff: '製作團隊', nav_home: '首頁', nav_friend: 'ClassSoftwareHub<br /><small>電教委員常用軟體下載站</small>', share_btn: '分享本站', share_copied: '連結已複製', share_text: '林竹海寒 | VOCALOID 製作人', pf_yun: '網易雲', pf_yun_full: '網易雲音樂', pf_qq: 'QQ音樂', pf_qq_sp: 'QQ 音樂', pf_bili: 'B站', pf_bili_full: '嗶哩嗶哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小紅書', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '選單', theme_auto: '跟隨系統', theme_label: '主題', ui_glass: '液態玻璃', ui_classic: '經典主題', ui_section: '介面風格', theme_to_light: '淺色模式', theme_to_dark: '深色模式',nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
       hero_tag: '最新合作曲《絕對零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">傳達給想聽到它的人。</span>',
       hero_desc: '來自中國的00後VOCALOID製作人。擔任作曲、編曲、製作人，風格多變。用最純粹的情感，表達自己心中的想法。',
       hero_btn1: '串流平台主頁', hero_staff: '製作團隊', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作', meta4_value: '20萬+', meta_platforms: '作品發行至各大平台', meta4_label: '全球收聽量',
@@ -1961,7 +1963,7 @@
       expand_more: '展開全部作品', expand_less: '收合',
     },
     en: {
-      logo: 'Umisamu', nav_staff: 'Staff', nav_home: 'Home', share_btn: 'Share this site', share_copied: 'Link copied', share_text: 'Umisamu | VOCALOID Producer', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: 'RedNote', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'Discography', menu: 'Menu', theme_auto: 'System', theme_label: 'Theme', ui_glass: 'Liquid Glass', ui_classic: 'Classic', ui_section: 'Interface', theme_to_light: 'Light mode', theme_to_dark: 'Dark mode',nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
+      logo: 'Umisamu', nav_staff: 'Staff', nav_home: 'Home', nav_friend: 'ClassSoftwareHub<br /><small>Software downloads for class IT reps</small>', share_btn: 'Share this site', share_copied: 'Link copied', share_text: 'Umisamu | VOCALOID Producer', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: 'RedNote', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'Discography', menu: 'Menu', theme_auto: 'System', theme_label: 'Theme', ui_glass: 'Liquid Glass', ui_classic: 'Classic', ui_section: 'Interface', theme_to_light: 'Light mode', theme_to_dark: 'Dark mode',nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
       hero_tag: 'Latest Collab: "Absolute Zero" · Umisamu & Kurepii & Hatsune Miku', hero_title: 'In my own way,<br />handing what is in my heart<br /><span class="grad">to those who want to hear it.</span>',
       hero_desc: 'A Gen-Z VOCALOID producer from China. Composer, arranger and producer with a versatile style — expressing the thoughts in the heart with the purest emotion.',
       hero_btn1: 'Streaming Profiles', hero_staff: 'Staff', meta1: 'Songs Written', meta2: 'Collaborators', meta3: 'All-in-one Production', meta4_value: '200K+', meta_platforms: 'Released on all major platforms', meta4_label: 'Global Streams',
@@ -1985,7 +1987,7 @@
       expand_more: 'Show all works', expand_less: 'Show less',
     },
     ja: {
-      logo: 'うみさむ', nav_staff: 'スタッフ', nav_home: 'ホーム', share_btn: 'このサイトをシェア', share_copied: 'リンクをコピーしました', share_text: 'うみさむ | VOCALOIDプロデューサー', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'ニコニコ', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'ディスコグラフィー', menu: 'メニュー', theme_auto: 'システム', theme_label: 'テーマ', ui_glass: 'リキッドグラス', ui_classic: 'クラシック', ui_section: 'デザイン', theme_to_light: 'ライトモード', theme_to_dark: 'ダークモード',nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
+      logo: 'うみさむ', nav_staff: 'スタッフ', nav_home: 'ホーム', nav_friend: 'ClassSoftwareHub<br /><small>電教委員向けソフトウェア配布サイト</small>', share_btn: 'このサイトをシェア', share_copied: 'リンクをコピーしました', share_text: 'うみさむ | VOCALOIDプロデューサー', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'ニコニコ', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'ディスコグラフィー', menu: 'メニュー', theme_auto: 'システム', theme_label: 'テーマ', ui_glass: 'リキッドグラス', ui_classic: 'クラシック', ui_section: 'デザイン', theme_to_light: 'ライトモード', theme_to_dark: 'ダークモード',nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
       hero_tag: '最新コラボ曲「絶対零度」· Umisamu & くれぴい & 初音ミク', hero_title: '自分なりのやり方で、<br />心の中の想いを<br /><span class="grad">聴きたいと願う人のもとへ。</span>',
       hero_desc: '中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュースを手がけ、スタイルは多様。最も純粋な感情で、心の中の想いを表現する。',
       hero_btn1: '配信プラットフォーム', hero_staff: 'スタッフ', meta1: '制作楽曲', meta2: 'コラボ', meta3: 'ワンストップ制作', meta4_value: '20万+', meta_platforms: '各主要プラットフォームで配信', meta4_label: '全世界再生数',
