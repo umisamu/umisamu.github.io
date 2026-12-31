@@ -1779,7 +1779,7 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. <span data-i18n="footer_rights">保留所有权利。</span></span>
-    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.7.0 · 2027.01.01</i></span>
+    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.7.1 · 2027.01.01</i></span>
   </div>
 </footer>
 
@@ -2172,6 +2172,7 @@
     staffLinks.forEach(a => { a.href = (LANG_PATH[lang] || '/') + 'staff/'; });
     if (window.__syncDiscoFold) window.__syncDiscoFold();
     if (window.__fitHeroTitle) window.setTimeout(window.__fitHeroTitle, 30);
+    if (typeof window.__bdayText === 'function') window.__bdayText();
   }
 
   window.__applyLang = applyLang;
@@ -3387,6 +3388,7 @@
     box.appendChild(d);
   }
 
+  window.__bdayText = renderText;
   buildBar();
   decorateSplash();
   if (state === 'on' && !REDUCE) { confetti(); sparkles(10); balloons(8); fireworks(); }
