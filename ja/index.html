@@ -1776,7 +1776,7 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. <span data-i18n="footer_rights">保留所有权利。</span></span>
-    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.5.0 · 2026.12.31</i></span>
+    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.6.0 · 2026.12.31</i></span>
   </div>
 </footer>
 
@@ -3073,8 +3073,9 @@
     });
   })();
 </script>
-<!-- BIRTHDAY V2：生日模式豪华特效（每年 1 月 28 日自动开启；1 月 22–27 日倒计时预热；?birthday=1 预览 / ?birthday=0 关闭） -->
+<!-- BIRTHDAY V3：生日主题（生日前 30 天进入倒计时主题；1/28 当天全特效；?birthday=1 预览 / ?birthday=0 关闭） -->
 <style id="bday-css">
+  /* ---- 生日横幅 ---- */
   .bday-bar{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
     width:fit-content;max-width:calc(100% - 28px);margin:14px auto 0;padding:9px 16px;
     border-radius:999px;border:1px solid var(--line);background:var(--panel);
@@ -3086,10 +3087,10 @@
     background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.5) 50%,transparent 72%);
     background-size:220% 100%;animation:bdaySheen 3.4s linear infinite}
   .bday-bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
-    stroke-linecap:round;stroke-linejoin:round;color:var(--accent);transform-origin:50% 85%;
+    stroke-linecap:round;stroke-linejoin:round;color:var(--bday-1);transform-origin:50% 85%;
     animation:bdayCandle 1.7s ease-in-out infinite}
   .bday-bar .bday-date{font-size:11px;letter-spacing:.14em;padding:3px 9px;border-radius:999px;
-    background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700}
+    background:color-mix(in srgb,var(--bday-1) 18%,transparent);color:var(--bday-1);font-weight:700}
   html[data-ui="glass"] .bday-bar{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
     -webkit-backdrop-filter:var(--lg-p-blur);border:1px solid var(--lg-p-border);
     box-shadow:var(--lg-p-hi),var(--lg-p-shadow)}
@@ -3097,6 +3098,7 @@
   @keyframes bdaySheen{0%{background-position:220% 0}100%{background-position:-40% 0}}
   @keyframes bdayCandle{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 
+  /* ---- 生日彩带 / 粒子 ---- */
   .bday-confetti{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
   .bday-confetti i{position:absolute;top:-18vh;width:7px;height:13px;border-radius:2px;opacity:0;
     will-change:transform;animation:bdayFall linear infinite}
@@ -3120,6 +3122,20 @@
     animation:bdayTw 2.8s ease-in-out infinite}
   @keyframes bdayTw{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.95;transform:scale(1)}}
 
+  /* ---- 气球 ---- */
+  .bday-balloon{position:fixed;z-index:9996;bottom:-18vh;width:34px;height:42px;pointer-events:none;
+    border-radius:50% 50% 47% 47%;opacity:.88;will-change:transform;animation:bdayUp linear infinite;
+    box-shadow:inset 7px 7px 14px rgba(255,255,255,.45),inset -5px -8px 12px rgba(0,0,0,.16)}
+  .bday-balloon::before{content:"";position:absolute;left:50%;top:99%;width:6px;height:5px;
+    background:inherit;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:none}
+  .bday-balloon::after{content:"";position:absolute;left:50%;top:calc(100% + 5px);width:1px;height:42px;
+    background:linear-gradient(rgba(255,255,255,.5),transparent);transform:translateX(-50%)}
+  @keyframes bdayUp{
+    0%{transform:translate3d(0,0,0) rotate(-3deg)}
+    50%{transform:translate3d(var(--sw,18px),-72vh,0) rotate(4deg)}
+    100%{transform:translate3d(calc(var(--sw,18px)*-.5),-150vh,0) rotate(-3deg)}}
+
+  /* ---- 开屏（生日当天） ---- */
   #splash .sp-aura{position:absolute;left:50%;top:38%;width:min(96vw,480px);aspect-ratio:1;border-radius:50%;
     transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:.5;
     background:conic-gradient(from 0deg,#2dd4bf,#38bdf8,#e8c87a,#f472b6,#a78bfa,#2dd4bf);
@@ -3131,24 +3147,66 @@
     animation:bdayIn .7s ease .55s forwards,bdayHue 3s linear infinite}
   @keyframes bdayHue{to{background-position:200% 50%}}
 
+  /* ================= 生日主题 · 整页装饰（html[data-bday] = on 或 pre） ================= */
+  html[data-bday]{
+    --bday-1:#f472b6;--bday-2:#e8c87a;--bday-3:#a78bfa;--bday-4:#38bdf8;
+  }
+  /* 背景：粉 / 金 / 紫 三色光晕铺满整页 */
+  html[data-bday] body{
+    background-image:
+      radial-gradient(58vmax 40vmax at 10% -6%, rgba(244,114,182,.15), transparent 62%),
+      radial-gradient(50vmax 36vmax at 92% 2%, rgba(232,200,122,.13), transparent 64%),
+      radial-gradient(60vmax 44vmax at 46% 108%, rgba(167,139,250,.16), transparent 62%);
+    background-repeat:no-repeat;background-attachment:fixed;
+  }
+  html[data-theme="light"][data-bday] body{
+    background-image:
+      radial-gradient(58vmax 40vmax at 10% -6%, rgba(244,114,182,.10), transparent 62%),
+      radial-gradient(50vmax 36vmax at 92% 2%, rgba(232,200,122,.16), transparent 64%),
+      radial-gradient(60vmax 44vmax at 46% 108%, rgba(167,139,250,.10), transparent 62%);
+  }
+  /* hero 极光换节日色（粉 / 金 / 紫） */
+  html[data-bday] .hero-aurora i:nth-child(1){background:radial-gradient(circle,rgba(244,114,182,.30),transparent 66%)}
+  html[data-bday] .hero-aurora i:nth-child(2){background:radial-gradient(circle,rgba(232,200,122,.26),transparent 66%)}
+  html[data-bday] .hero-aurora i:nth-child(3){background:radial-gradient(circle,rgba(167,139,250,.28),transparent 68%)}
+  /* 大标题渐变 / 主按钮 / 小标题 / 描边 全部生日化 */
+  html[data-bday] .grad{background:linear-gradient(92deg,var(--bday-1),var(--bday-2) 55%,var(--bday-3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  html[data-bday] .btn-primary{background:linear-gradient(135deg,var(--bday-1),var(--bday-3)) !important;
+    color:#ffffff !important;box-shadow:0 12px 32px -14px rgba(244,114,182,.55) !important}
+  html[data-bday] .btn-primary:hover{filter:brightness(1.06)}
+  html[data-bday] .section-title small{color:var(--bday-2) !important}
+  html[data-bday] .nav{border-color:rgba(244,114,182,.35) !important}
+  html[data-bday][data-ui="glass"] .card, html[data-bday][data-ui="glass"] .release,
+  html[data-bday][data-ui="glass"] .mem, html[data-bday][data-ui="glass"] .credit{border-color:rgba(244,114,182,.26) !important}
+  html[data-bday][data-ui="classic"] .card, html[data-bday][data-ui="classic"] .release,
+  html[data-bday][data-ui="classic"] .mem{border-color:rgba(244,114,182,.28) !important}
+  html[data-bday] .zlink{border-color:rgba(244,114,182,.3) !important}
+
   @media (prefers-reduced-motion: reduce){
-    .bday-confetti,.bday-fx,.bday-spark,#splash .sp-aura{display:none}
+    .bday-confetti,.bday-fx,.bday-spark,.bday-balloon,#splash .sp-aura{display:none}
     .bday-bar,#splash .sp-bday{animation:none;opacity:1}
     .bday-bar::after,.bday-bar svg{animation:none}
     .bday-bar:active{transform:none}
   }
 </style>
 <script id="bday-js">
-/* BIRTHDAY V2：生日模式豪华特效（1/28 自动开启；1/22–27 倒计时；?birthday=1 预览；?birthday=0 关闭） */
+/* BIRTHDAY V3：生日主题（生日前 30 天起进入倒计时主题；1/28 当天全特效；?birthday=1 预览 / ?birthday=0 关闭） */
 (function () {
   var q = location.search || '';
   if (/[?&]birthday=0(&|$)/.test(q)) return;
   var forceOn = /[?&]birthday=1(&|$)/.test(q);
   var now = new Date();
-  var mo = now.getMonth() + 1, da = now.getDate();
+  function daysLeft() {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t = new Date(now.getFullYear(), 0, 28);
+    if (t.getTime() < today.getTime()) t = new Date(now.getFullYear() + 1, 0, 28);
+    return Math.round((t.getTime() - today.getTime()) / 86400000);
+  }
+  var dl = daysLeft();
   var state = '';
-  if (mo === 1 && da === 28) state = 'on';
-  else if (mo === 1 && da >= 22 && da < 28) state = 'pre';
+  if (dl === 0) state = 'on';
+  else if (dl <= 30) state = 'pre';
   if (forceOn) state = 'on';
   if (!state) return;
   var root = document.documentElement;
@@ -3168,12 +3226,6 @@
     if (l.indexOf('zh-hant') === 0 || l === 'zh-tw' || l === 'zh-hk') return 'zh-hant';
     return 'zh';
   }
-  function daysLeft() {
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var t = new Date(now.getFullYear(), 0, 28);
-    if (t.getTime() < today.getTime()) t = new Date(now.getFullYear() + 1, 0, 28);
-    return Math.round((t.getTime() - today.getTime()) / 86400000);
-  }
 
   var CAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16v-6.8a2.7 2.7 0 0 0-2.7-2.7H6.7A2.7 2.7 0 0 0 4 13.7v6.8z"/><path d="M4 16.6c1.4 1.2 2.8 1.2 4.1 0s2.7-1.2 4.1 0 2.8 1.2 4.1 0 2.7-1.2 3.7-.7"/><path d="M12 11V8.4"/><path d="M12 6.6c.7-.9 1.2-1.6 1.2-2.2a1.2 1.2 0 0 0-2.4 0c0 .6.5 1.3 1.2 2.2z"/></svg>';
   var COLORS = ['#2dd4bf', '#38bdf8', '#e8c87a', '#f472b6', '#a78bfa', '#34d399'];
@@ -3182,7 +3234,7 @@
   function renderText() {
     if (!txtEl) return;
     var t = TXT[langKey()] || TXT.zh;
-    txtEl.textContent = state === 'on' ? t.on : t.pre(daysLeft());
+    txtEl.textContent = state === 'on' ? t.on : t.pre(dl);
   }
   function buildBar() {
     var main = document.querySelector('main') || document.body;
@@ -3216,8 +3268,8 @@
     }
     document.body.appendChild(wrap);
   }
-  function sparkles() {
-    for (var i = 0; i < 10; i++) {
+  function sparkles(n) {
+    for (var i = 0; i < n; i++) {
       var sp = document.createElement('span');
       sp.className = 'bday-spark';
       sp.setAttribute('aria-hidden', 'true');
@@ -3226,6 +3278,20 @@
       sp.style.animationDelay = (-Math.random() * 2.8).toFixed(2) + 's';
       sp.style.animationDuration = (2.2 + Math.random() * 1.6).toFixed(2) + 's';
       document.body.appendChild(sp);
+    }
+  }
+  function balloons(n) {
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement('span');
+      b.className = 'bday-balloon';
+      b.setAttribute('aria-hidden', 'true');
+      b.style.left = (5 + Math.random() * 88).toFixed(1) + 'vw';
+      b.style.background = COLORS[i % COLORS.length];
+      b.style.animationDuration = (18 + Math.random() * 14).toFixed(1) + 's';
+      b.style.animationDelay = (-Math.random() * 26).toFixed(1) + 's';
+      b.style.setProperty('--sw', ((Math.random() * 44) - 22).toFixed(0) + 'px');
+      if (i % 3 === 1) { b.style.width = '27px'; b.style.height = '34px'; }
+      document.body.appendChild(b);
     }
   }
 
@@ -3320,7 +3386,8 @@
 
   buildBar();
   decorateSplash();
-  if (state === 'on' && !REDUCE) { confetti(); sparkles(); fireworks(); }
+  if (state === 'on' && !REDUCE) { confetti(); sparkles(10); balloons(8); fireworks(); }
+  else if (state === 'pre' && !REDUCE) { sparkles(5); balloons(4); }
 
   if (typeof window.__applyLang === 'function') {
     var _al = window.__applyLang;
@@ -3332,6 +3399,6 @@
   }
 })();
 </script>
-<!-- /BIRTHDAY V2 -->
+<!-- /BIRTHDAY V3 -->
 </body>
 </html>
