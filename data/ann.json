@@ -1,0 +1,38 @@
+{
+  "updated": "2027-01-01",
+  "announcements": [
+    {
+      "version": "v1.9.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "更新公告系统上线：新增公告按钮与管理后台（/admin），公告改为版本更新日志",
+        "en": "New updates system: announcement button + admin panel (/admin); news is now a version changelog",
+        "ja": "更新情報システムを追加：お知らせボタンと管理画面（/admin）、お知らせは更新履歴に",
+        "zh-hant": "更新公告系統上線：新增公告按鈕與管理後台（/admin），公告改為版本更新日誌"
+      },
+      "href": ""
+    },
+    {
+      "version": "v1.8.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "站内公告功能上线",
+        "en": "Site announcements launched",
+        "ja": "サイト内お知らせ機能を公開",
+        "zh-hant": "站內公告功能上線"
+      },
+      "href": ""
+    },
+    {
+      "version": "v1.7.1",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "修复切换语言时生日倒计时文字不跟随的问题",
+        "en": "Fixed the birthday countdown not following the language switch",
+        "ja": "言語切替時に誕生日カウントダウンが追従しない不具合を修正",
+        "zh-hant": "修復切換語言時生日倒數文字不跟隨的問題"
+      },
+      "href": ""
+    }
+  ]
+}

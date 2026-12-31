@@ -1115,7 +1115,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有權利。</span>
-    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.8.0 · 2027.01.01</i></span>
+    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.9.0 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -1697,7 +1697,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 <!-- /BIRTHDAY V3 -->
-<!-- ANNOUNCEMENT v1 -->
+<!-- ANNOUNCEMENT v2 -->
 <style id="ann-css">
   /* ---- 公告条 ---- */
   .ann-bar{position:relative;display:flex;align-items:center;gap:8px;
@@ -1706,14 +1706,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
     background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel));
     font-size:13px;font-weight:600;line-height:1.45;color:var(--text);
     box-shadow:0 16px 38px -26px var(--accent);
-    animation:annIn .55s cubic-bezier(.2,.9,.3,1.2) both;
+    animation:annIn .55s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer;
     -webkit-tap-highlight-color:transparent}
-  .ann-bar + .ann-bar{margin-top:8px}
   .ann-bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
     stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
   .ann-bar .ann-txt{min-width:0;overflow-wrap:anywhere}
-  .ann-bar .ann-txt a{color:var(--accent);text-decoration:none}
-  .ann-bar .ann-txt a:hover{text-decoration:underline}
   .ann-bar .ann-date{flex:none;font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;
     background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;white-space:nowrap}
   .ann-bar .ann-x{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;
@@ -1725,32 +1722,49 @@ document.getElementById('year').textContent = new Date().getFullYear();
   html[data-ui="glass"] .ann-bar{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
     -webkit-backdrop-filter:var(--lg-p-blur);border:1px solid var(--lg-p-border);
     box-shadow:var(--lg-p-hi),var(--lg-p-shadow)}
+
+  /* ---- 公告按钮（导航栏）---- */
+  .ann-btn{position:relative;display:flex;align-items:center;justify-content:center;
+    width:36px;height:29px;padding:0;color:var(--muted);background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.2s;
+    font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .ann-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .ann-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .ann-btn .ann-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+  html[data-ui="glass"] .ann-btn{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
+    -webkit-backdrop-filter:var(--lg-p-blur);border-color:var(--lg-p-border)}
+
+  /* ---- 公告弹窗内容 ---- */
+  .ann-item{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .ann-item:first-child{padding-top:2px}
+  .ann-item:last-child{border-bottom:0}
+  .ann-item-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .ann-ver{font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+    background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+  .ann-item-date{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .ann-item-txt{margin:0;font-size:14px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+  .ann-item-txt a{color:var(--accent);text-decoration:none}
+  .ann-item-txt a:hover{text-decoration:underline}
+
   @keyframes annIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.ann-bar{animation:none}.ann-bar.out{transition:none}}
 </style>
-<script type="application/json" id="annData">[{"id":"2027-newyear","date":"2027.01.01","text":{"zh":"2027 新年快乐！新作品正在制作中，敬请期待","en":"Happy New Year 2027! New music is in the making — coming soon","ja":"2027年、あけましておめでとうございます！新曲を制作中です。お楽しみに","zh-hant":"2027 新年快樂！新作品正在製作中，敬請期待"},"href":""}]</script>
 <script>
 (function () {
   var root = document.documentElement;
-  var dataEl = document.getElementById('annData');
-  if (!dataEl) return;
-  var list;
-  try { list = JSON.parse(dataEl.textContent || '[]'); } catch (e) { return; }
-  if (!list || !list.length) return;
-
+  var DATA = '/data/ann.json';
   var KEY = 'umisamu-ann-dismissed';
-  function dismissed() {
-    try {
-      var a = JSON.parse(localStorage.getItem(KEY) || '[]');
-      return (a && typeof a.length === 'number') ? a : [];
-    } catch (e) { return []; }
-  }
-  function remember(id) {
-    try {
-      var a = dismissed();
-      if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(KEY, JSON.stringify(a.slice(-30))); }
-    } catch (e) {}
-  }
+  var T = {
+    btn:   { zh: '更新公告', en: 'Updates', ja: '更新情報', 'zh-hant': '更新公告' },
+    title: { zh: '更新公告', en: 'Updates', ja: '更新情報', 'zh-hant': '更新公告' },
+    close: { zh: '关闭', en: 'Close', ja: '閉じる', 'zh-hant': '關閉' },
+    xlabel:{ zh: '关闭这条公告', en: 'Dismiss this update', ja: 'このお知らせを閉じる', 'zh-hant': '關閉這則公告' }
+  };
+  var MEGA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2v3.6c0 .6.4 1 1 1h2.9l4.6 3.6c.6.5 1.5.1 1.5-.7V5.7c0-.8-.9-1.2-1.5-.7L7.4 8.6H4.5c-.6 0-1 .4-1 1z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg>';
+  var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.4 7-2.4 7h16.8S18 15 18 9z"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/></svg>';
+
   function langKey() {
     var l = String(window.__currentLang || root.lang || 'zh').toLowerCase();
     if (l.indexOf('ja') === 0) return 'ja';
@@ -1758,66 +1772,153 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (l.indexOf('zh-hant') === 0 || l === 'zh-tw' || l === 'zh-hk') return 'zh-hant';
     return 'zh';
   }
-  var X_LABEL = { zh: '关闭公告', en: 'Dismiss', ja: '閉じる', 'zh-hant': '關閉公告' };
-  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2v3.6c0 .6.4 1 1 1h2.9l4.6 3.6c.6.5 1.5.1 1.5-.7V5.7c0-.8-.9-1.2-1.5-.7L7.4 8.6H4.5c-.6 0-1 .4-1 1z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg>';
+  function tt(key) { var o = T[key] || {}; var k = langKey(); return o[k] || o.zh || ''; }
+  function textOf(it) { var t = it.text || {}; return t[langKey()] || t.zh || t.en || ''; }
 
-  var seen = dismissed();
-  var items = [];
-  for (var i = 0; i < list.length && items.length < 3; i++) {
-    var it = list[i];
-    if (it && it.id && seen.indexOf(it.id) < 0) items.push(it);
+  function dismissed() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return (a && typeof a.length === 'number') ? a : []; }
+    catch (e) { return []; }
   }
-  if (!items.length) return;
-
-  var main = document.querySelector('main') || document.body;
-  var ref = main.firstElementChild;
-  var bars = [];
-
-  function fill(el, it) {
-    var k = langKey();
-    var t = it.text || {};
-    var txt = t[k] || t.zh || t.en || '';
-    var holder = el.querySelector('.ann-txt');
-    var link = holder.querySelector('a');
-    if (it.href) {
-      if (!link) { holder.textContent = ''; link = document.createElement('a'); holder.appendChild(link); }
-      link.setAttribute('href', it.href);
-      link.setAttribute('rel', 'noopener');
-      link.textContent = txt;
-    } else if (link) {
-      holder.textContent = txt;
-    } else {
-      holder.textContent = txt;
-    }
-    var x = el.querySelector('.ann-x');
-    if (x) x.setAttribute('aria-label', X_LABEL[k] || 'Dismiss');
+  function remember(id) {
+    try {
+      var a = dismissed();
+      if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(KEY, JSON.stringify(a.slice(-40))); }
+    } catch (e) {}
   }
 
-  items.forEach(function (it) {
+  var list = [], barEl = null, btnEl = null, modalEl = null;
+
+  function build() {
+    btnEl = document.createElement('button');
+    btnEl.type = 'button';
+    btnEl.className = 'ann-btn';
+    btnEl.id = 'annBtn';
+    btnEl.setAttribute('aria-haspopup', 'dialog');
+    btnEl.setAttribute('aria-controls', 'annModal');
+    btnEl.innerHTML = BELL + '<span class="ann-dot" hidden></span>';
+    btnEl.addEventListener('click', openAnn);
+    var sw = document.getElementById('langSwitch');
+    if (sw && sw.parentNode) sw.parentNode.insertBefore(btnEl, sw);
+    else { var na = document.querySelector('.nav-actions, .nav-right'); if (na) na.appendChild(btnEl); }
+
+    modalEl = document.createElement('div');
+    modalEl.className = 'modal';
+    modalEl.id = 'annModal';
+    modalEl.setAttribute('role', 'dialog');
+    modalEl.setAttribute('aria-modal', 'true');
+    modalEl.setAttribute('aria-labelledby', 'annModalTitle');
+    modalEl.innerHTML = '<div class="modal-content"><div class="modal-head"><h3 id="annModalTitle"></h3>'
+      + '<button type="button" class="modal-close" aria-label="Close">&times;</button></div>'
+      + '<div class="modal-body ann-list"></div></div>';
+    document.body.appendChild(modalEl);
+    modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeAnn(); });
+    modalEl.querySelector('.modal-close').addEventListener('click', closeAnn);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalEl.classList.contains('active')) closeAnn();
+    });
+  }
+
+  function openAnn() { modalEl.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeAnn() { modalEl.classList.remove('active'); document.body.style.overflow = ''; }
+
+  function makeBar() {
     var el = document.createElement('div');
     el.className = 'ann-bar';
     el.setAttribute('role', 'note');
-    el.setAttribute('data-ann-id', it.id);
-    el.innerHTML = ICON + '<span class="ann-txt"></span>'
-      + (it.date ? '<span class="ann-date"></span>' : '')
-      + '<button type="button" class="ann-x" aria-label="Dismiss">&times;</button>';
-    if (it.date) el.querySelector('.ann-date').textContent = it.date;
-    el._ann = it;
-    fill(el, it);
-    el.querySelector('.ann-x').addEventListener('click', function () {
-      remember(it.id);
-      el.classList.add('out');
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    el.innerHTML = MEGA + '<span class="ann-txt"></span><span class="ann-date"></span>'
+      + '<button type="button" class="ann-x" aria-label="">&times;</button>';
+    el.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.ann-x')) return;
+      openAnn();
     });
-    main.insertBefore(el, ref);
-    bars.push(el);
-  });
+    el.querySelector('.ann-x').addEventListener('click', function (e) {
+      e.stopPropagation();
+      remember(list[0].version);
+      el.classList.add('out');
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (barEl === el) barEl = null;
+      }, 250);
+      updateDot();
+    });
+    var main = document.querySelector('main') || document.body;
+    main.insertBefore(el, main.firstElementChild);
+    return el;
+  }
 
-  window.__annText = function () {
-    for (var j = 0; j < bars.length; j++) fill(bars[j], bars[j]._ann);
-  };
+  function updateDot() {
+    if (!btnEl) return;
+    var dot = btnEl.querySelector('.ann-dot');
+    if (!dot) return;
+    var unread = list.length > 0 && dismissed().indexOf(list[0].version) < 0;
+    if (unread) dot.removeAttribute('hidden'); else dot.setAttribute('hidden', '');
+  }
+
+  function render() {
+    if (!btnEl) return;
+    btnEl.setAttribute('aria-label', tt('btn'));
+    btnEl.setAttribute('title', tt('btn'));
+
+    var top = list[0];
+    var topUnread = !!top && dismissed().indexOf(top.version) < 0;
+    if (topUnread && !barEl) barEl = makeBar();
+    if (barEl) {
+      if (!topUnread) {
+        if (barEl.parentNode) barEl.parentNode.removeChild(barEl);
+        barEl = null;
+      } else {
+        barEl.querySelector('.ann-txt').textContent = textOf(top);
+        var d = barEl.querySelector('.ann-date');
+        if (top.date) { d.textContent = top.date; d.removeAttribute('hidden'); } else d.setAttribute('hidden', '');
+        barEl.querySelector('.ann-x').setAttribute('aria-label', tt('xlabel'));
+      }
+    }
+
+    modalEl.querySelector('#annModalTitle').textContent = tt('title');
+    modalEl.querySelector('.modal-close').setAttribute('aria-label', tt('close'));
+    var body = modalEl.querySelector('.ann-list');
+    body.innerHTML = '';
+    list.forEach(function (it) {
+      var row = document.createElement('div');
+      row.className = 'ann-item';
+      var head = document.createElement('div');
+      head.className = 'ann-item-head';
+      var v = document.createElement('span'); v.className = 'ann-ver'; v.textContent = it.version; head.appendChild(v);
+      if (it.date) { var dt = document.createElement('span'); dt.className = 'ann-item-date'; dt.textContent = it.date; head.appendChild(dt); }
+      row.appendChild(head);
+      var p = document.createElement('p'); p.className = 'ann-item-txt';
+      if (it.href) {
+        var a = document.createElement('a');
+        a.setAttribute('href', it.href);
+        a.setAttribute('rel', 'noopener');
+        a.textContent = textOf(it);
+        p.appendChild(a);
+      } else {
+        p.textContent = textOf(it);
+      }
+      row.appendChild(p);
+      body.appendChild(row);
+    });
+    updateDot();
+  }
+
+  window.__annText = function () { render(); };
+
+  try {
+    fetch(DATA, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var arr = Array.isArray(d) ? d : (d.announcements || []);
+        list = arr.filter(function (it) { return it && it.version; });
+        if (!list.length) return;
+        build();
+        render();
+      })
+      .catch(function () {});
+  } catch (e) {}
 })();
 </script>
-<!-- /ANNOUNCEMENT v1 -->
+<!-- /ANNOUNCEMENT v2 -->
 </body>
 </html>

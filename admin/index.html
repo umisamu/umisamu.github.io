@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>管理后台 · umisamu.me</title>
+<style>
+:root{--bg:#070b12;--panel:#0f1622;--panel-2:#141e2e;--line:#1e2d42;--text:#e8eef6;--muted:#8fa2b8;--accent:#2dd4bf;--danger:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;padding:0 14px 60px}
+.wrap{max-width:860px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+header.top h1{font-size:19px;margin:0;letter-spacing:.02em}
+header.top h1 small{font-size:11px;color:var(--muted);font-weight:500;margin-left:8px}
+.back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.back:hover{color:var(--accent);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=date],textarea{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit;font-size:13px;padding:9px 11px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:58px;resize:vertical;line-height:1.55}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#0891b2);color:#04141a;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08);color:#04141a}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.hint{font-size:12px;color:var(--muted);line-height:1.7}
+.hint code{background:var(--panel-2);padding:1px 5px;border-radius:5px;font-size:11.5px}
+details summary{cursor:pointer;color:var(--muted);font-size:12px}
+.status{font-size:12.5px;margin-top:10px;min-height:18px;color:var(--muted);overflow-wrap:anywhere}
+.status.ok{color:var(--accent)}
+.status.err{color:var(--danger)}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 11px;border-radius:999px;white-space:nowrap}
+.chip.on{color:var(--accent);border-color:var(--accent)}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 12px 14px;margin-bottom:12px;background:rgba(255,255,255,.015)}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+.item-head .ver{font-size:12px;color:var(--accent);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>管理后台<small>umisamu.me</small></h1>
+    <a class="back" href="/">← 返回站点</a>
+  </header>
+
+  <section class="card">
+    <h2>GitHub 连接</h2>
+    <p class="hint">用于把公告数据保存到仓库 <code>umisamu/umisamu.github.io</code> 的 <code>data/ann.json</code>（保存后 GitHub Pages 约 1–2 分钟自动更新）。token 只保存在这台设备的浏览器里。</p>
+    <label class="f" for="token">GitHub Token（Fine-grained，需 Contents: Read and write）</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" />
+    <div class="row" style="margin-top:10px">
+      <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px"><input type="checkbox" id="remember" checked /> 在这台设备记住 token</label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="btnConnect" type="button">连接并读取最新数据</button>
+      <button class="btn" id="btnForget" type="button">清除已存 token</button>
+      <span class="chip" id="connChip">未连接</span>
+    </div>
+    <div class="status" id="connStatus"></div>
+    <details style="margin-top:12px">
+      <summary>怎么生成 token？</summary>
+      <div class="hint" style="margin-top:8px">
+        1. GitHub → 头像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token<br>
+        2. Repository access：Only select repositories → 选 <code>umisamu/umisamu.github.io</code><br>
+        3. Permissions → Repository permissions → <b>Contents</b> → Read and write<br>
+        4. 生成后粘贴到上面。token 只存在你的浏览器里，不会发到别处；不用了可以随时到 GitHub 撤销。
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="editorCard">
+    <div class="row between">
+      <h2 style="margin:0">公告（版本更新日志）</h2>
+      <button class="btn sm" id="btnAdd" type="button">+ 新增公告</button>
+    </div>
+    <p class="hint" style="margin:8px 0 12px">列表第一条 = 最新公告：显示在站点顶部公告条上（访客关闭后不再出现，直到出现新的版本号）。其余条目在公告弹窗里按顺序列出。</p>
+    <div id="list"></div>
+    <div class="actions">
+      <button class="btn primary" id="btnSave" type="button">保存到 GitHub</button>
+      <button class="btn" id="btnDownload" type="button">下载 ann.json</button>
+      <button class="btn" id="btnCopy" type="button">复制 JSON</button>
+      <button class="btn" id="btnReload" type="button">重新读取（放弃修改）</button>
+    </div>
+    <div class="status" id="saveStatus"></div>
+  </section>
+
+  <div class="foot">umisamu.me · admin</div>
+</div>
+<script>
+(function () {
+  var OWNER = 'umisamu', REPO = 'umisamu.github.io', BRANCH = 'main', PATH = 'data/ann.json';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
+  var TKEY = 'umisamu-admin-token';
+  function $(id) { return document.getElementById(id); }
+  var token = '', sha = null, renderedFromRemote = false;
+  var ann = { updated: '', announcements: [] };
+
+  var els = {
+    list: $('list'), token: $('token'), remember: $('remember'),
+    connChip: $('connChip'), connStatus: $('connStatus'), saveStatus: $('saveStatus')
+  };
+
+  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64dec(b) { return decodeURIComponent(escape(atob(String(b).replace(/\s/g, '')))); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayDot() { var d = new Date(); return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dotToIso(s) { return String(s || '').replace(/\./g, '-'); }
+  function isoToDot(s) { return String(s || '').replace(/-/g, '.'); }
+  function setStatus(el, msg, cls) { el.textContent = msg || ''; el.className = 'status' + (cls ? ' ' + cls : ''); }
+
+  function normalize(d) {
+    var arr = Array.isArray(d) ? d : ((d && d.announcements) || []);
+    var out = [];
+    arr.forEach(function (it) {
+      if (!it) return;
+      var txt = it.text || {};
+      out.push({
+        version: String(it.version || ''),
+        date: String(it.date || ''),
+        text: { zh: txt.zh || '', en: txt.en || '', ja: txt.ja || '', 'zh-hant': txt['zh-hant'] || '' },
+        href: String(it.href || '')
+      });
+    });
+    return { updated: (d && d.updated) || todayIso(), announcements: out };
+  }
+
+  function buildPayload() {
+    var out = [], errs = [];
+    ann.announcements.forEach(function (it, i) {
+      var v = String(it.version || '').trim();
+      if (!v) errs.push('第 ' + (i + 1) + ' 条缺版本号');
+      var t = {};
+      ['zh', 'en', 'ja', 'zh-hant'].forEach(function (k) { t[k] = String((it.text || {})[k] || '').trim(); });
+      if (!t.zh) errs.push('第 ' + (i + 1) + ' 条缺中文文案');
+      out.push({ version: v, date: String(it.date || '').trim(), text: t, href: String(it.href || '').trim() });
+    });
+    return { errs: errs, data: { updated: todayIso(), announcements: out } };
+  }
+
+  function ghHeaders() {
+    var h = { 'Accept': 'application/vnd.github+json' };
+    if (token) h['Authorization'] = 'Bearer ' + token;
+    return h;
+  }
+  function setConn(ok) {
+    els.connChip.textContent = ok ? '已连接' : '未连接';
+    els.connChip.className = 'chip' + (ok ? ' on' : '');
+  }
+
+  function field(labelText, el) {
+    var w = document.createElement('div');
+    var lab = document.createElement('label'); lab.className = 'f'; lab.textContent = labelText;
+    w.appendChild(lab); w.appendChild(el);
+    return w;
+  }
+  function mkInput(type, val) { var el = document.createElement('input'); el.type = type; el.value = val || ''; return el; }
+  function mkTa(val) { var el = document.createElement('textarea'); el.value = val || ''; return el; }
+
+  function renderList() {
+    els.list.innerHTML = '';
+    if (!ann.announcements.length) {
+      var e = document.createElement('p'); e.className = 'hint'; e.textContent = '还没有公告，点右上角「+ 新增公告」添加。';
+      els.list.appendChild(e);
+      return;
+    }
+    var LABELS = { zh: '文案 · 简体中文', en: '文案 · English', ja: '文案 · 日本語', 'zh-hant': '文案 · 繁體中文' };
+    ann.announcements.forEach(function (it, i) {
+      var card = document.createElement('div'); card.className = 'item';
+
+      var head = document.createElement('div'); head.className = 'item-head';
+      var title = document.createElement('span'); title.className = 'ver';
+      title.textContent = '#' + (i + 1) + (i === 0 ? '（最新）' : '');
+      head.appendChild(title);
+      var ctl = document.createElement('div'); ctl.className = 'row';
+
+      var bUp = document.createElement('button'); bUp.type = 'button'; bUp.className = 'btn sm'; bUp.textContent = '↑ 上移'; bUp.disabled = i === 0;
+      bUp.addEventListener('click', function () { swap(i, i - 1); });
+      var bDn = document.createElement('button'); bDn.type = 'button'; bDn.className = 'btn sm'; bDn.textContent = '↓ 下移'; bDn.disabled = i === ann.announcements.length - 1;
+      bDn.addEventListener('click', function () { swap(i, i + 1); });
+      var bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn sm danger'; bDel.textContent = '删除';
+      bDel.addEventListener('click', function () {
+        if (!confirm('删除公告「' + (it.version || '未命名') + '」？')) return;
+        ann.announcements.splice(i, 1); renderList();
+      });
+      ctl.appendChild(bUp); ctl.appendChild(bDn); ctl.appendChild(bDel);
+      head.appendChild(ctl);
+      card.appendChild(head);
+
+      var g = document.createElement('div'); g.className = 'grid2';
+      var inpV = mkInput('text', it.version); inpV.placeholder = 'v1.9.1';
+      inpV.addEventListener('input', function () { it.version = inpV.value; });
+      var inpD = mkInput('date', dotToIso(it.date));
+      inpD.addEventListener('input', function () { it.date = isoToDot(inpD.value); });
+      g.appendChild(field('版本号', inpV));
+      g.appendChild(field('日期', inpD));
+      card.appendChild(g);
+
+      ['zh', 'en', 'ja', 'zh-hant'].forEach(function (k) {
+        var ta = mkTa((it.text || {})[k]);
+        ta.addEventListener('input', function () { it.text[k] = ta.value; });
+        card.appendChild(field(LABELS[k], ta));
+      });
+
+      var inpH = mkInput('text', it.href); inpH.placeholder = '可选：链接地址（留空则纯文字）';
+      inpH.addEventListener('input', function () { it.href = inpH.value; });
+      card.appendChild(field('链接', inpH));
+
+      els.list.appendChild(card);
+    });
+  }
+
+  function swap(i, j) {
+    if (j < 0 || j >= ann.announcements.length) return;
+    var t = ann.announcements[i]; ann.announcements[i] = ann.announcements[j]; ann.announcements[j] = t;
+    renderList();
+  }
+
+  function storeToken(v) {
+    try { localStorage.removeItem(TKEY); sessionStorage.removeItem(TKEY); } catch (e) {}
+    try {
+      if (els.remember.checked) localStorage.setItem(TKEY, v); else sessionStorage.setItem(TKEY, v);
+    } catch (e) {}
+  }
+
+  function loadPublic() {
+    return fetch('/data/ann.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { ann = normalize(d); renderList(); } })
+      .catch(function () { renderList(); });
+  }
+
+  function connect() {
+    token = (els.token.value || '').trim();
+    if (!token) {
+      setStatus(els.connStatus, '请先填入 GitHub token。没有 token 也可以离线编辑：改完后点「下载 ann.json」。', 'err');
+      return;
+    }
+    storeToken(token);
+    setStatus(els.connStatus, '正在连接 GitHub…');
+    fetch(API + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('token 无效或已过期（401）');
+        if (r.status === 403) throw new Error('token 权限不足，需要 Contents: Read and write（403）');
+        if (r.status === 404) {
+          sha = null; setConn(true);
+          setStatus(els.connStatus, '已连接。远端还没有 data/ann.json，点「保存到 GitHub」会自动创建。', 'ok');
+          return null;
+        }
+        if (!r.ok) throw new Error('读取失败：' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j) return;
+        sha = j.sha;
+        ann = normalize(JSON.parse(b64dec(j.content)));
+        renderList();
+        renderedFromRemote = true;
+        setConn(true);
+        setStatus(els.connStatus, '已连接，读取到 ' + ann.announcements.length + ' 条公告（更新于 ' + (ann.updated || '—') + '）。', 'ok');
+      })
+      .catch(function (e) {
+        setConn(false);
+        setStatus(els.connStatus, String((e && e.message) || e), 'err');
+        if (!renderedFromRemote) loadPublic();
+      });
+  }
+
+  function save() {
+    if (!token) {
+      setStatus(els.saveStatus, '还没填 token，无法保存到 GitHub。可以改完后点「下载 ann.json」手动上传。', 'err');
+      return;
+    }
+    var p = buildPayload();
+    if (p.errs.length) { setStatus(els.saveStatus, p.errs.join('；'), 'err'); return; }
+    var content = b64enc(JSON.stringify(p.data, null, 2) + '\n');
+    var msg = 'announcement: ' + p.data.announcements[0].version + ' 更新公告（/admin）';
+    setStatus(els.saveStatus, '正在保存到 GitHub…');
+
+    function put() {
+      var body = { message: msg, content: content, branch: BRANCH };
+      if (sha) body.sha = sha;
+      return fetch(API, { method: 'PUT', headers: Object.assign(ghHeaders(), { 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (r.ok) return j;
+            if (r.status === 409) throw new Error('远端文件已更新，请先点「连接并读取最新数据」再保存（409）');
+            throw new Error((j && j.message) || ('保存失败：' + r.status));
+          });
+        });
+    }
+
+    var ready = sha ? Promise.resolve() :
+      fetch(API + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) sha = j.sha; });
+
+    ready.then(put).then(function (j) {
+      if (j && j.content && j.content.sha) sha = j.content.sha;
+      ann = p.data;
+      renderList();
+      var cs = (j && j.commit && j.commit.sha) ? String(j.commit.sha).slice(0, 7) : '';
+      setStatus(els.saveStatus, '已保存 ✓' + (cs ? '  commit ' + cs : '') + ' — GitHub Pages 约 1–2 分钟后生效。', 'ok');
+    }).catch(function (e) {
+      setStatus(els.saveStatus, String((e && e.message) || e), 'err');
+    });
+  }
+
+  $('btnConnect').addEventListener('click', connect);
+  $('btnForget').addEventListener('click', function () {
+    token = ''; sha = null; try { localStorage.removeItem(TKEY); sessionStorage.removeItem(TKEY); } catch (e) {}
+    els.token.value = ''; setConn(false);
+    setStatus(els.connStatus, '已清除本机保存的 token。');
+  });
+  $('btnAdd').addEventListener('click', function () {
+    ann.announcements.unshift({ version: '', date: todayDot(), text: { zh: '', en: '', ja: '', 'zh-hant': '' }, href: '' });
+    renderList();
+  });
+  $('btnSave').addEventListener('click', save);
+  $('btnDownload').addEventListener('click', function () {
+    var p = buildPayload();
+    if (p.errs.length) { setStatus(els.saveStatus, p.errs.join('；'), 'err'); return; }
+    var blob = new Blob([JSON.stringify(p.data, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ann.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    setStatus(els.saveStatus, '已下载 ann.json。手动上传替换仓库里的 data/ann.json 即可。', 'ok');
+  });
+  $('btnCopy').addEventListener('click', function () {
+    var p = buildPayload();
+    if (p.errs.length) { setStatus(els.saveStatus, p.errs.join('；'), 'err'); return; }
+    var txt = JSON.stringify(p.data, null, 2) + '\n';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { setStatus(els.saveStatus, '已复制 JSON 到剪贴板。', 'ok'); },
+        function () { setStatus(els.saveStatus, '复制失败，请用「下载 ann.json」。', 'err'); });
+    } else {
+      setStatus(els.saveStatus, '当前浏览器不支持复制，请用「下载 ann.json」。', 'err');
+    }
+  });
+  $('btnReload').addEventListener('click', function () {
+    if (token) connect(); else { loadPublic(); setStatus(els.saveStatus, '已重新读取。'); }
+  });
+
+  loadPublic();
+  try { token = localStorage.getItem(TKEY) || sessionStorage.getItem(TKEY) || ''; } catch (e) {}
+  if (token) { els.token.value = token; connect(); }
+})();
+</script>
+</body>
+</html>
