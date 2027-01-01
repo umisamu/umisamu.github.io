@@ -7,7 +7,7 @@
  *     仅加密存在 Cloudflare KV（key visitor:<issue号>，90 天过期），并附在给站长的通知邮件里供参考。
  *  2) 给站长的通知邮件发到 NOTIFY_EMAIL（默认 umisamu@outlook.com）。
  *  3) 定时任务（Cron Trigger，每分钟一次）：拉取仓库最近 5 分钟内有更新且由站长（OWNER_LOGIN）发表的 issue 评论，
- *     若该 issue 对应留言留有回信邮箱 → 用 Resend 把回复邮件发到访客邮箱（to），同时 bcc 一份给站长存档；
+ *     若该 issue 对应留言留有回信邮箱 → 用 Resend 把回复邮件发到访客邮箱（to），成功时不抄送站长；发送失败才给站长发一封告警（每评论一次）；
  *     设置 reply_to 为站长邮箱，访客直接点「回复」就能回信给站长。
  *     - 已发过的评论写 KV 去重键 cm:<commentId>（TTL 7 天），绝不重发；
  *     - 发送失败的评论不写去重键，5 分钟窗口内下一轮 cron 会自动重试；
@@ -220,7 +220,6 @@ async function sendReplyMail(env, visitor, commentBody, issueNum) {
     body: JSON.stringify({
       from: from,
       to: [visitor.email],
-      bcc: [owner],
       reply_to: owner,
       subject: '[林竹海寒] 回复了你的留言',
       text: lines.join('\n')
@@ -230,6 +229,42 @@ async function sendReplyMail(env, visitor, commentBody, issueNum) {
     const t = await r.text();
     return { ok: false, status: r.status, detail: t.slice(0, 200) };
   }
+  return { ok: true };
+}
+
+// 回信发送失败时给站长发一封告警（正常成功时不抄送、不打扰）
+async function sendFailAlert(env, visitor, commentBody, issueNum, res) {
+  const key = env.RESEND_API_KEY || '';
+  if (!key) return { ok: false, skipped: true };
+  const owner = env.NOTIFY_EMAIL || DEFAULT_TO;
+  const reason = res && (res.status ? ('Resend HTTP ' + res.status + ' ' + oneLine(res.detail || '')) : (res.detail || '网络错误'));
+  const lines = [
+    '你给一位访客的留言回复没有发送成功（系统会自动重试几次，若仍失败请手动补发）：',
+    '',
+    '【要发给的访客邮箱】' + visitor.email,
+    '【访客称呼】' + (visitor.name || '匿名'),
+    '',
+    '【访客的原留言】',
+    String(visitor.message || '').trim(),
+    '',
+    '【你写的回复】',
+    commentBody.trim(),
+    '',
+    '【失败原因】' + reason,
+    '',
+    '对应 GitHub issue：https://github.com/' + REPO + '/issues/' + issueNum
+  ];
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: resendHeaders(key),
+    body: JSON.stringify({
+      from: env.MAIL_FROM_NOTIFY || DEFAULT_FROM,
+      to: [owner],
+      subject: '[umisamu] 回信发送失败，请手动处理',
+      text: lines.join('\n')
+    })
+  });
+  if (!r.ok) return { ok: false, status: r.status };
   return { ok: true };
 }
 
@@ -264,7 +299,16 @@ async function processOneComment(env, c) {
     await mark(String(Date.now()));
     return 'sent';
   }
-  return 'failed'; // 不写去重键 → 兜底通道会重试
+  // 失败：给站长发一次告警（同一评论只告警一次，避免自动重试时刷屏），不写去重键 → 兜底通道会继续重试
+  try {
+    const alertKey = 'failalert:' + c.id;
+    const already = await env.MSG_KV.get(alertKey);
+    if (!already) {
+      await env.MSG_KV.put(alertKey, '1', { expirationTtl: 86400 });
+      await sendFailAlert(env, visitor, bodyText, issueNum, res).catch(function () {});
+    }
+  } catch (e) {}
+  return 'failed';
 }
 
 async function hmacHex(secret, msg) {
