@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.14.2",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "新增「流畅模式」：低配电脑自动开启（也可在右上角主题菜单手动开关），关闭毛玻璃模糊、自动烟花与飘动彩纸气球，低配设备浏览不再卡顿",
+        "en": "New Smooth mode: auto-enables on low-end devices (or toggle in the theme menu). Disables heavy blur, fireworks and floating decorations to stop lag",
+        "ja": "「軽量モード」を追加：低スペックPCでは自動で有効になり（テーマメニューで手動切替も可）、ブラーや花火・紙吹雪をオフにしてカクつきを防止します",
+        "zh-hant": "新增「流暢模式」：低配電腦自動開啟（也可在右上角主題選單手動開關），關閉毛玻璃模糊、自動煙花與飄動彩紙氣球，低配裝置瀏覽不再卡頓"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.14.1",
       "date": "2027.01.01",
       "text": {
