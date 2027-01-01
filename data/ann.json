@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.12.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "管理后台改用 Cloudflare Worker 服务端校验：公开页面不再有密码哈希和 GitHub token",
+        "en": "Admin now authenticates on a Cloudflare Worker: no password hash or GitHub token in the public page",
+        "ja": "管理画面の認証を Cloudflare Worker 側へ移行：公開ページにパスワードハッシュや GitHub token は含まれません",
+        "zh-hant": "管理後台改用 Cloudflare Worker 伺服器端驗證：公開頁面不再有密碼雜湊與 GitHub token"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.11.0",
       "date": "2027.01.01",
       "text": {

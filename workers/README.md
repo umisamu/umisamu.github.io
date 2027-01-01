@@ -24,3 +24,22 @@
    然后 `python3 tools/push.py "..." index.html en/index.html ja/index.html zh-hant/index.html staff/index.html en/staff/index.html ja/staff/index.html zh-hant/staff/index.html zerotime/index.html en/zerotime/index.html ja/zerotime/index.html zh-hant/zerotime/index.html data/ann.json`
 
 > 说明：Worker 只允许 `https://umisamu.me` 的跨域请求；留言长度上限 2000 字；创建后的 issue 在仓库 Issues 里可见，标题 `[站内留言] 称呼`。
+
+---
+
+# admin-proxy.js — 管理后台服务端（v1.12.0 起）
+
+管理后台 `/admin/` 的密码校验和 GitHub token 已挪到这个 Worker 里，公开页面不再含密码哈希、也不再直连 GitHub API。
+
+## 部署
+
+1. Cloudflare 控制台 → Workers & Pages → Create Worker（比如叫 `umisamu-admin`），粘贴 `admin-proxy.js` 内容 → Deploy
+2. 该 Worker → Settings → Variables and Secrets → 加 Secret：
+   - `ADMIN_PASSWORD` = 你的管理密码
+   - `GITHUB_TOKEN` = umisamu 账号的 Fine-grained token（只选本仓库，权限 **Contents: Read and write**）
+   - `SESSION_SECRET`（可选）= 随机长字符串，用于会话 token 签名（不填则用 ADMIN_PASSWORD 派生）
+3. 部署后得到 `https://xxx.workers.dev`
+4. 打开 https://umisamu.me/admin/ → 在「后台服务地址」填这个 URL + 密码 → 进入
+   （也可以本地跑 `python3 tools/set_admin_api.py --url 'https://xxx.workers.dev'` 预填地址后 push admin/index.html）
+
+接口：`POST /login`（{password} → {token, exp}，24h 会话）｜`GET /ann.json`｜`PUT /ann.json`（后两个带 `Authorization: Bearer <token>`）
