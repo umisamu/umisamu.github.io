@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.13.3",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言发送更稳了：网络抖动会自动重试一次；若仍失败会显示具体原因，并附上直接打开 GitHub 议题页的链接",
+        "en": "Sending a message is more reliable now: one automatic retry on network hiccups, and a clear failure reason with a direct GitHub issue link if it still fails",
+        "ja": "メッセージ送信を安定化：通信が不安定なときは自動で 1 回再試行。失敗時は原因を表示し、GitHub Issue ページへの直接リンクも出ます",
+        "zh-hant": "留言發送更穩了：網路不穩會自動重試一次；若仍失敗會顯示具體原因，並附上直接打開 GitHub 議題頁的連結"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.13.2",
       "date": "2027.01.01",
       "text": {

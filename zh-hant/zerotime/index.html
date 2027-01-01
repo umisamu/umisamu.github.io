@@ -1115,7 +1115,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有權利。</span>
-    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.13.2 · 2027.01.01</i></span>
+    <span>本網站由 DeepSeek 建置 · 該網頁由 GitHub Pages 驅動 · <i class="ver">v1.13.3 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -2095,19 +2095,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
       refs.btnSend.disabled = true;
       refs.btnSend.textContent = tt('sending');
       setStat('', '');
-      fetch(MSG_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r; })
-        .then(function () {
-          sending = false; refs.btnSend.disabled = false;
-          render();
-          setStat(tt('okSent'), 'ok');
-          refs.inMsg.value = '';
-        })
-        .catch(function () {
-          sending = false; refs.btnSend.disabled = false;
-          render();
-          setStat(tt('fail'), 'err', issueUrl(p), tt('openIssue'));
-        });
+      var tryPost = function (n) {
+        return fetch(MSG_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; })
+          .catch(function (err) {
+            if (n > 1) return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return tryPost(n - 1); });
+            throw err;
+          });
+      };
+      tryPost(2).then(function () {
+        sending = false; refs.btnSend.disabled = false;
+        render();
+        setStat(tt('okSent'), 'ok');
+        refs.inMsg.value = '';
+      }, function (err) {
+        sending = false; refs.btnSend.disabled = false;
+        render();
+        setStat(tt('fail') + (err && err.message ? ' (' + err.message + ')' : ''), 'err', issueUrl(p), tt('openIssue'));
+      });
       return;
     }
     var url = issueUrl(p);
