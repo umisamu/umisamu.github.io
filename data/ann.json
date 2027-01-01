@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.14.1",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "大幅提升老电脑与旧浏览器的兼容性：修复部分旧设备打开主站时页面空白的问题，即使老设备不支持新特性也会自动显示全部内容",
+        "en": "Big compatibility boost for older PCs and browsers: fixed blank pages on some legacy devices, with a fallback that always displays content",
+        "ja": "古いパソコン・ブラウザの互換性を改善：一部の古い端末でトップページが空白になる問題を修正し、表示を確実に行います",
+        "zh-hant": "大幅提升老電腦與舊瀏覽器的相容性：修復部分舊裝置打開主站時頁面空白的問題，即使老裝置不支援新特性也會自動顯示全部內容"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.14.0",
       "date": "2027.01.01",
       "text": {

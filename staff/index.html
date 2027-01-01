@@ -1148,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有权利。</span>
-    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.14.0 · 2027.01.01</i></span>
+    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.14.1 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -2183,5 +2183,27 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 <!-- /MESSAGE v1 -->
+<!-- REVEAL FALLBACK v1 -->
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<script>
+(function () {
+  var t = null;
+  function forceShow() {
+    if (document.documentElement.getAttribute('data-reveal-ready') === '1') return;
+    var els = document.querySelectorAll('.reveal');
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].className || (' ' + els[i].className + ' ').indexOf(' in ') === -1) els[i].className = (els[i].className || '') + ' in';
+      els[i].style.opacity = '1';
+      els[i].style.transform = 'none';
+    }
+  }
+  function schedule() { if (!t) t = setTimeout(forceShow, 1500); }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') schedule();
+  else if (document.addEventListener) document.addEventListener('DOMContentLoaded', schedule, false);
+  else if (document.attachEvent) document.attachEvent('onreadystatechange', schedule);
+  if (window.addEventListener) window.addEventListener('load', function () { setTimeout(forceShow, 2200); }, false);
+})();
+</script>
+<!-- /REVEAL FALLBACK v1 -->
 </body>
 </html>

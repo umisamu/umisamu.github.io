@@ -1778,7 +1778,7 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. <span data-i18n="footer_rights">保留所有权利。</span></span>
-    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.14.0 · 2027.01.01</i></span>
+    <span><span data-i18n="footer_note">本网站由 DeepSeek 构建</span> · <span data-i18n="footer_host">该网页由 GitHub Pages 驱动</span> · <i class="ver">v1.14.1 · 2027.01.01</i></span>
   </div>
 </footer>
 
@@ -1912,1049 +1912,1589 @@
 
 
 <script>
-  // 语言字典保持不变
-  const i18n = {
-    zh: {
-      logo: '林竹海寒', nav_staff: '制作团队', nav_home: '首页', nav_friend: 'ClassSoftwareHub<br /><small>电教委员常用软件下载站</small>', share_btn: '分享本站', share_copied: '链接已复制', share_text: '林竹海寒 | VOCALOID 制作人', pf_yun: '网易云', pf_yun_full: '网易云音乐', pf_qq: 'QQ音乐', pf_qq_sp: 'QQ 音乐', pf_bili: 'B站', pf_bili_full: '哔哩哔哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '菜单', theme_auto: '跟随系统', theme_label: '主题', ui_glass: '液态玻璃', ui_classic: '经典主题', ui_section: '界面风格', theme_to_light: '浅色模式', theme_to_dark: '深色模式',nav_releases: '发行', nav_tracks: '作品', nav_about: '关于', nav_support: '支持',
-      hero_tag: '最新合作曲《绝对零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">传达给想听到它的人。</span>',
-      hero_desc: '来自中国的00后VOCALOID制作人。担任作曲、编曲、制作人，风格多变。用最纯粹的情感，表达自己心中的想法。',
-      hero_btn1: '流媒体平台主页', hero_staff: '制作团队', meta1: '创作歌曲', meta2: '合作艺人', meta3: '全流程制作', meta4_value: '20万+', meta_platforms: '作品发行至各大平台', meta4_label: '全球收听量',
-      sec_releases: '最新发行', sec_disco: '作品集', disco_count: '4 张发行 · 2025—2026', sec_more: '查看全部作品 →', sec_tracks: '精选作品', sec_links: '全部播放列表 →',
-      track1_note: 'Umisamu & 洛天依 · 流行 / 古风意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日语 / 电子',
-      track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '网易云独家',
-      avatar_fallback: 'Umisamu<br />VOCALOID 制作人 / 唱作人<br /><br />把 avatar.jpg 放同目录',
-      about_title: '关于 林竹海寒', about_p1: '00后VOCALOID制作人、歌手。作曲、编曲、制作全流程一人包办，合作艺人包括洛天依与初音ミク。作品以流行旋律为底，常融入电子质感和古风意象。',
-      about_p2: '代表作《余晖》《冰继》《ぜったいレイド（绝对零度）》。其中《余晖》与洛天依合作，《冰继》同样由洛天依演唱、Umisamu担任作曲/制作，《绝对零度》则与くれぴい、初音ミク合作，是一首日语电子曲。',
-      tag1: '流行', tag2: '电子', tag3: '古风意象', tag4: '词曲编曲', tag5: '制作人', sec_support: '支持 Umisamu',
-      card_yun: '网易云音乐', card_yun_p: '关注歌手主页，收藏单曲，第一时间收到新歌通知。', btn_yun: '去关注',
-      card_qq: 'QQ 音乐', card_qq_p: '在 QQ 音乐关注歌手，把歌单分享给朋友，也是支持。', btn_qq: '去 QQ 音乐',
-      card_bili: '哔哩哔哩', card_bili_p: '看 PV、调校现场、制作幕后，B 站空间第一手更新。', btn_bili: '去 B 站空间',
-      card_yt: 'YouTube', card_yt_p: '订阅频道，新歌 MV 与制作花絮第一时间看到。', btn_yt: '去 YouTube',
-      card_sp: 'Spotify', card_sp_p: '在 Spotify 关注歌手，把喜欢的曲子加进歌单。', btn_sp: '去 Spotify',
-      card_am: 'Apple Music', card_am_p: '在 Apple Music 关注歌手，随时离线收听。', btn_am: '去 Apple Music',
-      card_mail: '合作联系', card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。', btn_mail: '发邮件',
-      contact_title: '合作 / 配乐 / 调校', footer_rights: '保留所有权利。', footer_note: '本网站由 DeepSeek 构建', footer_host: '该网页由 GitHub Pages 驱动',
-      modal_title: '全部作品', t_coming: '（待发布新曲）', t_soon: '敬请期待', player_state: '点上方曲目开始',
-      trial_note: '为了保护作者的权益，在此网页仅可试听 <b>30s</b>。',
-      expand_more: '展开全部作品', expand_less: '收起',
-    },
-    'zh-Hant': {
-      logo: '林竹海寒', nav_staff: '製作團隊', nav_home: '首頁', nav_friend: 'ClassSoftwareHub<br /><small>電教委員常用軟體下載站</small>', share_btn: '分享本站', share_copied: '連結已複製', share_text: '林竹海寒 | VOCALOID 製作人', pf_yun: '網易雲', pf_yun_full: '網易雲音樂', pf_qq: 'QQ音樂', pf_qq_sp: 'QQ 音樂', pf_bili: 'B站', pf_bili_full: '嗶哩嗶哩', pf_bili_mv: 'B站 MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小紅書', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: '作品集', menu: '選單', theme_auto: '跟隨系統', theme_label: '主題', ui_glass: '液態玻璃', ui_classic: '經典主題', ui_section: '介面風格', theme_to_light: '淺色模式', theme_to_dark: '深色模式',nav_releases: '發行', nav_tracks: '作品', nav_about: '關於', nav_support: '支持',
-      hero_tag: '最新合作曲《絕對零度》· Umisamu & くれぴい & 初音ミク', hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">傳達給想聽到它的人。</span>',
-      hero_desc: '來自中國的00後VOCALOID製作人。擔任作曲、編曲、製作人，風格多變。用最純粹的情感，表達自己心中的想法。',
-      hero_btn1: '串流平台主頁', hero_staff: '製作團隊', meta1: '創作歌曲', meta2: '合作藝人', meta3: '全流程製作', meta4_value: '20萬+', meta_platforms: '作品發行至各大平台', meta4_label: '全球收聽量',
-      sec_releases: '最新發行', sec_disco: '作品集', disco_count: '4 張發行 · 2025—2026', sec_more: '查看全部作品 →', sec_tracks: '精選作品', sec_links: '全部播放清單 →',
-      track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象', track2_note: '洛天依 & Umisamu · 流行', track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
-      track4_note: '洛天依 & Umisamu · 中文版', badge_excl: '網易雲獨家',
-      avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
-      about_title: '關於 林竹海寒', about_p1: '00後VOCALOID製作人、歌手。作曲、編曲、製作全流程一人包辦，合作藝人包括洛天依與初音ミク。作品以流行旋律為底，常融入電子質感與古風意象。',
-      about_p2: '代表作《餘暉》《冰繼》《ぜったいレイド（絕對零度）》。其中《餘暉》與洛天依合作，《冰繼》同樣由洛天依演唱、Umisamu擔任作曲/製作，《絕對零度》則與くれぴい、初音ミク合作，是一首日語電子曲。',
-      tag1: '流行', tag2: '電子', tag3: '古風意象', tag4: '詞曲編曲', tag5: '製作人', sec_support: '支持 Umisamu',
-      card_yun: '網易雲音樂', card_yun_p: '關注歌手主頁，收藏單曲，第一時間收到新歌通知。', btn_yun: '去關注',
-      card_qq: 'QQ 音樂', card_qq_p: '在 QQ 音樂關注歌手，把歌單分享給朋友，也是支持。', btn_qq: '去 QQ 音樂',
-      card_bili: '嗶哩嗶哩', card_bili_p: '看 PV、調校現場、製作幕後，B 站空間第一手更新。', btn_bili: '去 B 站空間',
-      card_yt: 'YouTube', card_yt_p: '訂閱頻道，新歌 MV 與製作花絮第一時間看到。', btn_yt: '去 YouTube',
-      card_sp: 'Spotify', card_sp_p: '在 Spotify 關注歌手，把喜歡的曲子加進歌單。', btn_sp: '去 Spotify',
-      card_am: 'Apple Music', card_am_p: '在 Apple Music 關注歌手，隨時離線收聽。', btn_am: '去 Apple Music',
-      card_mail: '合作聯繫', card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。', btn_mail: '寄信',
-      contact_title: '合作 / 配樂 / 調校', footer_rights: '保留所有權利。', footer_note: '本網站由 DeepSeek 建置', footer_host: '該網頁由 GitHub Pages 驅動',
-      modal_title: '全部作品', t_coming: '（待發布新曲）', t_soon: '敬請期待', player_state: '點上方曲目開始',
-      trial_note: '為了保護作者的權益，在此網頁僅可試聽 <b>30s</b>。',
-      expand_more: '展開全部作品', expand_less: '收合',
-    },
-    en: {
-      logo: 'Umisamu', nav_staff: 'Staff', nav_home: 'Home', nav_friend: 'ClassSoftwareHub<br /><small>Software downloads for class IT reps</small>', share_btn: 'Share this site', share_copied: 'Link copied', share_text: 'Umisamu | VOCALOID Producer', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: 'RedNote', pf_nico: 'NicoNico', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'Discography', menu: 'Menu', theme_auto: 'System', theme_label: 'Theme', ui_glass: 'Liquid Glass', ui_classic: 'Classic', ui_section: 'Interface', theme_to_light: 'Light mode', theme_to_dark: 'Dark mode',nav_releases: 'Releases', nav_tracks: 'Tracks', nav_about: 'About', nav_support: 'Support',
-      hero_tag: 'Latest Collab: "Absolute Zero" · Umisamu & Kurepii & Hatsune Miku', hero_title: 'In my own way,<br />handing what is in my heart<br /><span class="grad">to those who want to hear it.</span>',
-      hero_desc: 'A Gen-Z VOCALOID producer from China. Composer, arranger and producer with a versatile style — expressing the thoughts in the heart with the purest emotion.',
-      hero_btn1: 'Streaming Profiles', hero_staff: 'Staff', meta1: 'Songs Written', meta2: 'Collaborators', meta3: 'All-in-one Production', meta4_value: '200K+', meta_platforms: 'Released on all major platforms', meta4_label: 'Global Streams',
-      sec_releases: 'Latest Releases', sec_disco: 'Discography', disco_count: '4 releases · 2025—2026', sec_more: 'View All Works →', sec_tracks: 'Selected Tracks', sec_links: 'Full Playlist →',
-      track1_note: 'Umisamu & Luo Tianyi · Pop / Ancient Vibe', track2_note: 'Luo Tianyi & Umisamu · Pop', track3_note: 'Umisamu & Kurepii & Hatsune Miku · J-Pop / Electronic',
-      track4_note: 'Luo Tianyi & Umisamu · Chinese ver.', badge_excl: 'NetEase Exclusive',
-      avatar_fallback: 'Umisamu<br />VOCALOID Producer / Singer<br /><br />Put avatar.jpg here',
-      about_title: 'About Umisamu', about_p1: 'Post-00s VOCALOID producer and singer. Fully handles composition, arrangement, and production. Collaborates include Luo Tianyi and Hatsune Miku. Blends pop melodies with electronic textures and ancient imagery.',
-      about_p2: 'Representative works include "Afterglow", "Ice Succession", and "Zettai Raid (Absolute Zero)". "Afterglow" and "Ice Succession" feature Luo Tianyi with Umisamu on composition. "Absolute Zero" is a Japanese electronic track co-created with Kurepii and Hatsune Miku.',
-      tag1: 'Pop', tag2: 'Electronic', tag3: 'Ancient Vibe', tag4: 'Composition', tag5: 'Producer', sec_support: 'Support Umisamu',
-      card_yun: 'NetEase Music', card_yun_p: 'Follow the artist page and save tracks to get notified of new releases.', btn_yun: 'Follow',
-      card_qq: 'QQ Music', card_qq_p: 'Follow on QQ Music and share playlists with friends.', btn_qq: 'Go to QQ Music',
-      card_bili: 'Bilibili', card_bili_p: 'Watch PVs, tuning sessions, and behind-the-scenes on Bilibili.', btn_bili: 'Visit Bilibili',
-      card_yt: 'YouTube', card_yt_p: 'Subscribe for new MVs and behind-the-scenes clips.', btn_yt: 'Open YouTube',
-      card_sp: 'Spotify', card_sp_p: 'Follow on Spotify and add the tracks to your playlists.', btn_sp: 'Open Spotify',
-      card_am: 'Apple Music', card_am_p: 'Follow on Apple Music and listen offline anytime.', btn_am: 'Open Apple Music',
-      card_mail: 'Business Inquiries', card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.', btn_mail: 'Email Me',
-      contact_title: 'Collab / Soundtrack / Tuning', footer_rights: 'All rights reserved.', footer_note: 'Built with DeepSeek', footer_host: 'Hosted on GitHub Pages',
-      modal_title: 'All Works', t_coming: '(Upcoming Track)', t_soon: 'Stay tuned', player_state: 'Click a track to start',
-      trial_note: 'To protect the artist’s rights, only <b>30s</b> previews are available on this site.',
-      expand_more: 'Show all works', expand_less: 'Show less',
-    },
-    ja: {
-      logo: 'うみさむ', nav_staff: 'スタッフ', nav_home: 'ホーム', nav_friend: 'ClassSoftwareHub<br /><small>電教委員向けソフトウェア配布サイト</small>', share_btn: 'このサイトをシェア', share_copied: 'リンクをコピーしました', share_text: 'うみさむ | VOCALOIDプロデューサー', pf_yun: 'NetEase', pf_yun_full: 'NetEase Music', pf_qq: 'QQ Music', pf_qq_sp: 'QQ Music', pf_bili: 'Bilibili', pf_bili_full: 'Bilibili', pf_bili_mv: 'Bilibili MV', pf_apple: 'Apple', pf_x: 'X', pf_xhs: '小红书', pf_nico: 'ニコニコ', pf_am: 'Apple Music', pf_yt: 'YouTube', pf_ytm: 'YouTube Music', pf_yt_mv: 'YouTube MV', pf_sp: 'Spotify', nav_disc: 'ディスコグラフィー', menu: 'メニュー', theme_auto: 'システム', theme_label: 'テーマ', ui_glass: 'リキッドグラス', ui_classic: 'クラシック', ui_section: 'デザイン', theme_to_light: 'ライトモード', theme_to_dark: 'ダークモード',nav_releases: 'リリース', nav_tracks: '楽曲', nav_about: 'プロフィール', nav_support: 'サポート',
-      hero_tag: '最新コラボ曲「絶対零度」· Umisamu & くれぴい & 初音ミク', hero_title: '自分なりのやり方で、<br />心の中の想いを<br /><span class="grad">聴きたいと願う人のもとへ。</span>',
-      hero_desc: '中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュースを手がけ、スタイルは多様。最も純粋な感情で、心の中の想いを表現する。',
-      hero_btn1: '配信プラットフォーム', hero_staff: 'スタッフ', meta1: '制作楽曲', meta2: 'コラボ', meta3: 'ワンストップ制作', meta4_value: '20万+', meta_platforms: '各主要プラットフォームで配信', meta4_label: '全世界再生数',
-      sec_releases: '最新リリース', sec_disco: 'ディスコグラフィー', disco_count: '4作品 · 2025—2026', sec_more: '全作品を見る →', sec_tracks: '選りすぐりの楽曲', sec_links: '全プレイリスト →',
-      track1_note: 'Umisamu & 洛天依 · ポップ / 古風', track2_note: '洛天依 & Umisamu · ポップ', track3_note: 'Umisamu & くれぴい & 初音ミク · J-POP / エレクトロ',
-      track4_note: '洛天依 & Umisamu · 中国語版', badge_excl: '網易雲独占',
-      avatar_fallback: 'Umisamu<br />VOCALOIDプロデューサー / シンガー<br /><br />avatar.jpgを配置',
-      about_title: 'うみさむ について', about_p1: '00年代生まれのVOCALOIDプロデューサー、シンガー。作曲・編曲・制作の全工程を一人で担当。洛天依や初音ミクとのコラボ実績を持つ。ポップな旋律をベースに、エレクトロニックな質感と古風な世界観を融合させる。',
-      about_p2: '代表作に「余晖（残照）」「冰继（氷の継承）」「ぜったいレイド（絶対零度）」。『残照』と『氷の継承』は洛天依が歌唱し、Umisamuが作曲・制作を担当。『絶対零度』はくれぴい、初音ミクとの共作による日本語エレクトロ曲。',
-      tag1: 'ポップ', tag2: 'エレクトロ', tag3: '古風', tag4: '作編曲', tag5: 'プロデューサー', sec_support: 'Umisamuを応援する',
-      card_yun: 'NetEase Music', card_yun_p: 'アーティストページをフォローして、新曲の通知を受け取ろう。', btn_yun: 'フォローする',
-      card_qq: 'QQ Music', card_qq_p: 'QQ Musicでフォローし、プレイリストを友達にシェアしよう。', btn_qq: 'QQ Musicへ',
-      card_bili: 'Bilibili', card_bili_p: 'PV、調声風景、制作の裏側をBilibiliで公開中。', btn_bili: 'Bilibiliへ',
-      card_yt: 'YouTube', card_yt_p: 'チャンネル登録で新曲MVとメイキングをチェック。', btn_yt: 'YouTubeへ',
-      card_sp: 'Spotify', card_sp_p: 'Spotifyでフォローして、好きな曲をプレイリストに。', btn_sp: 'Spotifyへ',
-      card_am: 'Apple Music', card_am_p: 'Apple Musicでフォローして、オフラインでも聴けます。', btn_am: 'Apple Musicへ',
-      card_mail: 'お問い合わせ', card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。', btn_mail: 'メールを送る',
-      contact_title: 'コラボ / サウンドトラック / 調声', footer_rights: 'All rights reserved.', footer_note: 'DeepSeek で構築', footer_host: 'このページは GitHub Pages で配信されています',
-      modal_title: '全作品', t_coming: '（新曲準備中）', t_soon: 'お楽しみに', player_state: '曲をクリックして再生',
-      trial_note: '作者の権利を保護するため、このページでは <b>30秒</b> の試聴のみ提供しています。',
-      expand_more: 'すべての作品を見る', expand_less: '閉じる',
-    }
-  };
-
-  let currentLang = 'zh';
-  const LANG_STORE_KEY = 'umisamu-lang';
-
-  function readSavedLang() {
-    try { return localStorage.getItem(LANG_STORE_KEY); } catch (e) { return null; }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+function _regenerator() { var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var i18n = {
+  zh: {
+    logo: '林竹海寒',
+    nav_staff: '制作团队',
+    nav_home: '首页',
+    nav_friend: 'ClassSoftwareHub<br /><small>电教委员常用软件下载站</small>',
+    share_btn: '分享本站',
+    share_copied: '链接已复制',
+    share_text: '林竹海寒 | VOCALOID 制作人',
+    pf_yun: '网易云',
+    pf_yun_full: '网易云音乐',
+    pf_qq: 'QQ音乐',
+    pf_qq_sp: 'QQ 音乐',
+    pf_bili: 'B站',
+    pf_bili_full: '哔哩哔哩',
+    pf_bili_mv: 'B站 MV',
+    pf_apple: 'Apple',
+    pf_x: 'X',
+    pf_xhs: '小红书',
+    pf_nico: 'NicoNico',
+    pf_am: 'Apple Music',
+    pf_yt: 'YouTube',
+    pf_ytm: 'YouTube Music',
+    pf_yt_mv: 'YouTube MV',
+    pf_sp: 'Spotify',
+    nav_disc: '作品集',
+    menu: '菜单',
+    theme_auto: '跟随系统',
+    theme_label: '主题',
+    ui_glass: '液态玻璃',
+    ui_classic: '经典主题',
+    ui_section: '界面风格',
+    theme_to_light: '浅色模式',
+    theme_to_dark: '深色模式',
+    nav_releases: '发行',
+    nav_tracks: '作品',
+    nav_about: '关于',
+    nav_support: '支持',
+    hero_tag: '最新合作曲《绝对零度》· Umisamu & くれぴい & 初音ミク',
+    hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">传达给想听到它的人。</span>',
+    hero_desc: '来自中国的00后VOCALOID制作人。担任作曲、编曲、制作人，风格多变。用最纯粹的情感，表达自己心中的想法。',
+    hero_btn1: '流媒体平台主页',
+    hero_staff: '制作团队',
+    meta1: '创作歌曲',
+    meta2: '合作艺人',
+    meta3: '全流程制作',
+    meta4_value: '20万+',
+    meta_platforms: '作品发行至各大平台',
+    meta4_label: '全球收听量',
+    sec_releases: '最新发行',
+    sec_disco: '作品集',
+    disco_count: '4 张发行 · 2025—2026',
+    sec_more: '查看全部作品 →',
+    sec_tracks: '精选作品',
+    sec_links: '全部播放列表 →',
+    track1_note: 'Umisamu & 洛天依 · 流行 / 古风意象',
+    track2_note: '洛天依 & Umisamu · 流行',
+    track3_note: 'Umisamu & くれぴい & 初音ミク · 日语 / 电子',
+    track4_note: '洛天依 & Umisamu · 中文版',
+    badge_excl: '网易云独家',
+    avatar_fallback: 'Umisamu<br />VOCALOID 制作人 / 唱作人<br /><br />把 avatar.jpg 放同目录',
+    about_title: '关于 林竹海寒',
+    about_p1: '00后VOCALOID制作人、歌手。作曲、编曲、制作全流程一人包办，合作艺人包括洛天依与初音ミク。作品以流行旋律为底，常融入电子质感和古风意象。',
+    about_p2: '代表作《余晖》《冰继》《ぜったいレイド（绝对零度）》。其中《余晖》与洛天依合作，《冰继》同样由洛天依演唱、Umisamu担任作曲/制作，《绝对零度》则与くれぴい、初音ミク合作，是一首日语电子曲。',
+    tag1: '流行',
+    tag2: '电子',
+    tag3: '古风意象',
+    tag4: '词曲编曲',
+    tag5: '制作人',
+    sec_support: '支持 Umisamu',
+    card_yun: '网易云音乐',
+    card_yun_p: '关注歌手主页，收藏单曲，第一时间收到新歌通知。',
+    btn_yun: '去关注',
+    card_qq: 'QQ 音乐',
+    card_qq_p: '在 QQ 音乐关注歌手，把歌单分享给朋友，也是支持。',
+    btn_qq: '去 QQ 音乐',
+    card_bili: '哔哩哔哩',
+    card_bili_p: '看 PV、调校现场、制作幕后，B 站空间第一手更新。',
+    btn_bili: '去 B 站空间',
+    card_yt: 'YouTube',
+    card_yt_p: '订阅频道，新歌 MV 与制作花絮第一时间看到。',
+    btn_yt: '去 YouTube',
+    card_sp: 'Spotify',
+    card_sp_p: '在 Spotify 关注歌手，把喜欢的曲子加进歌单。',
+    btn_sp: '去 Spotify',
+    card_am: 'Apple Music',
+    card_am_p: '在 Apple Music 关注歌手，随时离线收听。',
+    btn_am: '去 Apple Music',
+    card_mail: '合作联系',
+    card_mail_p: '词曲编曲、VOCALOID 调校、配乐合作，欢迎来邮件。',
+    btn_mail: '发邮件',
+    contact_title: '合作 / 配乐 / 调校',
+    footer_rights: '保留所有权利。',
+    footer_note: '本网站由 DeepSeek 构建',
+    footer_host: '该网页由 GitHub Pages 驱动',
+    modal_title: '全部作品',
+    t_coming: '（待发布新曲）',
+    t_soon: '敬请期待',
+    player_state: '点上方曲目开始',
+    trial_note: '为了保护作者的权益，在此网页仅可试听 <b>30s</b>。',
+    expand_more: '展开全部作品',
+    expand_less: '收起'
+  },
+  'zh-Hant': {
+    logo: '林竹海寒',
+    nav_staff: '製作團隊',
+    nav_home: '首頁',
+    nav_friend: 'ClassSoftwareHub<br /><small>電教委員常用軟體下載站</small>',
+    share_btn: '分享本站',
+    share_copied: '連結已複製',
+    share_text: '林竹海寒 | VOCALOID 製作人',
+    pf_yun: '網易雲',
+    pf_yun_full: '網易雲音樂',
+    pf_qq: 'QQ音樂',
+    pf_qq_sp: 'QQ 音樂',
+    pf_bili: 'B站',
+    pf_bili_full: '嗶哩嗶哩',
+    pf_bili_mv: 'B站 MV',
+    pf_apple: 'Apple',
+    pf_x: 'X',
+    pf_xhs: '小紅書',
+    pf_nico: 'NicoNico',
+    pf_am: 'Apple Music',
+    pf_yt: 'YouTube',
+    pf_ytm: 'YouTube Music',
+    pf_yt_mv: 'YouTube MV',
+    pf_sp: 'Spotify',
+    nav_disc: '作品集',
+    menu: '選單',
+    theme_auto: '跟隨系統',
+    theme_label: '主題',
+    ui_glass: '液態玻璃',
+    ui_classic: '經典主題',
+    ui_section: '介面風格',
+    theme_to_light: '淺色模式',
+    theme_to_dark: '深色模式',
+    nav_releases: '發行',
+    nav_tracks: '作品',
+    nav_about: '關於',
+    nav_support: '支持',
+    hero_tag: '最新合作曲《絕對零度》· Umisamu & くれぴい & 初音ミク',
+    hero_title: '用自己的方式，<br />把心中的想法<br /><span class="grad">傳達給想聽到它的人。</span>',
+    hero_desc: '來自中國的00後VOCALOID製作人。擔任作曲、編曲、製作人，風格多變。用最純粹的情感，表達自己心中的想法。',
+    hero_btn1: '串流平台主頁',
+    hero_staff: '製作團隊',
+    meta1: '創作歌曲',
+    meta2: '合作藝人',
+    meta3: '全流程製作',
+    meta4_value: '20萬+',
+    meta_platforms: '作品發行至各大平台',
+    meta4_label: '全球收聽量',
+    sec_releases: '最新發行',
+    sec_disco: '作品集',
+    disco_count: '4 張發行 · 2025—2026',
+    sec_more: '查看全部作品 →',
+    sec_tracks: '精選作品',
+    sec_links: '全部播放清單 →',
+    track1_note: 'Umisamu & 洛天依 · 流行 / 古風意象',
+    track2_note: '洛天依 & Umisamu · 流行',
+    track3_note: 'Umisamu & くれぴい & 初音ミク · 日語 / 電子',
+    track4_note: '洛天依 & Umisamu · 中文版',
+    badge_excl: '網易雲獨家',
+    avatar_fallback: 'Umisamu<br />VOCALOID 製作人 / 唱作人<br /><br />把 avatar.jpg 放同目錄',
+    about_title: '關於 林竹海寒',
+    about_p1: '00後VOCALOID製作人、歌手。作曲、編曲、製作全流程一人包辦，合作藝人包括洛天依與初音ミク。作品以流行旋律為底，常融入電子質感與古風意象。',
+    about_p2: '代表作《餘暉》《冰繼》《ぜったいレイド（絕對零度）》。其中《餘暉》與洛天依合作，《冰繼》同樣由洛天依演唱、Umisamu擔任作曲/製作，《絕對零度》則與くれぴい、初音ミク合作，是一首日語電子曲。',
+    tag1: '流行',
+    tag2: '電子',
+    tag3: '古風意象',
+    tag4: '詞曲編曲',
+    tag5: '製作人',
+    sec_support: '支持 Umisamu',
+    card_yun: '網易雲音樂',
+    card_yun_p: '關注歌手主頁，收藏單曲，第一時間收到新歌通知。',
+    btn_yun: '去關注',
+    card_qq: 'QQ 音樂',
+    card_qq_p: '在 QQ 音樂關注歌手，把歌單分享給朋友，也是支持。',
+    btn_qq: '去 QQ 音樂',
+    card_bili: '嗶哩嗶哩',
+    card_bili_p: '看 PV、調校現場、製作幕後，B 站空間第一手更新。',
+    btn_bili: '去 B 站空間',
+    card_yt: 'YouTube',
+    card_yt_p: '訂閱頻道，新歌 MV 與製作花絮第一時間看到。',
+    btn_yt: '去 YouTube',
+    card_sp: 'Spotify',
+    card_sp_p: '在 Spotify 關注歌手，把喜歡的曲子加進歌單。',
+    btn_sp: '去 Spotify',
+    card_am: 'Apple Music',
+    card_am_p: '在 Apple Music 關注歌手，隨時離線收聽。',
+    btn_am: '去 Apple Music',
+    card_mail: '合作聯繫',
+    card_mail_p: '詞曲編曲、VOCALOID 調校、配樂合作，歡迎來信。',
+    btn_mail: '寄信',
+    contact_title: '合作 / 配樂 / 調校',
+    footer_rights: '保留所有權利。',
+    footer_note: '本網站由 DeepSeek 建置',
+    footer_host: '該網頁由 GitHub Pages 驅動',
+    modal_title: '全部作品',
+    t_coming: '（待發布新曲）',
+    t_soon: '敬請期待',
+    player_state: '點上方曲目開始',
+    trial_note: '為了保護作者的權益，在此網頁僅可試聽 <b>30s</b>。',
+    expand_more: '展開全部作品',
+    expand_less: '收合'
+  },
+  en: {
+    logo: 'Umisamu',
+    nav_staff: 'Staff',
+    nav_home: 'Home',
+    nav_friend: 'ClassSoftwareHub<br /><small>Software downloads for class IT reps</small>',
+    share_btn: 'Share this site',
+    share_copied: 'Link copied',
+    share_text: 'Umisamu | VOCALOID Producer',
+    pf_yun: 'NetEase',
+    pf_yun_full: 'NetEase Music',
+    pf_qq: 'QQ Music',
+    pf_qq_sp: 'QQ Music',
+    pf_bili: 'Bilibili',
+    pf_bili_full: 'Bilibili',
+    pf_bili_mv: 'Bilibili MV',
+    pf_apple: 'Apple',
+    pf_x: 'X',
+    pf_xhs: 'RedNote',
+    pf_nico: 'NicoNico',
+    pf_am: 'Apple Music',
+    pf_yt: 'YouTube',
+    pf_ytm: 'YouTube Music',
+    pf_yt_mv: 'YouTube MV',
+    pf_sp: 'Spotify',
+    nav_disc: 'Discography',
+    menu: 'Menu',
+    theme_auto: 'System',
+    theme_label: 'Theme',
+    ui_glass: 'Liquid Glass',
+    ui_classic: 'Classic',
+    ui_section: 'Interface',
+    theme_to_light: 'Light mode',
+    theme_to_dark: 'Dark mode',
+    nav_releases: 'Releases',
+    nav_tracks: 'Tracks',
+    nav_about: 'About',
+    nav_support: 'Support',
+    hero_tag: 'Latest Collab: "Absolute Zero" · Umisamu & Kurepii & Hatsune Miku',
+    hero_title: 'In my own way,<br />handing what is in my heart<br /><span class="grad">to those who want to hear it.</span>',
+    hero_desc: 'A Gen-Z VOCALOID producer from China. Composer, arranger and producer with a versatile style — expressing the thoughts in the heart with the purest emotion.',
+    hero_btn1: 'Streaming Profiles',
+    hero_staff: 'Staff',
+    meta1: 'Songs Written',
+    meta2: 'Collaborators',
+    meta3: 'All-in-one Production',
+    meta4_value: '200K+',
+    meta_platforms: 'Released on all major platforms',
+    meta4_label: 'Global Streams',
+    sec_releases: 'Latest Releases',
+    sec_disco: 'Discography',
+    disco_count: '4 releases · 2025—2026',
+    sec_more: 'View All Works →',
+    sec_tracks: 'Selected Tracks',
+    sec_links: 'Full Playlist →',
+    track1_note: 'Umisamu & Luo Tianyi · Pop / Ancient Vibe',
+    track2_note: 'Luo Tianyi & Umisamu · Pop',
+    track3_note: 'Umisamu & Kurepii & Hatsune Miku · J-Pop / Electronic',
+    track4_note: 'Luo Tianyi & Umisamu · Chinese ver.',
+    badge_excl: 'NetEase Exclusive',
+    avatar_fallback: 'Umisamu<br />VOCALOID Producer / Singer<br /><br />Put avatar.jpg here',
+    about_title: 'About Umisamu',
+    about_p1: 'Post-00s VOCALOID producer and singer. Fully handles composition, arrangement, and production. Collaborates include Luo Tianyi and Hatsune Miku. Blends pop melodies with electronic textures and ancient imagery.',
+    about_p2: 'Representative works include "Afterglow", "Ice Succession", and "Zettai Raid (Absolute Zero)". "Afterglow" and "Ice Succession" feature Luo Tianyi with Umisamu on composition. "Absolute Zero" is a Japanese electronic track co-created with Kurepii and Hatsune Miku.',
+    tag1: 'Pop',
+    tag2: 'Electronic',
+    tag3: 'Ancient Vibe',
+    tag4: 'Composition',
+    tag5: 'Producer',
+    sec_support: 'Support Umisamu',
+    card_yun: 'NetEase Music',
+    card_yun_p: 'Follow the artist page and save tracks to get notified of new releases.',
+    btn_yun: 'Follow',
+    card_qq: 'QQ Music',
+    card_qq_p: 'Follow on QQ Music and share playlists with friends.',
+    btn_qq: 'Go to QQ Music',
+    card_bili: 'Bilibili',
+    card_bili_p: 'Watch PVs, tuning sessions, and behind-the-scenes on Bilibili.',
+    btn_bili: 'Visit Bilibili',
+    card_yt: 'YouTube',
+    card_yt_p: 'Subscribe for new MVs and behind-the-scenes clips.',
+    btn_yt: 'Open YouTube',
+    card_sp: 'Spotify',
+    card_sp_p: 'Follow on Spotify and add the tracks to your playlists.',
+    btn_sp: 'Open Spotify',
+    card_am: 'Apple Music',
+    card_am_p: 'Follow on Apple Music and listen offline anytime.',
+    btn_am: 'Open Apple Music',
+    card_mail: 'Business Inquiries',
+    card_mail_p: 'For composition, tuning, or soundtrack collaborations, send an email.',
+    btn_mail: 'Email Me',
+    contact_title: 'Collab / Soundtrack / Tuning',
+    footer_rights: 'All rights reserved.',
+    footer_note: 'Built with DeepSeek',
+    footer_host: 'Hosted on GitHub Pages',
+    modal_title: 'All Works',
+    t_coming: '(Upcoming Track)',
+    t_soon: 'Stay tuned',
+    player_state: 'Click a track to start',
+    trial_note: 'To protect the artist’s rights, only <b>30s</b> previews are available on this site.',
+    expand_more: 'Show all works',
+    expand_less: 'Show less'
+  },
+  ja: {
+    logo: 'うみさむ',
+    nav_staff: 'スタッフ',
+    nav_home: 'ホーム',
+    nav_friend: 'ClassSoftwareHub<br /><small>電教委員向けソフトウェア配布サイト</small>',
+    share_btn: 'このサイトをシェア',
+    share_copied: 'リンクをコピーしました',
+    share_text: 'うみさむ | VOCALOIDプロデューサー',
+    pf_yun: 'NetEase',
+    pf_yun_full: 'NetEase Music',
+    pf_qq: 'QQ Music',
+    pf_qq_sp: 'QQ Music',
+    pf_bili: 'Bilibili',
+    pf_bili_full: 'Bilibili',
+    pf_bili_mv: 'Bilibili MV',
+    pf_apple: 'Apple',
+    pf_x: 'X',
+    pf_xhs: '小红书',
+    pf_nico: 'ニコニコ',
+    pf_am: 'Apple Music',
+    pf_yt: 'YouTube',
+    pf_ytm: 'YouTube Music',
+    pf_yt_mv: 'YouTube MV',
+    pf_sp: 'Spotify',
+    nav_disc: 'ディスコグラフィー',
+    menu: 'メニュー',
+    theme_auto: 'システム',
+    theme_label: 'テーマ',
+    ui_glass: 'リキッドグラス',
+    ui_classic: 'クラシック',
+    ui_section: 'デザイン',
+    theme_to_light: 'ライトモード',
+    theme_to_dark: 'ダークモード',
+    nav_releases: 'リリース',
+    nav_tracks: '楽曲',
+    nav_about: 'プロフィール',
+    nav_support: 'サポート',
+    hero_tag: '最新コラボ曲「絶対零度」· Umisamu & くれぴい & 初音ミク',
+    hero_title: '自分なりのやり方で、<br />心の中の想いを<br /><span class="grad">聴きたいと願う人のもとへ。</span>',
+    hero_desc: '中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュースを手がけ、スタイルは多様。最も純粋な感情で、心の中の想いを表現する。',
+    hero_btn1: '配信プラットフォーム',
+    hero_staff: 'スタッフ',
+    meta1: '制作楽曲',
+    meta2: 'コラボ',
+    meta3: 'ワンストップ制作',
+    meta4_value: '20万+',
+    meta_platforms: '各主要プラットフォームで配信',
+    meta4_label: '全世界再生数',
+    sec_releases: '最新リリース',
+    sec_disco: 'ディスコグラフィー',
+    disco_count: '4作品 · 2025—2026',
+    sec_more: '全作品を見る →',
+    sec_tracks: '選りすぐりの楽曲',
+    sec_links: '全プレイリスト →',
+    track1_note: 'Umisamu & 洛天依 · ポップ / 古風',
+    track2_note: '洛天依 & Umisamu · ポップ',
+    track3_note: 'Umisamu & くれぴい & 初音ミク · J-POP / エレクトロ',
+    track4_note: '洛天依 & Umisamu · 中国語版',
+    badge_excl: '網易雲独占',
+    avatar_fallback: 'Umisamu<br />VOCALOIDプロデューサー / シンガー<br /><br />avatar.jpgを配置',
+    about_title: 'うみさむ について',
+    about_p1: '00年代生まれのVOCALOIDプロデューサー、シンガー。作曲・編曲・制作の全工程を一人で担当。洛天依や初音ミクとのコラボ実績を持つ。ポップな旋律をベースに、エレクトロニックな質感と古風な世界観を融合させる。',
+    about_p2: '代表作に「余晖（残照）」「冰继（氷の継承）」「ぜったいレイド（絶対零度）」。『残照』と『氷の継承』は洛天依が歌唱し、Umisamuが作曲・制作を担当。『絶対零度』はくれぴい、初音ミクとの共作による日本語エレクトロ曲。',
+    tag1: 'ポップ',
+    tag2: 'エレクトロ',
+    tag3: '古風',
+    tag4: '作編曲',
+    tag5: 'プロデューサー',
+    sec_support: 'Umisamuを応援する',
+    card_yun: 'NetEase Music',
+    card_yun_p: 'アーティストページをフォローして、新曲の通知を受け取ろう。',
+    btn_yun: 'フォローする',
+    card_qq: 'QQ Music',
+    card_qq_p: 'QQ Musicでフォローし、プレイリストを友達にシェアしよう。',
+    btn_qq: 'QQ Musicへ',
+    card_bili: 'Bilibili',
+    card_bili_p: 'PV、調声風景、制作の裏側をBilibiliで公開中。',
+    btn_bili: 'Bilibiliへ',
+    card_yt: 'YouTube',
+    card_yt_p: 'チャンネル登録で新曲MVとメイキングをチェック。',
+    btn_yt: 'YouTubeへ',
+    card_sp: 'Spotify',
+    card_sp_p: 'Spotifyでフォローして、好きな曲をプレイリストに。',
+    btn_sp: 'Spotifyへ',
+    card_am: 'Apple Music',
+    card_am_p: 'Apple Musicでフォローして、オフラインでも聴けます。',
+    btn_am: 'Apple Musicへ',
+    card_mail: 'お問い合わせ',
+    card_mail_p: '作編曲、調声、サウンドトラックのご依頼はメールにて。',
+    btn_mail: 'メールを送る',
+    contact_title: 'コラボ / サウンドトラック / 調声',
+    footer_rights: 'All rights reserved.',
+    footer_note: 'DeepSeek で構築',
+    footer_host: 'このページは GitHub Pages で配信されています',
+    modal_title: '全作品',
+    t_coming: '（新曲準備中）',
+    t_soon: 'お楽しみに',
+    player_state: '曲をクリックして再生',
+    trial_note: '作者の権利を保護するため、このページでは <b>30秒</b> の試聴のみ提供しています。',
+    expand_more: 'すべての作品を見る',
+    expand_less: '閉じる'
   }
-  function saveLang(lang) {
-    try { localStorage.setItem(LANG_STORE_KEY, lang); } catch (e) {}
-  }
-
-  const LANG_PATH = { zh: '/', 'zh-Hant': '/zh-hant/', en: '/en/', ja: '/ja/' };
-
-  // 由地址决定语言：/en/ /ja/ /zh-hant/；根目录不强制，交给记忆和浏览器语言
-  function pathLang() {
-    const p = location.pathname.toLowerCase();
-    if (p.indexOf('/en/') === 0) return 'en';
-    if (p.indexOf('/ja/') === 0) return 'ja';
-    if (p.indexOf('/zh-hant/') === 0) return 'zh-Hant';
+};
+var currentLang = 'zh';
+var LANG_STORE_KEY = 'umisamu-lang';
+function readSavedLang() {
+  try {
+    return localStorage.getItem(LANG_STORE_KEY);
+  } catch (e) {
     return null;
   }
-
-  // 把地址切到当前语言，方便直接复制分享
-  function syncPath(lang) {
-    const target = LANG_PATH[lang] || '/';
-    if (location.pathname !== target) {
-      try { history.replaceState(null, '', target + (location.hash || '')); } catch (e) {}
-    }
-  }
-
-  // 浏览器语言猜一个：zh-TW/HK/MO/Hant → 繁；zh / zh-CN / zh-SG → 简；ja → 日；en → EN
-  function detectLang() {
-    const fromPath = pathLang();
-    if (fromPath) return fromPath;
-    const saved = readSavedLang();
-    if (saved && i18n[saved]) return saved;
-    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    for (let i = 0; i < list.length; i++) {
-      const l = String(list[i] || '').toLowerCase();
-      if (!l) continue;
-      if (/^zh-(hant|tw|hk|mo)/.test(l)) return 'zh-Hant';
-      if (/^zh-(hans|cn|sg|my)/.test(l) || l === 'zh') return 'zh';
-      if (/^ja/.test(l)) return 'ja';
-      if (/^en/.test(l)) return 'en';
-    }
-    return 'zh';
-  }
-
-  const LANG_LABEL = { zh: '中', 'zh-Hant': '繁', en: 'EN', ja: '日' };
-  const ARTIST_NAME = { zh: '林竹海寒', 'zh-Hant': '林竹海寒', ja: 'うみさむ', en: 'Umisamu' };
-  const nameOriginals = new WeakMap();
-
-  // 把页面里的英文艺名换成当前语言的名字；英文版保持 Umisamu
-  function applyArtistName() {
-    const target = ARTIST_NAME[currentLang] || 'Umisamu';
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const p = node.parentNode;
-        if (!p) return NodeFilter.FILTER_REJECT;
-        const tag = p.nodeName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    let node;
-    while ((node = walker.nextNode())) {
-      let orig = nameOriginals.get(node);
-      if (orig === undefined) { orig = node.nodeValue || ''; nameOriginals.set(node, orig); }
-      const out = target === 'Umisamu' ? orig : orig.split('Umisamu').join(target);
-      if (node.nodeValue !== out) node.nodeValue = out;
-    }
-  }
-
-  // 分语言的标题 / 分享卡片 / 图片替代文本
-  const SEO = {
-    zh: {
-      pageTitle: '林竹海寒 | 主页',
-      title: '林竹海寒 | VOCALOID 制作人',
-      desc: '林竹海寒 — 来自中国的00后VOCALOID制作人。担任作曲、编曲、制作人，风格多变。用最纯粹的情感，表达自己心中的想法。',
-      short: '来自中国的00后VOCALOID制作人。作曲、编曲、制作人，风格多变。用最纯粹的情感，表达心中的想法。',
-      imgAlt: '林竹海寒《余晖》封面',
-      site: '林竹海寒',
-      avatar: '林竹海寒的个人照片'
-    },
-    'zh-Hant': {
-      pageTitle: '林竹海寒 | 首頁',
-      title: '林竹海寒 | VOCALOID 製作人',
-      desc: '林竹海寒 — 來自中國的00後VOCALOID製作人。擔任作曲、編曲、製作人，風格多變。用最純粹的情感，表達自己心中的想法。',
-      short: '來自中國的00後VOCALOID製作人。作曲、編曲、製作人，風格多變。用最純粹的情感，表達心中的想法。',
-      imgAlt: '林竹海寒《餘暉》封面',
-      site: '林竹海寒',
-      avatar: '林竹海寒的個人照片'
-    },
-    en: {
-      pageTitle: 'Umisamu | Home',
-      title: 'Umisamu | VOCALOID Producer',
-      desc: 'Umisamu — a Gen-Z VOCALOID producer from China. Composer, arranger and producer with a versatile style, expressing the thoughts in the heart with the purest emotion.',
-      short: 'A Gen-Z VOCALOID producer from China. Composer, arranger and producer — versatile in style.',
-      imgAlt: 'Umisamu — Afterglow cover',
-      site: 'Umisamu',
-      avatar: 'Umisamu portrait'
-    },
-    ja: {
-      pageTitle: 'うみさむ | ホーム',
-      title: 'うみさむ | VOCALOIDプロデューサー',
-      desc: 'うみさむ — 中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュースを手がけ、スタイルは多様。最も純粋な感情で、心の中の想いを表現する。',
-      short: '中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュース、スタイルは多様。',
-      imgAlt: 'うみさむ「残照」ジャケット',
-      site: 'うみさむ',
-      avatar: 'うみさむの写真'
-    }
-  };
-
-  function setMeta(attr, name, value) {
-    const el = document.querySelector('meta[' + attr + '="' + name + '"]');
-    if (el) el.setAttribute('content', value);
-  }
-
-  function applySEO(lang) {
-    const s = SEO[lang] || SEO.zh;
-    document.title = s.pageTitle || s.title;
-    setMeta('name', 'description', s.desc);
-    setMeta('property', 'og:title', s.title);
-    setMeta('property', 'og:description', s.desc);
-    setMeta('property', 'og:site_name', s.site);
-    setMeta('property', 'og:image:alt', s.imgAlt);
-    setMeta('name', 'twitter:title', s.title);
-    setMeta('name', 'twitter:description', s.short);
-    const avatar = document.querySelector('.portrait img');
-    if (avatar) avatar.alt = s.avatar;
-  }
-
-  function applyLang(lang, btn) {
-    if (!i18n[lang]) return;
-    currentLang = lang;
-    window.__currentLang = lang;
-    const target = btn || document.querySelector('.lang-item[data-lang="' + lang + '"]');
-    document.querySelectorAll('.lang-item').forEach(b => b.classList.toggle('active', b === target));
-    const dict = i18n[lang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const key = el.getAttribute('data-i18n-html');
-      if (dict[key]) el.innerHTML = dict[key];
-    });
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-    applySEO(lang);
-    const cur = document.getElementById('langCurrent');
-    if (cur) cur.textContent = LANG_LABEL[lang] || '中';
-    applyArtistName();
-    const logoName = ARTIST_NAME[lang] || 'Umisamu';
-    const logoLink = document.querySelector('a.logo');
-    if (logoLink) logoLink.setAttribute('aria-label', logoName);
-    syncPath(lang);
-    const staffLinks = document.querySelectorAll('a[data-i18n="nav_staff"], a[data-staff-link]');
-    staffLinks.forEach(a => { a.href = (LANG_PATH[lang] || '/') + 'staff/'; });
-    if (window.__syncDiscoFold) window.__syncDiscoFold();
-    if (window.__fitHeroTitle) window.setTimeout(window.__fitHeroTitle, 30);
-    if (typeof window.__bdayText === 'function') window.__bdayText();
-    if (typeof window.__annText === 'function') window.__annText();
-    if (typeof window.__msgText === 'function') window.__msgText();
-  }
-
-  window.__applyLang = applyLang;
-
-  function closeLangMenu() {
-    const menu = document.getElementById('langMenu');
-    const toggle = document.getElementById('langToggle');
-    if (menu) menu.classList.remove('on');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  // 点按钮切换：切语言并记住这次的选择
-  function setLang(lang, btn) {
-    applyLang(lang, btn);
-    saveLang(lang);
-    closeLangMenu();
-  }
-
-  (function initLangMenu() {
-    const toggle = document.getElementById('langToggle');
-    const menu = document.getElementById('langMenu');
-    if (!toggle || !menu) return;
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle('on');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', closeLangMenu);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
-  })();
-
-
-  // ---- 首屏标题自适应：让最长的一行刚好撑满容器宽度 ----
-  function fitHeroTitle() {
-    var h1 = document.querySelector('.hero h1');
-    if (!h1) return;
-    h1.style.whiteSpace = '';
-    h1.style.fontSize = '';
-    if (window.innerWidth > 700) return;      // 桌面端交给 CSS
-    h1.style.whiteSpace = 'nowrap';
-    var avail = h1.clientWidth;
-    if (!avail) return;
-    var lo = 10, hi = 120, size = 40;
-    for (var i = 0; i < 16; i++) {
-      size = (lo + hi) / 2;
-      h1.style.fontSize = size + 'px';
-      if (h1.scrollWidth > avail) { hi = size; } else { lo = size; }
-    }
-    h1.style.fontSize = Math.floor(lo * 100) / 100 + 'px';
-  }
-  window.__fitHeroTitle = fitHeroTitle;
-  fitHeroTitle();
-  window.addEventListener('resize', function () { window.setTimeout(fitHeroTitle, 60); });
-
-  // ---- 主题切换：展开三档（跟随系统 / 浅色 / 深色）----
-  (function initTheme() {
-    var root = document.documentElement;
-    var tmGroup = document.getElementById('themeGroup');
-    var tmBtn = document.getElementById('themeToggle');
-    var tmMenu = document.getElementById('themeMenu');
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-    try { localStorage.removeItem('umisamu-theme'); } catch (e) {}
-    function mode() { return root.getAttribute('data-theme-mode') || 'auto'; }
-    var seg = document.getElementById('themeSeg');
-    function syncSeg(m) {
-      if (!seg) return;
-      seg.style.setProperty('--glz-index', m === 'light' ? '1' : m === 'dark' ? '2' : '0');
-      var tabs = seg.querySelectorAll('[data-tmode]');
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].setAttribute('aria-checked', tabs[i].getAttribute('data-tmode') === m ? 'true' : 'false');
-      }
-    }
-    function apply(m) {
-      root.setAttribute('data-theme-mode', m);
-      root.setAttribute('data-theme', m === 'auto' ? ((mq && mq.matches) ? 'light' : 'dark') : m);
-      try { localStorage.setItem('umisamu-theme-mode', m); } catch (e) {}
-      syncSeg(m);
-    }
-    function shut() {
-      if (!tmGroup) return;
-      tmGroup.classList.remove('open');
-      if (tmBtn) tmBtn.setAttribute('aria-expanded', 'false');
-    }
-    if (tmBtn && tmGroup) tmBtn.addEventListener('click', function () {
-      var open = tmGroup.classList.toggle('open');
-      tmBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    if (tmMenu) {
-      var opts = tmMenu.querySelectorAll('[data-tmode]');
-      for (var i = 0; i < opts.length; i++) {
-        opts[i].addEventListener('click', function () {
-          apply(this.getAttribute('data-tmode'));
-          shut();
-        });
-      }
-    }
-    syncSeg(mode());
-    if (mq) {
-      var onSys = function () { if (mode() === 'auto') apply('auto'); };
-      if (mq.addEventListener) mq.addEventListener('change', onSys);
-      else if (mq.addListener) mq.addListener(onSys);
-    }
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
-    document.addEventListener('click', function (e) {
-      if (tmGroup && tmGroup.classList.contains('open') && !tmGroup.contains(e.target)) shut();
-    });
-  })();
-
-  // ---- 侧边抽屉 ----
-  (function initDrawer() {
-    var btn = document.getElementById('burgerBtn');
-    var drawer = document.getElementById('drawer');
-    var mask = document.getElementById('drawerMask');
-    var close = document.getElementById('drawerClose');
-    if (!btn || !drawer) return;
-    function open() { drawer.classList.add('on'); mask.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true'); }
-    function shut() { drawer.classList.remove('on'); mask.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); drawer.classList.contains('on') ? shut() : open(); });
-    mask.addEventListener('click', shut);
-    if (close) close.addEventListener('click', shut);
-    drawer.querySelectorAll('.drawer-nav a').forEach(function (a) { a.addEventListener('click', shut); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
-  })();
-
-  // ---- 作品集折叠（带动效）----
-  (function initDiscoFold() {
-    var grid = document.getElementById('discoGrid');
-    var more = document.getElementById('discoMore');
-    if (!grid || !more) return;
-    var label = more.querySelector('span');
-    var items = Array.prototype.slice.call(grid.querySelectorAll('.disco-item.folded'));
-    var busy = false;
-
-    function dict() {
-      return (typeof i18n !== 'undefined' && i18n[currentLang]) || (typeof i18n !== 'undefined' ? i18n.zh : {});
-    }
-    function sync() {
-      var open = grid.classList.contains('expanded');
-      var d = dict();
-      if (label) label.textContent = open ? (d.expand_less || '收起') : (d.expand_more || '展开全部作品');
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    function expand() {
-      busy = true;
-      items.forEach(function (el, i) { foldItem(el, true, i * 70); });
-      window.setTimeout(function () { busy = false; }, 70 * items.length + 480);
-    }
-
-    function collapse() {
-      busy = true;
-      items.forEach(function (el, i) { foldItem(el, false, i * 45); });
-      window.setTimeout(function () { busy = false; }, 45 * items.length + 430);
-    }
-
-    more.addEventListener('click', function () {
-      if (busy) return;
-      var open = !grid.classList.contains('expanded');
-      grid.classList.toggle('expanded', open);
-      foldSwapLabel(more, sync);
-      if (open) { expand(); } else { collapse(); }
-    });
-
-    window.__syncDiscoFold = sync;
-    sync();
-  })();
-
-
-  // ---- 回到顶部（滚动后出现，到顶消失）----
-  (function initBackTop() {
-    var btn = document.getElementById('backTop');
-    var player = document.getElementById('playerContainer');
-    if (!btn) return;
-    var THRESHOLD = 300;
-
-    function sync() {
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var open = !!(player && player.classList.contains('on'));
-      btn.classList.toggle('show', y > THRESHOLD && !open);
-      btn.classList.toggle('lift', open);
-      var fab2 = document.getElementById('shareFab');
-      if (fab2) fab2.classList.toggle('hide', open);
-      btn.setAttribute('aria-hidden', (y > THRESHOLD && !open) ? 'false' : 'true');
-    }
-
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { sync(); ticking = false; });
-    }, { passive: true });
-    window.addEventListener('resize', sync);
-    if (player && window.MutationObserver) {
-      new MutationObserver(sync).observe(player, { attributes: true, attributeFilter: ['class'] });
-    }
-    sync();
-
-    btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    var fab = document.getElementById('shareFab');
-    if (fab) {
-      fab.addEventListener('click', function () {
-        if (window.__shareSite) window.__shareSite();
-      });
-    }
-  })();
-
-
-  // ---- 作品卡弹窗 ----
-  (function initWorkModal() {
-    var modal = document.getElementById('workModal');
-    if (!modal) return;
-    var cover = document.getElementById('wmCover');
-    var wTitle = document.getElementById('wmTitle');
-    var wMeta = document.getElementById('wmMeta');
-    var wLinks = document.getElementById('wmLinks');
-
-    // 精选作品行没有封面图，按 data-song 映射到对应发行封面
-    var COVERS = { yuhui: '/cover1.jpg', bingji: '/cover2.jpg', zero: '/cover3.jpg', zerozh: '/cover4.jpg' };
-
-    function open(item) {
-      var img = item.querySelector('.disco-cov img') || item.querySelector('.cover-img') || item.querySelector('img');
-      var nameEl = item.querySelector('.disco-info b') || item.querySelector('.name') || item.querySelector('h3');
-      var metaEl = item.querySelector('.disco-info > span') || item.querySelector('.note') || item.querySelector('.meta');
-      var linkEl = item.querySelector('.disco-links') || item.querySelector('.links') || item.querySelector('.platforms');
-      var src = img ? (img.getAttribute('src') || '') : '';
-      if (!src) {
-        var key = item.getAttribute('data-song');
-        if (key && COVERS[key]) src = COVERS[key];
-      }
-      if (cover) {
-        cover.setAttribute('src', src);
-        cover.setAttribute('alt', (nameEl ? nameEl.textContent : '') + ' cover');
-      }
-      if (wTitle) wTitle.textContent = nameEl ? nameEl.textContent : '';
-      if (wMeta) wMeta.textContent = metaEl ? metaEl.textContent : '';
-      if (wLinks) wLinks.innerHTML = linkEl ? linkEl.innerHTML : '';
-      modal.classList.add('on');
-      modal.setAttribute('aria-hidden', 'false');
-    }
-    function close() {
-      modal.classList.remove('on');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .release'), function (item) {
-      item.setAttribute('role', 'button');
-      item.setAttribute('tabindex', '0');
-      item.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;          // 平台按钮照常跳转
-        if (e.target.closest('.play-btn')) return;  // 试听按钮照常播放
-        open(item);
-      });
-      item.addEventListener('keydown', function (e) {
-        if (e.target !== item) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
-      });
-    });
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal || e.target.classList.contains('work-mask') || e.target.id === 'wmClose') close();
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  })();
-
-
-  // ---- 分享本站 ----
-  (function initShare() {
-    var btn = document.getElementById('shareBtn');
-    if (!btn) return;
-    function dict() {
-      return (typeof i18n !== 'undefined' && i18n[currentLang]) || (typeof i18n !== 'undefined' ? i18n.zh : {});
-    }
-    function fallbackCopy(url) {
-      var ta = document.createElement('textarea');
-      ta.value = url;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      if (typeof toast === 'function') toast(dict().share_copied || '链接已复制');
-    }
-    function doShare() {
-      var url = location.origin + '/';
-      var d = dict();
-      var data = { title: d.share_text || document.title, text: d.share_text || '', url: url };
-      if (navigator.share) {
-        navigator.share(data).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          if (typeof toast === 'function') toast(d.share_copied || '链接已复制');
-        }).catch(function () { fallbackCopy(url); });
-      } else {
-        fallbackCopy(url);
-      }
-    }
-    btn.addEventListener('click', doShare);
-    window.__shareSite = doShare;
-  })();
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const modal = document.getElementById('allWorksModal');
-  function openModal(){ modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
-  function closeModal(){ modal.classList.remove('active'); document.body.style.overflow = ''; }
-  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
-
-  const toastEl = document.getElementById('toast');
-  let toastTimer;
-  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), 4000); }
-
-  // ================= 终极原生音频播放逻辑 =================
-  const audio = document.getElementById('audio');
-  const playerContainer = document.getElementById('playerContainer');
-  const pTitle = document.getElementById('pTitle');
-  const pState = document.getElementById('pState');
-  const pPlay = document.getElementById('pPlay');
-  const pCover = document.getElementById('pCover');
-  const pWave = document.getElementById('pWave');
-  const wctx = pWave.getContext('2d');
-  const pProgress = document.getElementById('pProgress');
-  const pProgressFill = document.getElementById('pProgressFill');
-
-  // 波形数据：每首 64 段 RMS 包络（0-1），由 30 秒片段实际计算
-  const WAVE = {"yuhui":[0.71,0.67,0.9,0.72,0.82,0.99,0.93,0.78,0.94,0.69,0.76,0.92,0.9,0.86,0.96,0.76,0.83,0.99,0.94,0.77,0.95,0.76,0.76,0.94,0.91,0.87,0.98,0.79,0.88,1.0,0.96,0.8,0.96,0.72,0.78,0.93,0.9,0.83,0.96,0.76,0.85,0.98,0.95,0.83,0.98,0.75,0.75,0.9,0.87,0.68,0.7,0.66,0.62,0.27,0.66,0.45,0.58,0.64,0.62,0.18,0.66,0.67,0.88,0.76],"bingji":[0.2,0.18,0.86,0.71,1.0,0.96,0.95,0.93,0.87,0.87,0.96,0.95,0.9,0.96,0.74,0.96,0.95,0.89,0.96,0.74,0.94,0.93,0.93,0.97,0.84,0.87,0.99,0.93,0.95,0.9,0.85,0.95,0.9,0.94,0.96,0.75,0.95,0.89,0.92,0.95,0.85,0.89,0.89,0.93,0.93,0.89,0.79,0.88,0.97,0.99,0.99,0.72,0.87,0.94,0.96,0.93,0.86,0.77,0.91,0.98,0.97,0.94,0.63,0.96],"zero":[0.86,0.89,0.85,0.98,0.95,0.96,0.91,0.86,0.87,0.92,0.9,0.93,0.96,0.94,0.88,0.91,0.86,0.95,0.94,0.95,0.92,0.92,0.91,0.91,0.9,0.86,0.89,0.91,0.87,0.92,0.83,0.91,0.92,0.92,0.9,0.93,0.92,0.93,0.92,0.94,0.92,0.9,0.87,0.92,0.91,0.89,0.92,0.94,0.94,0.86,0.91,0.88,0.92,1.0,0.99,0.91,0.72,0.51,0.54,0.24,0.27,0.54,0.49,0.18]};
-  let waveSong = 'yuhui';
-
-  // ===== 实时频谱可视化：Web Audio AnalyserNode 驱动 =====
-  const VIS_BARS = 56;
-  const visVals = new Float32Array(VIS_BARS);
-  let actx = null, graphCtx = null, analyser = null, freqData = null, visRAF = 0, gainNode = null;
-  const FADE_SEC = 1.8;
-  let waveAccent = '#2dd4bf', colorStamp = 0;
-
-  function attachGraph(ctx) {
-    if (actx) return;
+}
+function saveLang(lang) {
+  try {
+    localStorage.setItem(LANG_STORE_KEY, lang);
+  } catch (e) {}
+}
+var LANG_PATH = {
+  zh: '/',
+  'zh-Hant': '/zh-hant/',
+  en: '/en/',
+  ja: '/ja/'
+};
+function pathLang() {
+  var p = location.pathname.toLowerCase();
+  if (p.indexOf('/en/') === 0) return 'en';
+  if (p.indexOf('/ja/') === 0) return 'ja';
+  if (p.indexOf('/zh-hant/') === 0) return 'zh-Hant';
+  return null;
+}
+function syncPath(lang) {
+  var target = LANG_PATH[lang] || '/';
+  if (location.pathname !== target) {
     try {
-      const srcNode = ctx.createMediaElementSource(audio);
-      const an = ctx.createAnalyser();
-      an.fftSize = 256;
-      an.smoothingTimeConstant = 0.78;
-      const gn = ctx.createGain();
-      // 增益在分析器前面：渐弱时频谱也跟着收下去，声音和画面一致
-      srcNode.connect(gn);
-      gn.connect(an);
-      an.connect(ctx.destination);
-      analyser = an;
-      gainNode = gn;
-      freqData = new Uint8Array(an.frequencyBinCount);
-      actx = ctx;
-      graphCtx = null;
-    } catch (e) {
-      console.warn('可视化接入失败，保留静态波形', e);
-      try { ctx.close(); } catch (e2) {}
-      if (graphCtx === ctx) graphCtx = null;
-      analyser = null; freqData = null; gainNode = null;
+      history.replaceState(null, '', target + (location.hash || ''));
+    } catch (e) {}
+  }
+}
+function detectLang() {
+  var fromPath = pathLang();
+  if (fromPath) return fromPath;
+  var saved = readSavedLang();
+  if (saved && i18n[saved]) return saved;
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < list.length; i++) {
+    var l = String(list[i] || '').toLowerCase();
+    if (!l) continue;
+    if (/^zh-(hant|tw|hk|mo)/.test(l)) return 'zh-Hant';
+    if (/^zh-(hans|cn|sg|my)/.test(l) || l === 'zh') return 'zh';
+    if (/^ja/.test(l)) return 'ja';
+    if (/^en/.test(l)) return 'en';
+  }
+  return 'zh';
+}
+var LANG_LABEL = {
+  zh: '中',
+  'zh-Hant': '繁',
+  en: 'EN',
+  ja: '日'
+};
+var ARTIST_NAME = {
+  zh: '林竹海寒',
+  'zh-Hant': '林竹海寒',
+  ja: 'うみさむ',
+  en: 'Umisamu'
+};
+var nameOriginals = new WeakMap();
+function applyArtistName() {
+  var target = ARTIST_NAME[currentLang] || 'Umisamu';
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function acceptNode(node) {
+      var p = node.parentNode;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      var tag = p.nodeName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
     }
-  }
-
-  function ensureAudioGraph() {
-    if (actx) return true;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    if (!graphCtx) {
-      try { graphCtx = new AC(); } catch (e) { return false; }
-    }
-    const ctx = graphCtx;
-    if (ctx.state === 'running') { attachGraph(ctx); return !!actx; }
-    // 起不来就立刻关掉，别挂着一个 suspended 的上下文拖住播放
-    ctx.resume().then(() => {
-      if (ctx.state === 'running') attachGraph(ctx);
-      else { try { ctx.close(); } catch (e) {} if (graphCtx === ctx) graphCtx = null; }
-    }).catch(() => {
-      try { ctx.close(); } catch (e) {}
-      if (graphCtx === ctx) graphCtx = null;
-    });
-    return false;
-  }
-
-  function drawWave() {
-    const w = pWave.clientWidth, h = pWave.clientHeight;
-    if (!w || !h) return;
-    const dpr = window.devicePixelRatio || 1;
-    const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
-    if (pWave.width !== cw || pWave.height !== ch) { pWave.width = cw; pWave.height = ch; }
-    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wctx.clearRect(0, 0, w, h);
-
-    const live = !!(analyser && !audio.paused && !audio.ended);
-    if (live) analyser.getByteFrequencyData(freqData);
-
-    const peaks = WAVE[waveSong] || [];
-    const n = VIS_BARS, padX = 14;
-    const gap = w > 420 ? 3 : 2;
-    const innerW = Math.max(1, w - padX * 2);
-    const bw = Math.max(1, (innerW - gap * (n - 1)) / n);
-    const now = (window.performance && performance.now) ? performance.now() : Date.now();
-    if (now - colorStamp > 800) {
-      const css = getComputedStyle(document.documentElement);
-      waveAccent = css.getPropertyValue('--accent').trim() || '#2dd4bf';
-      colorStamp = now;
-    }
-    const accent = waveAccent;
-    for (let i = 0; i < n; i++) {
-      let target;
-      if (live) {
-        // 低频到高频做对数映射，低频段占更多格子
-        const idx = Math.min(freqData.length - 1, Math.floor(Math.pow(i / n, 1.55) * freqData.length * 0.62) + 1);
-        // 110~255 这段才是音乐的实际动态范围，先减掉底噪再归一
-        const raw = freqData[idx] / 255;
-        const norm = Math.min(1, Math.max(0, (raw - 0.43) / 0.57));
-        target = Math.pow(norm, 0.9) * (0.9 + 0.45 * (i / n));
-      } else if (peaks.length) {
-        target = peaks[Math.min(peaks.length - 1, Math.floor(i / n * peaks.length))] * 0.9;
-      } else {
-        target = 0.15;
-      }
-      // 起得快、落得慢，看起来更像音频表
-      const ease = target > visVals[i] ? 0.45 : 0.12;
-      visVals[i] += (target - visVals[i]) * ease;
-      const v = Math.max(0, Math.min(1, visVals[i]));
-      const bh = Math.max(2, v * (h - 8));
-      const x = padX + i * (bw + gap), y = (h - bh) / 2;
-      wctx.globalAlpha = 0.35 + 0.65 * v;
-      wctx.fillStyle = accent;
-      wctx.beginPath();
-      if (wctx.roundRect) { wctx.roundRect(x, y, bw, bh, bw / 2); } else { wctx.rect(x, y, bw, bh); }
-      wctx.fill();
-    }
-    wctx.globalAlpha = 1;
-  }
-
-  // 最后 1.8 秒线性渐弱到静音
-  function applyFade() {
-    if (!gainNode || !actx) return;
-    const dur = audio.duration;
-    if (!dur || !isFinite(dur)) return;
-    const remain = dur - (audio.currentTime || 0);
-    const target = remain <= FADE_SEC ? Math.max(0, remain / FADE_SEC) : 1;
-    gainNode.gain.setTargetAtTime(target, actx.currentTime, 0.05);
-  }
-
-  function visLoop() {
-    applyFade();
-    drawWave();
-    visRAF = (audio.paused || audio.ended) ? 0 : requestAnimationFrame(visLoop);
-  }
-  function startVis() {
-    ensureAudioGraph();
-    if (!visRAF) visRAF = requestAnimationFrame(visLoop);
-  }
-  audio.addEventListener('play', startVis);
-  audio.addEventListener('pause', () => {
-    if (visRAF) { cancelAnimationFrame(visRAF); visRAF = 0; }
-    drawWave();
   });
-  audio.addEventListener('seeked', applyFade);
-
-  // ===== 进度条：与频谱分开，独立一条 =====
-  function updateProgress() {
-    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : 0;
-    const ratio = dur ? Math.min(1, (audio.currentTime || 0) / dur) : 0;
-    pProgressFill.style.width = (ratio * 100) + '%';
-    pProgress.setAttribute('aria-valuenow', Math.round(ratio * 100));
-  }
-
-  function seekFromEvent(e) {
-    const r = pProgress.getBoundingClientRect();
-    const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
-    const ratio = Math.min(1, Math.max(0, (pt.clientX - r.left) / Math.max(1, r.width)));
-    if (audio.duration && isFinite(audio.duration)) { audio.currentTime = ratio * audio.duration; updateProgress(); }
-  }
-
-  pProgress.addEventListener('click', seekFromEvent);
-  pProgress.addEventListener('touchstart', seekFromEvent, { passive: true });
-  audio.addEventListener('loadedmetadata', updateProgress);
-  window.addEventListener('resize', drawWave);
-  
-  const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-  const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
-
-  // 网易云音频接口（无需 iframe，绕过安全策略）
-  const songDB = {
-    'yuhui': { id: '3352827791', src: 'audio/yuhui.mp3?v=3', title: '余晖', cover: 'cover1.jpg' }, 
-    'bingji': { id: '3321646501', src: 'audio/bingji.mp3?v=3', title: '冰继', cover: 'cover2.jpg' }, 
-    'zero': { id: '3425565619', src: 'audio/zero.mp3?v=3', title: 'ぜったいレイド（绝对零度）', cover: 'cover3.jpg' }, 
-    'zerozh': { id: '3425001706', src: 'audio/zero-zh.mp3?v=1', title: '绝对零度（中文版）', cover: 'cover4.jpg' } 
-  };
-
-  function playTrack(songKey) {
-    const song = songDB[songKey];
-    if (!song || !song.src) {
-      toast(currentLang === 'zh' ? '这首暂无外链配置' : currentLang === 'zh-Hant' ? '這首暫無外鏈設定' : 'No embed link');
-      return;
+  var node;
+  while (node = walker.nextNode()) {
+    var orig = nameOriginals.get(node);
+    if (orig === undefined) {
+      orig = node.nodeValue || '';
+      nameOriginals.set(node, orig);
     }
-
-    // 直接使用网易云音频流直链
-    // 本地托管，不依赖网易云直链（防盗链/限流都不影响）
-    audio.src = song.src;
-    pTitle.textContent = song.title;
-    waveSong = songKey;
-    if (song.cover) {
-      pCover.src = song.cover;
-      pCover.classList.add('on');
+    var out = target === 'Umisamu' ? orig : orig.split('Umisamu').join(target);
+    if (node.nodeValue !== out) node.nodeValue = out;
+  }
+}
+var SEO = {
+  zh: {
+    pageTitle: '林竹海寒 | 主页',
+    title: '林竹海寒 | VOCALOID 制作人',
+    desc: '林竹海寒 — 来自中国的00后VOCALOID制作人。担任作曲、编曲、制作人，风格多变。用最纯粹的情感，表达自己心中的想法。',
+    short: '来自中国的00后VOCALOID制作人。作曲、编曲、制作人，风格多变。用最纯粹的情感，表达心中的想法。',
+    imgAlt: '林竹海寒《余晖》封面',
+    site: '林竹海寒',
+    avatar: '林竹海寒的个人照片'
+  },
+  'zh-Hant': {
+    pageTitle: '林竹海寒 | 首頁',
+    title: '林竹海寒 | VOCALOID 製作人',
+    desc: '林竹海寒 — 來自中國的00後VOCALOID製作人。擔任作曲、編曲、製作人，風格多變。用最純粹的情感，表達自己心中的想法。',
+    short: '來自中國的00後VOCALOID製作人。作曲、編曲、製作人，風格多變。用最純粹的情感，表達心中的想法。',
+    imgAlt: '林竹海寒《餘暉》封面',
+    site: '林竹海寒',
+    avatar: '林竹海寒的個人照片'
+  },
+  en: {
+    pageTitle: 'Umisamu | Home',
+    title: 'Umisamu | VOCALOID Producer',
+    desc: 'Umisamu — a Gen-Z VOCALOID producer from China. Composer, arranger and producer with a versatile style, expressing the thoughts in the heart with the purest emotion.',
+    short: 'A Gen-Z VOCALOID producer from China. Composer, arranger and producer — versatile in style.',
+    imgAlt: 'Umisamu — Afterglow cover',
+    site: 'Umisamu',
+    avatar: 'Umisamu portrait'
+  },
+  ja: {
+    pageTitle: 'うみさむ | ホーム',
+    title: 'うみさむ | VOCALOIDプロデューサー',
+    desc: 'うみさむ — 中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュースを手がけ、スタイルは多様。最も純粋な感情で、心の中の想いを表現する。',
+    short: '中国出身の2000年代生まれのVOCALOIDプロデューサー。作編曲・プロデュース、スタイルは多様。',
+    imgAlt: 'うみさむ「残照」ジャケット',
+    site: 'うみさむ',
+    avatar: 'うみさむの写真'
+  }
+};
+function setMeta(attr, name, value) {
+  var el = document.querySelector('meta[' + attr + '="' + name + '"]');
+  if (el) el.setAttribute('content', value);
+}
+function applySEO(lang) {
+  var s = SEO[lang] || SEO.zh;
+  document.title = s.pageTitle || s.title;
+  setMeta('name', 'description', s.desc);
+  setMeta('property', 'og:title', s.title);
+  setMeta('property', 'og:description', s.desc);
+  setMeta('property', 'og:site_name', s.site);
+  setMeta('property', 'og:image:alt', s.imgAlt);
+  setMeta('name', 'twitter:title', s.title);
+  setMeta('name', 'twitter:description', s.short);
+  var avatar = document.querySelector('.portrait img');
+  if (avatar) avatar.alt = s.avatar;
+}
+function applyLang(lang, btn) {
+  if (!i18n[lang]) return;
+  currentLang = lang;
+  window.__currentLang = lang;
+  var target = btn || document.querySelector('.lang-item[data-lang="' + lang + '"]');
+  document.querySelectorAll('.lang-item').forEach(function (b) {
+    return b.classList.toggle('active', b === target);
+  });
+  var dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+    var key = el.getAttribute('data-i18n-html');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  applySEO(lang);
+  var cur = document.getElementById('langCurrent');
+  if (cur) cur.textContent = LANG_LABEL[lang] || '中';
+  applyArtistName();
+  var logoName = ARTIST_NAME[lang] || 'Umisamu';
+  var logoLink = document.querySelector('a.logo');
+  if (logoLink) logoLink.setAttribute('aria-label', logoName);
+  syncPath(lang);
+  var staffLinks = document.querySelectorAll('a[data-i18n="nav_staff"], a[data-staff-link]');
+  staffLinks.forEach(function (a) {
+    a.href = (LANG_PATH[lang] || '/') + 'staff/';
+  });
+  if (window.__syncDiscoFold) window.__syncDiscoFold();
+  if (window.__fitHeroTitle) window.setTimeout(window.__fitHeroTitle, 30);
+  if (typeof window.__bdayText === 'function') window.__bdayText();
+  if (typeof window.__annText === 'function') window.__annText();
+  if (typeof window.__msgText === 'function') window.__msgText();
+}
+window.__applyLang = applyLang;
+function closeLangMenu() {
+  var menu = document.getElementById('langMenu');
+  var toggle = document.getElementById('langToggle');
+  if (menu) menu.classList.remove('on');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+}
+function setLang(lang, btn) {
+  applyLang(lang, btn);
+  saveLang(lang);
+  closeLangMenu();
+}
+(function initLangMenu() {
+  var toggle = document.getElementById('langToggle');
+  var menu = document.getElementById('langMenu');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.classList.toggle('on');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', closeLangMenu);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLangMenu();
+  });
+})();
+function fitHeroTitle() {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1) return;
+  h1.style.whiteSpace = '';
+  h1.style.fontSize = '';
+  if (window.innerWidth > 700) return;
+  h1.style.whiteSpace = 'nowrap';
+  var avail = h1.clientWidth;
+  if (!avail) return;
+  var lo = 10,
+    hi = 120,
+    size = 40;
+  for (var i = 0; i < 16; i++) {
+    size = (lo + hi) / 2;
+    h1.style.fontSize = size + 'px';
+    if (h1.scrollWidth > avail) {
+      hi = size;
     } else {
-      pCover.classList.remove('on');
-      pCover.removeAttribute('src');
+      lo = size;
     }
-    
-    for (let i = 0; i < VIS_BARS; i++) visVals[i] = 0;
-    playerContainer.classList.add('on');
-    pProgressFill.style.width = '0%';
-    requestAnimationFrame(drawWave);
-    
-    audio.play().then(() => {
+  }
+  h1.style.fontSize = Math.floor(lo * 100) / 100 + 'px';
+}
+window.__fitHeroTitle = fitHeroTitle;
+fitHeroTitle();
+window.addEventListener('resize', function () {
+  window.setTimeout(fitHeroTitle, 60);
+});
+(function initTheme() {
+  var root = document.documentElement;
+  var tmGroup = document.getElementById('themeGroup');
+  var tmBtn = document.getElementById('themeToggle');
+  var tmMenu = document.getElementById('themeMenu');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  try {
+    localStorage.removeItem('umisamu-theme');
+  } catch (e) {}
+  function mode() {
+    return root.getAttribute('data-theme-mode') || 'auto';
+  }
+  var seg = document.getElementById('themeSeg');
+  function syncSeg(m) {
+    if (!seg) return;
+    seg.style.setProperty('--glz-index', m === 'light' ? '1' : m === 'dark' ? '2' : '0');
+    var tabs = seg.querySelectorAll('[data-tmode]');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-checked', tabs[i].getAttribute('data-tmode') === m ? 'true' : 'false');
+    }
+  }
+  function apply(m) {
+    root.setAttribute('data-theme-mode', m);
+    root.setAttribute('data-theme', m === 'auto' ? mq && mq.matches ? 'light' : 'dark' : m);
+    try {
+      localStorage.setItem('umisamu-theme-mode', m);
+    } catch (e) {}
+    syncSeg(m);
+  }
+  function shut() {
+    if (!tmGroup) return;
+    tmGroup.classList.remove('open');
+    if (tmBtn) tmBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (tmBtn && tmGroup) tmBtn.addEventListener('click', function () {
+    var open = tmGroup.classList.toggle('open');
+    tmBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  if (tmMenu) {
+    var opts = tmMenu.querySelectorAll('[data-tmode]');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].addEventListener('click', function () {
+        apply(this.getAttribute('data-tmode'));
+        shut();
+      });
+    }
+  }
+  syncSeg(mode());
+  if (mq) {
+    var onSys = function onSys() {
+      if (mode() === 'auto') apply('auto');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSys);else if (mq.addListener) mq.addListener(onSys);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') shut();
+  });
+  document.addEventListener('click', function (e) {
+    if (tmGroup && tmGroup.classList.contains('open') && !tmGroup.contains(e.target)) shut();
+  });
+})();
+(function initDrawer() {
+  var btn = document.getElementById('burgerBtn');
+  var drawer = document.getElementById('drawer');
+  var mask = document.getElementById('drawerMask');
+  var close = document.getElementById('drawerClose');
+  if (!btn || !drawer) return;
+  function open() {
+    drawer.classList.add('on');
+    mask.classList.add('on');
+    drawer.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function shut() {
+    drawer.classList.remove('on');
+    mask.classList.remove('on');
+    drawer.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    drawer.classList.contains('on') ? shut() : open();
+  });
+  mask.addEventListener('click', shut);
+  if (close) close.addEventListener('click', shut);
+  drawer.querySelectorAll('.drawer-nav a').forEach(function (a) {
+    a.addEventListener('click', shut);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') shut();
+  });
+})();
+(function initDiscoFold() {
+  var grid = document.getElementById('discoGrid');
+  var more = document.getElementById('discoMore');
+  if (!grid || !more) return;
+  var label = more.querySelector('span');
+  var items = Array.prototype.slice.call(grid.querySelectorAll('.disco-item.folded'));
+  var busy = false;
+  function dict() {
+    return typeof i18n !== 'undefined' && i18n[currentLang] || (typeof i18n !== 'undefined' ? i18n.zh : {});
+  }
+  function sync() {
+    var open = grid.classList.contains('expanded');
+    var d = dict();
+    if (label) label.textContent = open ? d.expand_less || '收起' : d.expand_more || '展开全部作品';
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function expand() {
+    busy = true;
+    items.forEach(function (el, i) {
+      foldItem(el, true, i * 70);
+    });
+    window.setTimeout(function () {
+      busy = false;
+    }, 70 * items.length + 480);
+  }
+  function collapse() {
+    busy = true;
+    items.forEach(function (el, i) {
+      foldItem(el, false, i * 45);
+    });
+    window.setTimeout(function () {
+      busy = false;
+    }, 45 * items.length + 430);
+  }
+  more.addEventListener('click', function () {
+    if (busy) return;
+    var open = !grid.classList.contains('expanded');
+    grid.classList.toggle('expanded', open);
+    foldSwapLabel(more, sync);
+    if (open) {
+      expand();
+    } else {
+      collapse();
+    }
+  });
+  window.__syncDiscoFold = sync;
+  sync();
+})();
+(function initBackTop() {
+  var btn = document.getElementById('backTop');
+  var player = document.getElementById('playerContainer');
+  if (!btn) return;
+  var THRESHOLD = 300;
+  function sync() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var open = !!(player && player.classList.contains('on'));
+    btn.classList.toggle('show', y > THRESHOLD && !open);
+    btn.classList.toggle('lift', open);
+    var fab2 = document.getElementById('shareFab');
+    if (fab2) fab2.classList.toggle('hide', open);
+    btn.setAttribute('aria-hidden', y > THRESHOLD && !open ? 'false' : 'true');
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      sync();
+      ticking = false;
+    });
+  }, {
+    passive: true
+  });
+  window.addEventListener('resize', sync);
+  if (player && window.MutationObserver) {
+    new MutationObserver(sync).observe(player, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+  var fab = document.getElementById('shareFab');
+  if (fab) {
+    fab.addEventListener('click', function () {
+      if (window.__shareSite) window.__shareSite();
+    });
+  }
+})();
+(function initWorkModal() {
+  var modal = document.getElementById('workModal');
+  if (!modal) return;
+  var cover = document.getElementById('wmCover');
+  var wTitle = document.getElementById('wmTitle');
+  var wMeta = document.getElementById('wmMeta');
+  var wLinks = document.getElementById('wmLinks');
+  var COVERS = {
+    yuhui: '/cover1.jpg',
+    bingji: '/cover2.jpg',
+    zero: '/cover3.jpg',
+    zerozh: '/cover4.jpg'
+  };
+  function open(item) {
+    var img = item.querySelector('.disco-cov img') || item.querySelector('.cover-img') || item.querySelector('img');
+    var nameEl = item.querySelector('.disco-info b') || item.querySelector('.name') || item.querySelector('h3');
+    var metaEl = item.querySelector('.disco-info > span') || item.querySelector('.note') || item.querySelector('.meta');
+    var linkEl = item.querySelector('.disco-links') || item.querySelector('.links') || item.querySelector('.platforms');
+    var src = img ? img.getAttribute('src') || '' : '';
+    if (!src) {
+      var key = item.getAttribute('data-song');
+      if (key && COVERS[key]) src = COVERS[key];
+    }
+    if (cover) {
+      cover.setAttribute('src', src);
+      cover.setAttribute('alt', (nameEl ? nameEl.textContent : '') + ' cover');
+    }
+    if (wTitle) wTitle.textContent = nameEl ? nameEl.textContent : '';
+    if (wMeta) wMeta.textContent = metaEl ? metaEl.textContent : '';
+    if (wLinks) wLinks.innerHTML = linkEl ? linkEl.innerHTML : '';
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.disco-item, .release'), function (item) {
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (e.target.closest('.play-btn')) return;
+      open(item);
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.target !== item) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(item);
+      }
+    });
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal || e.target.classList.contains('work-mask') || e.target.id === 'wmClose') close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+(function initShare() {
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+  function dict() {
+    return typeof i18n !== 'undefined' && i18n[currentLang] || (typeof i18n !== 'undefined' ? i18n.zh : {});
+  }
+  function fallbackCopy(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+    if (typeof toast === 'function') toast(dict().share_copied || '链接已复制');
+  }
+  function doShare() {
+    var url = location.origin + '/';
+    var d = dict();
+    var data = {
+      title: d.share_text || document.title,
+      text: d.share_text || '',
+      url: url
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        if (typeof toast === 'function') toast(d.share_copied || '链接已复制');
+      }).catch(function () {
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  btn.addEventListener('click', doShare);
+  window.__shareSite = doShare;
+})();
+document.getElementById('year').textContent = new Date().getFullYear();
+if (typeof IntersectionObserver !== 'undefined') {
+  document.documentElement.setAttribute('data-reveal-ready', '1');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    return io.observe(el);
+  });
+} else {
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    return el.classList.add('in');
+  });
+}
+var modal = document.getElementById('allWorksModal');
+function openModal() {
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+modal.addEventListener('click', function (e) {
+  if (e.target === modal) closeModal();
+});
+var toastEl = document.getElementById('toast');
+var toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    return toastEl.classList.remove('on');
+  }, 4000);
+}
+var audio = document.getElementById('audio');
+var playerContainer = document.getElementById('playerContainer');
+var pTitle = document.getElementById('pTitle');
+var pState = document.getElementById('pState');
+var pPlay = document.getElementById('pPlay');
+var pCover = document.getElementById('pCover');
+var pWave = document.getElementById('pWave');
+var wctx = pWave.getContext('2d');
+var pProgress = document.getElementById('pProgress');
+var pProgressFill = document.getElementById('pProgressFill');
+var WAVE = {
+  "yuhui": [0.71, 0.67, 0.9, 0.72, 0.82, 0.99, 0.93, 0.78, 0.94, 0.69, 0.76, 0.92, 0.9, 0.86, 0.96, 0.76, 0.83, 0.99, 0.94, 0.77, 0.95, 0.76, 0.76, 0.94, 0.91, 0.87, 0.98, 0.79, 0.88, 1.0, 0.96, 0.8, 0.96, 0.72, 0.78, 0.93, 0.9, 0.83, 0.96, 0.76, 0.85, 0.98, 0.95, 0.83, 0.98, 0.75, 0.75, 0.9, 0.87, 0.68, 0.7, 0.66, 0.62, 0.27, 0.66, 0.45, 0.58, 0.64, 0.62, 0.18, 0.66, 0.67, 0.88, 0.76],
+  "bingji": [0.2, 0.18, 0.86, 0.71, 1.0, 0.96, 0.95, 0.93, 0.87, 0.87, 0.96, 0.95, 0.9, 0.96, 0.74, 0.96, 0.95, 0.89, 0.96, 0.74, 0.94, 0.93, 0.93, 0.97, 0.84, 0.87, 0.99, 0.93, 0.95, 0.9, 0.85, 0.95, 0.9, 0.94, 0.96, 0.75, 0.95, 0.89, 0.92, 0.95, 0.85, 0.89, 0.89, 0.93, 0.93, 0.89, 0.79, 0.88, 0.97, 0.99, 0.99, 0.72, 0.87, 0.94, 0.96, 0.93, 0.86, 0.77, 0.91, 0.98, 0.97, 0.94, 0.63, 0.96],
+  "zero": [0.86, 0.89, 0.85, 0.98, 0.95, 0.96, 0.91, 0.86, 0.87, 0.92, 0.9, 0.93, 0.96, 0.94, 0.88, 0.91, 0.86, 0.95, 0.94, 0.95, 0.92, 0.92, 0.91, 0.91, 0.9, 0.86, 0.89, 0.91, 0.87, 0.92, 0.83, 0.91, 0.92, 0.92, 0.9, 0.93, 0.92, 0.93, 0.92, 0.94, 0.92, 0.9, 0.87, 0.92, 0.91, 0.89, 0.92, 0.94, 0.94, 0.86, 0.91, 0.88, 0.92, 1.0, 0.99, 0.91, 0.72, 0.51, 0.54, 0.24, 0.27, 0.54, 0.49, 0.18]
+};
+var waveSong = 'yuhui';
+var VIS_BARS = 56;
+var visVals = new Float32Array(VIS_BARS);
+var actx = null,
+  graphCtx = null,
+  analyser = null,
+  freqData = null,
+  visRAF = 0,
+  gainNode = null;
+var FADE_SEC = 1.8;
+var waveAccent = '#2dd4bf',
+  colorStamp = 0;
+function attachGraph(ctx) {
+  if (actx) return;
+  try {
+    var srcNode = ctx.createMediaElementSource(audio);
+    var an = ctx.createAnalyser();
+    an.fftSize = 256;
+    an.smoothingTimeConstant = 0.78;
+    var gn = ctx.createGain();
+    srcNode.connect(gn);
+    gn.connect(an);
+    an.connect(ctx.destination);
+    analyser = an;
+    gainNode = gn;
+    freqData = new Uint8Array(an.frequencyBinCount);
+    actx = ctx;
+    graphCtx = null;
+  } catch (e) {
+    console.warn('可视化接入失败，保留静态波形', e);
+    try {
+      ctx.close();
+    } catch (e2) {}
+    if (graphCtx === ctx) graphCtx = null;
+    analyser = null;
+    freqData = null;
+    gainNode = null;
+  }
+}
+function ensureAudioGraph() {
+  if (actx) return true;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  if (!graphCtx) {
+    try {
+      graphCtx = new AC();
+    } catch (e) {
+      return false;
+    }
+  }
+  var ctx = graphCtx;
+  if (ctx.state === 'running') {
+    attachGraph(ctx);
+    return !!actx;
+  }
+  ctx.resume().then(function () {
+    if (ctx.state === 'running') attachGraph(ctx);else {
+      try {
+        ctx.close();
+      } catch (e) {}
+      if (graphCtx === ctx) graphCtx = null;
+    }
+  }).catch(function () {
+    try {
+      ctx.close();
+    } catch (e) {}
+    if (graphCtx === ctx) graphCtx = null;
+  });
+  return false;
+}
+function drawWave() {
+  var w = pWave.clientWidth,
+    h = pWave.clientHeight;
+  if (!w || !h) return;
+  var dpr = window.devicePixelRatio || 1;
+  var cw = Math.round(w * dpr),
+    ch = Math.round(h * dpr);
+  if (pWave.width !== cw || pWave.height !== ch) {
+    pWave.width = cw;
+    pWave.height = ch;
+  }
+  wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  wctx.clearRect(0, 0, w, h);
+  var live = !!(analyser && !audio.paused && !audio.ended);
+  if (live) analyser.getByteFrequencyData(freqData);
+  var peaks = WAVE[waveSong] || [];
+  var n = VIS_BARS,
+    padX = 14;
+  var gap = w > 420 ? 3 : 2;
+  var innerW = Math.max(1, w - padX * 2);
+  var bw = Math.max(1, (innerW - gap * (n - 1)) / n);
+  var now = window.performance && performance.now ? performance.now() : Date.now();
+  if (now - colorStamp > 800) {
+    var css = getComputedStyle(document.documentElement);
+    waveAccent = css.getPropertyValue('--accent').trim() || '#2dd4bf';
+    colorStamp = now;
+  }
+  var accent = waveAccent;
+  for (var i = 0; i < n; i++) {
+    var target = void 0;
+    if (live) {
+      var idx = Math.min(freqData.length - 1, Math.floor(Math.pow(i / n, 1.55) * freqData.length * 0.62) + 1);
+      var raw = freqData[idx] / 255;
+      var norm = Math.min(1, Math.max(0, (raw - 0.43) / 0.57));
+      target = Math.pow(norm, 0.9) * (0.9 + 0.45 * (i / n));
+    } else if (peaks.length) {
+      target = peaks[Math.min(peaks.length - 1, Math.floor(i / n * peaks.length))] * 0.9;
+    } else {
+      target = 0.15;
+    }
+    var ease = target > visVals[i] ? 0.45 : 0.12;
+    visVals[i] += (target - visVals[i]) * ease;
+    var v = Math.max(0, Math.min(1, visVals[i]));
+    var bh = Math.max(2, v * (h - 8));
+    var x = padX + i * (bw + gap),
+      y = (h - bh) / 2;
+    wctx.globalAlpha = 0.35 + 0.65 * v;
+    wctx.fillStyle = accent;
+    wctx.beginPath();
+    if (wctx.roundRect) {
+      wctx.roundRect(x, y, bw, bh, bw / 2);
+    } else {
+      wctx.rect(x, y, bw, bh);
+    }
+    wctx.fill();
+  }
+  wctx.globalAlpha = 1;
+}
+function applyFade() {
+  if (!gainNode || !actx) return;
+  var dur = audio.duration;
+  if (!dur || !isFinite(dur)) return;
+  var remain = dur - (audio.currentTime || 0);
+  var target = remain <= FADE_SEC ? Math.max(0, remain / FADE_SEC) : 1;
+  gainNode.gain.setTargetAtTime(target, actx.currentTime, 0.05);
+}
+function visLoop() {
+  applyFade();
+  drawWave();
+  visRAF = audio.paused || audio.ended ? 0 : requestAnimationFrame(visLoop);
+}
+function startVis() {
+  ensureAudioGraph();
+  if (!visRAF) visRAF = requestAnimationFrame(visLoop);
+}
+audio.addEventListener('play', startVis);
+audio.addEventListener('pause', function () {
+  if (visRAF) {
+    cancelAnimationFrame(visRAF);
+    visRAF = 0;
+  }
+  drawWave();
+});
+audio.addEventListener('seeked', applyFade);
+function updateProgress() {
+  var dur = audio.duration && isFinite(audio.duration) ? audio.duration : 0;
+  var ratio = dur ? Math.min(1, (audio.currentTime || 0) / dur) : 0;
+  pProgressFill.style.width = ratio * 100 + '%';
+  pProgress.setAttribute('aria-valuenow', Math.round(ratio * 100));
+}
+function seekFromEvent(e) {
+  var r = pProgress.getBoundingClientRect();
+  var pt = e.touches && e.touches[0] ? e.touches[0] : e;
+  var ratio = Math.min(1, Math.max(0, (pt.clientX - r.left) / Math.max(1, r.width)));
+  if (audio.duration && isFinite(audio.duration)) {
+    audio.currentTime = ratio * audio.duration;
+    updateProgress();
+  }
+}
+pProgress.addEventListener('click', seekFromEvent);
+pProgress.addEventListener('touchstart', seekFromEvent, {
+  passive: true
+});
+audio.addEventListener('loadedmetadata', updateProgress);
+window.addEventListener('resize', drawWave);
+var ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+var songDB = {
+  'yuhui': {
+    id: '3352827791',
+    src: 'audio/yuhui.mp3?v=3',
+    title: '余晖',
+    cover: 'cover1.jpg'
+  },
+  'bingji': {
+    id: '3321646501',
+    src: 'audio/bingji.mp3?v=3',
+    title: '冰继',
+    cover: 'cover2.jpg'
+  },
+  'zero': {
+    id: '3425565619',
+    src: 'audio/zero.mp3?v=3',
+    title: 'ぜったいレイド（绝对零度）',
+    cover: 'cover3.jpg'
+  },
+  'zerozh': {
+    id: '3425001706',
+    src: 'audio/zero-zh.mp3?v=1',
+    title: '绝对零度（中文版）',
+    cover: 'cover4.jpg'
+  }
+};
+function playTrack(songKey) {
+  var song = songDB[songKey];
+  if (!song || !song.src) {
+    toast(currentLang === 'zh' ? '这首暂无外链配置' : currentLang === 'zh-Hant' ? '這首暫無外鏈設定' : 'No embed link');
+    return;
+  }
+  audio.src = song.src;
+  pTitle.textContent = song.title;
+  waveSong = songKey;
+  if (song.cover) {
+    pCover.src = song.cover;
+    pCover.classList.add('on');
+  } else {
+    pCover.classList.remove('on');
+    pCover.removeAttribute('src');
+  }
+  for (var i = 0; i < VIS_BARS; i++) visVals[i] = 0;
+  playerContainer.classList.add('on');
+  pProgressFill.style.width = '0%';
+  requestAnimationFrame(drawWave);
+  audio.play().then(function () {
+    pPlay.innerHTML = ICON_PAUSE;
+    pState.textContent = 'Playing...';
+  }).catch(function (err) {
+    console.error("播放失败", err);
+    pState.textContent = '加载失败';
+    pPlay.innerHTML = ICON_PLAY;
+  });
+}
+document.querySelectorAll('.play-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    playTrack(btn.dataset.song);
+  });
+});
+function playFromModal(songKey) {
+  closeModal();
+  playTrack(songKey);
+}
+pPlay.addEventListener('click', function () {
+  if (audio.paused) {
+    audio.play().then(function () {
       pPlay.innerHTML = ICON_PAUSE;
       pState.textContent = 'Playing...';
-    }).catch((err) => {
-      console.error("播放失败", err);
-      pState.textContent = '加载失败';
-      pPlay.innerHTML = ICON_PLAY;
-    });
-  }
-
-  // 绑定按钮事件
-  document.querySelectorAll('.play-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      playTrack(btn.dataset.song);
-    });
-  });
-
-  function playFromModal(songKey) {
-    closeModal();
-    playTrack(songKey);
-  }
-
-  // 控制条逻辑
-  pPlay.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play().then(() => {
-        pPlay.innerHTML = ICON_PAUSE;
-        pState.textContent = 'Playing...';
-      }).catch(() => {});
-    } else {
-      audio.pause();
-      pPlay.innerHTML = ICON_PLAY;
-      pState.textContent = 'Paused';
-    }
-  });
-
-  document.getElementById('pClose').addEventListener('click', () => {
-    playerContainer.classList.remove('on');
+    }).catch(function () {});
+  } else {
     audio.pause();
     pPlay.innerHTML = ICON_PLAY;
-  });
-
-  // 进度：波形负责动，进度条负责走
-  audio.addEventListener('timeupdate', drawWave);
-
-  audio.addEventListener('ended', () => {
-    pPlay.innerHTML = ICON_PLAY;
-    pState.textContent = currentLang === 'zh' ? '试听结束' : currentLang === 'zh-Hant' ? '試聽結束' : currentLang === 'en' ? 'Preview ended' : '試聴終了';
-    drawWave();
-    updateProgress();
-  });
-  // ================= 实时歌词 =================
-  let lyricDB = null;
-  let lyricNodes = [];
-  let activeLyric = -1;
-
-  function lyricLabel(){
-    return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : currentLang === "zh" ? "歌词" : "歌詞";
+    pState.textContent = 'Paused';
   }
-
-  async function ensureLyrics(){
-    if (lyricDB) return lyricDB;
-    try {
-      const res = await fetch("lyrics.json", { cache: "no-cache" });
-      lyricDB = res.ok ? await res.json() : {};
-    } catch (e) {
-      lyricDB = {};
-    }
-    return lyricDB;
+});
+document.getElementById('pClose').addEventListener('click', function () {
+  playerContainer.classList.remove('on');
+  audio.pause();
+  pPlay.innerHTML = ICON_PLAY;
+});
+audio.addEventListener('timeupdate', drawWave);
+audio.addEventListener('ended', function () {
+  pPlay.innerHTML = ICON_PLAY;
+  pState.textContent = currentLang === 'zh' ? '试听结束' : currentLang === 'zh-Hant' ? '試聽結束' : currentLang === 'en' ? 'Preview ended' : '試聴終了';
+  drawWave();
+  updateProgress();
+});
+var lyricDB = null;
+var lyricNodes = [];
+var activeLyric = -1;
+function lyricLabel() {
+  return currentLang === "en" ? "Lyrics" : currentLang === "ja" ? "歌詞" : currentLang === "zh" ? "歌词" : "歌詞";
+}
+function ensureLyrics() {
+  return _ensureLyrics.apply(this, arguments);
+}
+function _ensureLyrics() {
+  _ensureLyrics = _asyncToGenerator(_regenerator().m(function _callee() {
+    var res, _t, _t2;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          if (!lyricDB) {
+            _context.n = 1;
+            break;
+          }
+          return _context.a(2, lyricDB);
+        case 1:
+          _context.p = 1;
+          _context.n = 2;
+          return fetch("lyrics.json", {
+            cache: "no-cache"
+          });
+        case 2:
+          res = _context.v;
+          if (!res.ok) {
+            _context.n = 4;
+            break;
+          }
+          _context.n = 3;
+          return res.json();
+        case 3:
+          _t = _context.v;
+          _context.n = 5;
+          break;
+        case 4:
+          _t = {};
+        case 5:
+          lyricDB = _t;
+          _context.n = 7;
+          break;
+        case 6:
+          _context.p = 6;
+          _t2 = _context.v;
+          lyricDB = {};
+        case 7:
+          return _context.a(2, lyricDB);
+      }
+    }, _callee, null, [[1, 6]]);
+  }));
+  return _ensureLyrics.apply(this, arguments);
+}
+function setLyrics(_x, _x2) {
+  return _setLyrics.apply(this, arguments);
+}
+function _setLyrics() {
+  _setLyrics = _asyncToGenerator(_regenerator().m(function _callee2(key, title) {
+    var body, db;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.n) {
+        case 0:
+          body = document.getElementById("lyricsBody");
+          document.getElementById("lyricsTitle").textContent = title + " · " + lyricLabel();
+          body.innerHTML = "";
+          lyricNodes = [];
+          activeLyric = -1;
+          _context2.n = 1;
+          return ensureLyrics();
+        case 1:
+          db = _context2.v;
+          (db[key] || []).forEach(function (_ref) {
+            var _ref2 = _slicedToArray(_ref, 2),
+              t = _ref2[0],
+              text = _ref2[1];
+            var line = document.createElement("div");
+            line.className = "lyric-line";
+            line.textContent = text;
+            line.dataset.t = t;
+            line.addEventListener("click", function () {
+              audio.currentTime = t;
+              if (audio.paused) audio.play().catch(function () {});
+            });
+            body.appendChild(line);
+            lyricNodes.push(line);
+          });
+          body.scrollTop = 0;
+        case 2:
+          return _context2.a(2);
+      }
+    }, _callee2);
+  }));
+  return _setLyrics.apply(this, arguments);
+}
+function syncLyrics() {
+  if (!lyricNodes.length) return;
+  var now = audio.currentTime;
+  var idx = -1;
+  for (var i = 0; i < lyricNodes.length; i++) {
+    if (parseFloat(lyricNodes[i].dataset.t) <= now + 0.15) idx = i;else break;
   }
-
-  async function setLyrics(key, title){
-    const body = document.getElementById("lyricsBody");
-    document.getElementById("lyricsTitle").textContent = title + " · " + lyricLabel();
-    body.innerHTML = "";
-    lyricNodes = [];
-    activeLyric = -1;
-    const db = await ensureLyrics();
-    (db[key] || []).forEach(([t, text]) => {
-      const line = document.createElement("div");
-      line.className = "lyric-line";
-      line.textContent = text;
-      line.dataset.t = t;
-      line.addEventListener("click", () => {
-        audio.currentTime = t;
-        if (audio.paused) audio.play().catch(() => {});
-      });
-      body.appendChild(line);
-      lyricNodes.push(line);
+  if (idx === activeLyric) return;
+  if (lyricNodes[activeLyric]) lyricNodes[activeLyric].classList.remove("active");
+  activeLyric = idx;
+  var line = lyricNodes[idx];
+  if (!line) return;
+  line.classList.add("active");
+  var layer = document.getElementById("lyricsLayer");
+  if (layer.classList.contains("on")) {
+    var body = document.getElementById("lyricsBody");
+    body.scrollTo({
+      top: line.offsetTop - body.clientHeight / 2 + line.clientHeight / 2,
+      behavior: "smooth"
     });
-    body.scrollTop = 0;
   }
-
-  function syncLyrics(){
-    if (!lyricNodes.length) return;
-    const now = audio.currentTime;
-    let idx = -1;
-    for (let i = 0; i < lyricNodes.length; i++) {
-      if (parseFloat(lyricNodes[i].dataset.t) <= now + 0.15) idx = i; else break;
-    }
-    if (idx === activeLyric) return;
-    if (lyricNodes[activeLyric]) lyricNodes[activeLyric].classList.remove("active");
-    activeLyric = idx;
-    const line = lyricNodes[idx];
-    if (!line) return;
-    line.classList.add("active");
-    const layer = document.getElementById("lyricsLayer");
-    if (layer.classList.contains("on")) {
-      const body = document.getElementById("lyricsBody");
-      body.scrollTo({ top: line.offsetTop - body.clientHeight / 2 + line.clientHeight / 2, behavior: "smooth" });
-    }
+}
+var _playTrack = playTrack;
+playTrack = function playTrack(key) {
+  _playTrack(key);
+  var song = songDB[key];
+  if (song) setLyrics(key, song.title);
+};
+document.getElementById("pLyric").addEventListener("click", function () {
+  var layer = document.getElementById("lyricsLayer");
+  if (!lyricNodes.length) {
+    toast(currentLang === "en" ? "No lyrics for this track" : currentLang === "zh-Hant" ? "這首歌暫無歌詞" : "这首歌暂无歌词");
+    return;
   }
-
-  const _playTrack = playTrack;
-  playTrack = function(key){
-    _playTrack(key);
-    const song = songDB[key];
-    if (song) setLyrics(key, song.title);
+  layer.classList.toggle("on");
+  if (layer.classList.contains("on")) syncLyrics();
+});
+document.getElementById("lyricsClose").addEventListener("click", function () {
+  document.getElementById("lyricsLayer").classList.remove("on");
+});
+audio.addEventListener("timeupdate", syncLyrics);
+(function decoratePlatforms() {
+  var map = [{
+    re: /163cn\.tv|music\.163\.com/,
+    cls: 'pi-yun'
+  }, {
+    re: /y\.qq\.com/,
+    cls: 'pi-qq'
+  }, {
+    re: /bili2233\.cn|bilibili\.com/,
+    cls: 'pi-bili'
+  }, {
+    re: /youtube\.com|youtu\.be/,
+    cls: 'pi-yt'
+  }, {
+    re: /open\.spotify\.com/,
+    cls: 'pi-sp'
+  }, {
+    re: /music\.apple\.com/,
+    cls: 'pi-am'
+  }, {
+    re: /\/\/(www\.)?(x|twitter)\.com\//,
+    cls: 'pi-x'
+  }, {
+    re: /xiaohongshu\.com|xhslink\.com/,
+    cls: 'pi-xhs'
+  }, {
+    re: /nicovideo\.jp|\/\/nico\.ms\//,
+    cls: 'pi-nico'
+  }];
+  var dots = {
+    'dot-yun': 'pi-yun',
+    'dot-qq': 'pi-qq',
+    'dot-bili': 'pi-bili',
+    'dot-yt': 'pi-yt',
+    'dot-sp': 'pi-sp',
+    'dot-am': 'pi-am',
+    'dot-mail': 'pi-mail'
   };
-
-  document.getElementById("pLyric").addEventListener("click", () => {
-    const layer = document.getElementById("lyricsLayer");
-    if (!lyricNodes.length) { toast(currentLang === "en" ? "No lyrics for this track" : currentLang === "zh-Hant" ? "這首歌暫無歌詞" : "这首歌暂无歌词"); return; }
-    layer.classList.toggle("on");
-    if (layer.classList.contains("on")) syncLyrics();
-  });
-  document.getElementById("lyricsClose").addEventListener("click", () => {
-    document.getElementById("lyricsLayer").classList.remove("on");
-  });
-  audio.addEventListener("timeupdate", syncLyrics);
-  // ================= 平台图标 =================
-  (function decoratePlatforms(){
-    const map = [
-      { re: /163cn\.tv|music\.163\.com/, cls: 'pi-yun' },
-      { re: /y\.qq\.com/, cls: 'pi-qq' },
-      { re: /bili2233\.cn|bilibili\.com/, cls: 'pi-bili' },
-      { re: /youtube\.com|youtu\.be/, cls: 'pi-yt' },
-      { re: /open\.spotify\.com/, cls: 'pi-sp' },
-      { re: /music\.apple\.com/, cls: 'pi-am' },
-      { re: /\/\/(www\.)?(x|twitter)\.com\//, cls: 'pi-x' },
-      { re: /xiaohongshu\.com|xhslink\.com/, cls: 'pi-xhs' },
-      { re: /nicovideo\.jp|\/\/nico\.ms\//, cls: 'pi-nico' }
-    ];
-    const dots = { 'dot-yun': 'pi-yun', 'dot-qq': 'pi-qq', 'dot-bili': 'pi-bili', 'dot-yt': 'pi-yt', 'dot-sp': 'pi-sp', 'dot-am': 'pi-am', 'dot-mail': 'pi-mail' };
-    const icon = (cls) => {
-      const s = document.createElement('span');
-      s.className = 'pi ' + cls;
-      s.setAttribute('aria-hidden', 'true');
-      return s;
-    };
-    document.querySelectorAll('a[href]').forEach(a => {
-      if (a.querySelector('.pi')) return;
-      const href = a.getAttribute('href') || '';
-      const hit = map.find(m => m.re.test(href));
-      if (hit) a.prepend(icon(hit.cls));
+  var icon = function icon(cls) {
+    var s = document.createElement('span');
+    s.className = 'pi ' + cls;
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  };
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (a.querySelector('.pi')) return;
+    var href = a.getAttribute('href') || '';
+    var hit = map.find(function (m) {
+      return m.re.test(href);
     });
-    document.querySelectorAll('i[class^="dot-"]').forEach(dot => {
-      const cls = dots[dot.className.trim()];
-      if (cls) dot.replaceWith(icon(cls));
-    });
-  })();
-
-  // ---- 折叠动效工具 ----
-  function foldSwapLabel(host, apply) {
-    host.classList.add('label-swap');
-    apply();                                   // 同一帧换字，不再等 110ms
+    if (hit) a.prepend(icon(hit.cls));
+  });
+  document.querySelectorAll('i[class^="dot-"]').forEach(function (dot) {
+    var cls = dots[dot.className.trim()];
+    if (cls) dot.replaceWith(icon(cls));
+  });
+})();
+function foldSwapLabel(host, apply) {
+  host.classList.add('label-swap');
+  apply();
+  requestAnimationFrame(function () {
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { host.classList.remove('label-swap'); });
+      host.classList.remove('label-swap');
     });
+  });
+  host.classList.remove('btn-bounce');
+  void host.offsetWidth;
+  host.classList.add('btn-bounce');
+  window.setTimeout(function () {
     host.classList.remove('btn-bounce');
-    void host.offsetWidth;                     // 重置动画
-    host.classList.add('btn-bounce');
-    window.setTimeout(function () { host.classList.remove('btn-bounce'); }, 380);
-  }
-  function foldItem(el, show, delay) {
-    delay = delay || 0;
-    var isList = el.hasAttribute('data-more');
-    el.style.transitionDelay = delay + 'ms';
-    if (show) {
-      el.classList.add('in');
-      if (isList) { el.hidden = false; } else { el.classList.add('shown'); }
-      var h = el.scrollHeight;
-      el.style.transition = 'none';
-      el.style.overflow = 'hidden';
-      el.style.maxHeight = '0px';
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(16px) scale(.97)';
-      void el.offsetHeight;
-      el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1)';
-      el.style.maxHeight = h + 'px';
+  }, 380);
+}
+function foldItem(el, show, delay) {
+  delay = delay || 0;
+  var isList = el.hasAttribute('data-more');
+  el.style.transitionDelay = delay + 'ms';
+  if (show) {
+    el.classList.add('in');
+    if (isList) {
+      el.hidden = false;
+    } else {
+      el.classList.add('shown');
+    }
+    var h = el.scrollHeight;
+    el.style.transition = 'none';
+    el.style.overflow = 'hidden';
+    el.style.maxHeight = '0px';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px) scale(.97)';
+    void el.offsetHeight;
+    el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1)';
+    el.style.maxHeight = h + 'px';
+    el.style.opacity = '';
+    el.style.transform = '';
+    window.setTimeout(function () {
+      el.style.maxHeight = '';
+      el.style.transition = '';
+      el.style.overflow = '';
+      el.style.transitionDelay = '';
+    }, delay + 450);
+  } else {
+    var h2 = el.offsetHeight;
+    el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .3s ease';
+    el.style.overflow = 'hidden';
+    el.style.maxHeight = h2 + 'px';
+    void el.offsetHeight;
+    el.style.maxHeight = '0px';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    window.setTimeout(function () {
+      if (isList) {
+        el.hidden = true;
+      } else {
+        el.classList.remove('shown');
+      }
+      el.style.maxHeight = '';
+      el.style.transition = '';
+      el.style.overflow = '';
       el.style.opacity = '';
       el.style.transform = '';
-      window.setTimeout(function () {
-        el.style.maxHeight = ''; el.style.transition = '';
-        el.style.overflow = ''; el.style.transitionDelay = '';
-      }, delay + 450);
-    } else {
-      var h2 = el.offsetHeight;
-      el.style.transition = 'max-height .36s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .3s ease';
-      el.style.overflow = 'hidden';
-      el.style.maxHeight = h2 + 'px';
-      void el.offsetHeight;
-      el.style.maxHeight = '0px';
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(8px)';
-      window.setTimeout(function () {
-        if (isList) { el.hidden = true; } else { el.classList.remove('shown'); }
-        el.style.maxHeight = ''; el.style.transition = '';
-        el.style.overflow = ''; el.style.opacity = '';
-        el.style.transform = ''; el.style.transitionDelay = '';
-      }, delay + 400);
-    }
+      el.style.transitionDelay = '';
+    }, delay + 400);
   }
-
-  // 排序：按 data-date 倒序，最新的三个默认在前，其余收起
-  (function sortWorks(){
-    document.querySelectorAll('[data-sort]').forEach(group => {
-      const items = Array.from(group.children).filter(el => el.hasAttribute('data-date'));
-      if (!items.length) return;
-      items.sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
-      items.forEach(el => group.appendChild(el));
-      const limit = (group.id === 'releaseGrid') ? 1 : 3;
-      items.forEach((el, i) => {
-        if (i < limit) { el.removeAttribute('data-more'); el.hidden = false; }
-        else { el.setAttribute('data-more', ''); el.hidden = true; }
-        const num = el.querySelector('.num');
-        if (num) num.textContent = String(i + 1).padStart(2, '0');
-      });
+}
+(function sortWorks() {
+  document.querySelectorAll('[data-sort]').forEach(function (group) {
+    var items = Array.from(group.children).filter(function (el) {
+      return el.hasAttribute('data-date');
     });
-  })();
-
-  // 折叠：每次只显示前 3 个，其余收起（带动效）
-  (function setupCollapse(){
-    document.querySelectorAll('[data-more-btn]').forEach(btn => {
-      const group = document.getElementById(btn.getAttribute('data-more-btn'));
-      if (!group) return;
-      const extras = Array.from(group.querySelectorAll('[data-more]'));
-      if (!extras.length) { btn.remove(); return; }
-      let busy = false;
-      btn.setAttribute('aria-expanded', 'false');
-      btn.addEventListener('click', () => {
-        if (busy) return;
-        busy = true;
-        const open = !btn.classList.contains('open');
-        btn.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        const key = open ? 'expand_less' : 'expand_more';
-        btn.setAttribute('data-i18n', key);
-        const dict = i18n[currentLang] || i18n.zh;
-        foldSwapLabel(btn, () => { btn.textContent = dict[key] || ''; });
-        extras.forEach((el, i) => foldItem(el, open, i * 70));
-        window.setTimeout(() => { busy = false; }, extras.length * 70 + 430);
-      });
+    if (!items.length) return;
+    items.sort(function (a, b) {
+      return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
     });
-  })();
-
-  // 首屏语言：上次的选择 > 浏览器语言 > 简体
-  applyLang(detectLang());
+    items.forEach(function (el) {
+      return group.appendChild(el);
+    });
+    var limit = group.id === 'releaseGrid' ? 1 : 3;
+    items.forEach(function (el, i) {
+      if (i < limit) {
+        el.removeAttribute('data-more');
+        el.hidden = false;
+      } else {
+        el.setAttribute('data-more', '');
+        el.hidden = true;
+      }
+      var num = el.querySelector('.num');
+      if (num) num.textContent = String(i + 1).padStart(2, '0');
+    });
+  });
+})();
+(function setupCollapse() {
+  document.querySelectorAll('[data-more-btn]').forEach(function (btn) {
+    var group = document.getElementById(btn.getAttribute('data-more-btn'));
+    if (!group) return;
+    var extras = Array.from(group.querySelectorAll('[data-more]'));
+    if (!extras.length) {
+      btn.remove();
+      return;
+    }
+    var busy = false;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () {
+      if (busy) return;
+      busy = true;
+      var open = !btn.classList.contains('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var key = open ? 'expand_less' : 'expand_more';
+      btn.setAttribute('data-i18n', key);
+      var dict = i18n[currentLang] || i18n.zh;
+      foldSwapLabel(btn, function () {
+        btn.textContent = dict[key] || '';
+      });
+      extras.forEach(function (el, i) {
+        return foldItem(el, open, i * 70);
+      });
+      window.setTimeout(function () {
+        busy = false;
+      }, extras.length * 70 + 430);
+    });
+  });
+})();
+applyLang(detectLang());
 </script>
 <script>
 /* SPLASH V2 */
@@ -3859,5 +4399,27 @@
 })();
 </script>
 <!-- /MESSAGE v1 -->
+<!-- REVEAL FALLBACK v1 -->
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<script>
+(function () {
+  var t = null;
+  function forceShow() {
+    if (document.documentElement.getAttribute('data-reveal-ready') === '1') return;
+    var els = document.querySelectorAll('.reveal');
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].className || (' ' + els[i].className + ' ').indexOf(' in ') === -1) els[i].className = (els[i].className || '') + ' in';
+      els[i].style.opacity = '1';
+      els[i].style.transform = 'none';
+    }
+  }
+  function schedule() { if (!t) t = setTimeout(forceShow, 1500); }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') schedule();
+  else if (document.addEventListener) document.addEventListener('DOMContentLoaded', schedule, false);
+  else if (document.attachEvent) document.attachEvent('onreadystatechange', schedule);
+  if (window.addEventListener) window.addEventListener('load', function () { setTimeout(forceShow, 2200); }, false);
+})();
+</script>
+<!-- /REVEAL FALLBACK v1 -->
 </body>
 </html>
