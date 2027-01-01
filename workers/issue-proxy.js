@@ -234,6 +234,46 @@ async function sendReplyMail(env, visitor, commentBody, issueNum) {
 }
 
 // Cron：把站长最近的新评论通过邮件发给留邮箱的访客
+async function processOneComment(env, c) {
+  if (!c || !c.id) return 'skipped';
+  const dedupKey = 'cm:' + c.id;
+  try { if (await env.MSG_KV.get(dedupKey)) return 'skipped'; } catch (e) {}
+
+  const login = c.user && c.user.login ? String(c.user.login).toLowerCase() : '';
+  const bodyText = String(c.body || '').trim();
+  const mark = async (tag) => {
+    try { await env.MSG_KV.put(dedupKey, tag, { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
+  };
+
+  if (login !== OWNER_LOGIN) { await mark('skip'); return 'skipped'; }
+  if (!bodyText || /^(\[内部\]|不发[:：]|\/skip\b)/i.test(bodyText)) { await mark('skip'); return 'skipped'; }
+
+  const issueNum = String(c.issue_url || '').split('/').pop();
+  let visitor = null;
+  try {
+    const raw = await env.MSG_KV.get('visitor:' + issueNum);
+    if (raw) visitor = JSON.parse(raw);
+  } catch (e) {}
+
+  if (!visitor || !visitor.email) { await mark('noemail'); return 'skipped'; }
+
+  const res = await sendReplyMail(env, visitor, bodyText, issueNum).catch(function (e) {
+    return { ok: false, detail: String(e) };
+  });
+  if (res.ok) {
+    await mark(String(Date.now()));
+    return 'sent';
+  }
+  return 'failed'; // 不写去重键 → 兜底通道会重试
+}
+
+async function hmacHex(secret, msg) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function processReplies(env) {
   if (!env.GITHUB_TOKEN || !env.RESEND_API_KEY || !env.MSG_KV) return { ok: false, reason: 'missing config' };
 
@@ -247,49 +287,10 @@ async function processReplies(env) {
 
   let sent = 0, skipped = 0, failed = 0;
   for (let i = 0; i < list.length; i++) {
-    const c = list[i] || {};
-    if (!c.id) continue;
-    const dedupKey = 'cm:' + c.id;
-    try { if (await env.MSG_KV.get(dedupKey)) continue; } catch (e) {}
-
-    // 只处理站长本人的评论
-    const login = c.user && c.user.login ? String(c.user.login).toLowerCase() : '';
-    if (login !== OWNER_LOGIN) {
-      try { await env.MSG_KV.put(dedupKey, 'skip', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
-      skipped++;
-      continue;
-    }
-
-    const bodyText = String(c.body || '').trim();
-    // 内部备注不发给访客
-    if (/^(\[内部\]|不发[:：]|\/skip\b)/i.test(bodyText) || !bodyText) {
-      try { await env.MSG_KV.put(dedupKey, 'skip', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
-      skipped++;
-      continue;
-    }
-
-    const issueNum = String(c.issue_url || '').split('/').pop();
-    let visitor = null;
-    try {
-      const raw = await env.MSG_KV.get('visitor:' + issueNum);
-      if (raw) visitor = JSON.parse(raw);
-    } catch (e) {}
-
-    if (!visitor || !visitor.email) {
-      try { await env.MSG_KV.put(dedupKey, 'noemail', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
-      skipped++;
-      continue;
-    }
-
-    const res = await sendReplyMail(env, visitor, bodyText, issueNum).catch(function (e) {
-      return { ok: false, detail: String(e) };
-    });
-    if (res.ok) {
-      try { await env.MSG_KV.put(dedupKey, String(Date.now()), { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
-      sent++;
-    } else {
-      failed++; // 不写去重键 → 下一轮（5 分钟窗口内）自动重试
-    }
+    const r1 = await processOneComment(env, list[i] || {});
+    if (r1 === 'sent') sent++;
+    else if (r1 === 'failed') failed++;
+    else skipped++;
   }
   const out = { ok: true, sent: sent, skipped: skipped, failed: failed, checked: list.length, at: new Date().toISOString() };
   try { await env.MSG_KV.put('cron:last', JSON.stringify(out), { expirationTtl: 3600 }); } catch (e) {}
@@ -309,7 +310,41 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
-    // 幂等任务触发端点（供 GitHub Actions 在评论创建时秒级调用 + 定时兜底）：
+    // GitHub Webhook：issue_comment created → 秒级回信（HMAC-SHA256 签名校验）
+    if (url.pathname === '/msg-api/webhook' || url.pathname.endsWith('/webhook')) {
+      if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, cors);
+      const secret = env.WEBHOOK_SECRET || '';
+      if (!secret) return json({ error: 'not configured' }, 503, cors);
+      const rawBody = await request.text();
+      const sigHeader = request.headers.get('X-Hub-Signature-256') || '';
+      const expected = 'sha256=' + await hmacHex(secret, rawBody);
+      let same = expected.length === sigHeader.length;
+      if (same) {
+        let diff = 0;
+        for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sigHeader.charCodeAt(i);
+        same = diff === 0;
+      }
+      if (!same) return json({ error: 'bad signature' }, 401, cors);
+
+      const ev = request.headers.get('X-GitHub-Event') || '';
+      if (ev === 'ping') return json({ ok: true, pong: true }, 200, cors);
+      if (ev !== 'issue_comment') return json({ ok: true, ignored: ev }, 200, cors);
+
+      let payload;
+      try { payload = JSON.parse(rawBody); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
+      if (payload.action !== 'created' || !payload.comment) return json({ ok: true, ignored: payload.action }, 200, cors);
+
+      const res = await processOneComment(env, payload.comment);
+      try {
+        await env.MSG_KV.put('cron:last', JSON.stringify({
+          ok: true, via: 'webhook', action: res, at: new Date().toISOString()
+        }), { expirationTtl: 3600 });
+      } catch (e) {}
+      // 即使返回 failed（比如 Resend 偶发故障），Actions 兜底也会重试
+      return json({ ok: res !== 'failed', result: res }, res === 'failed' ? 500 : 200, cors);
+    }
+
+
     // 只会处理「站长本人的未处理评论」，内容不可由调用者控制、去重键防重发，公开调用安全。
     const isRunTasks = url.pathname === '/msg-api/run-tasks' || url.pathname.endsWith('/run-tasks');
     if (isRunTasks) {

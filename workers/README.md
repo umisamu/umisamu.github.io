@@ -74,3 +74,16 @@
   - 查 KV `visitor:<issue号>`，有邮箱则用 Resend 发回信邮件（`to` 访客、`bcc` 站长、`reply_to` 站长邮箱、`from` 默认 `umisamu 站长 <reply@mail.umisamu.me>`）；
   - 成功或跳过写 `cm:<commentId>`（TTL 7 天）防重；发送失败不写，5 分钟窗口内下轮自动重试。
 - **发信域名**：Resend 域名 `mail.umisamu.me`（已 verified，receiving disabled；纯发信子域，不影响根域邮箱）。发信记录为 Cloudflare DNS 中的 `resend._domainkey.mail` TXT、`send.mail` MX+TXT、`rsend.mail` CNAME（灰云仅 DNS）。Resend 规则：测试发件域 `onboarding@resend.dev` 只能发给注册邮箱；**给访客发信必须用已 verified 的域名发件地址**。
+
+### Webhook 秒级主通道（2027-01-01 补充）
+
+- Cloudflare Cron 在本账号上未稳定触发（后台查不到对应运行），因此主通道改为 **GitHub Webhook（`issue_comment` 事件）**：
+  - Hook URL：`https://umisamu.me/msg-api/webhook`（复用 `umisamu.me/msg-api*` 路由），config 里 `content_type=json`、`secret` 存于 GitHub webhook config 与 Worker secret `WEBHOOK_SECRET`（两边一致）。
+  - Worker 收到后校验 `X-Hub-Signature-256`（HMAC-SHA256，常量时间比对），处理 `action === 'created'` 的评论，**1~10 秒内**发出回信邮件（实测评论后 9.9s Resend 状态 `delivered`）。
+- 三层触发共用 `cm:<commentId>` 去重键，绝不重发：
+  1. GitHub Webhook（主，秒级）
+  2. GitHub Actions `.github/workflows/reply-mailer.yml`（`issue_comment` created + 每 5 分钟 schedule + 手动 dispatch，POST `https://umisamu.me/msg-api/run-tasks`）
+  3. Cloudflare Cron `* * * * *`（兜底）
+- `/msg-api/run-tasks` 为幂等触发端点：带 10 秒 KV 锁 `cron:lock`，只处理站长（`OWNER_LOGIN = 'umisamu'`）本人的未处理评论，调用者无法注入内容或指定收件人。
+- 监控：每次执行写 KV `cron:last`（TTL 1h），记录最近一次执行来源与结果。
+- 改 `OWNER_LOGIN`：只有该 GitHub 账号发的评论会被当成站长回信转发给访客。
