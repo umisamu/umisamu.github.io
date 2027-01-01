@@ -103,7 +103,11 @@ async function handle(request, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
   const url = new URL(request.url);
-  const path = (url.pathname.replace(/\/+$/, '') || '/');
+  let path = (url.pathname.replace(/\/+$/, '') || '/');
+  // 兼容挂在同域 Worker 路由前缀下（umisamu.me/admin-api/* → 实际 path 带 /admin-api 前缀）
+  if (path === '/admin-api' || path.startsWith('/admin-api/')) {
+    path = path.slice('/admin-api'.length) || '/';
+  }
 
   if (path === '/login') {
     if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, cors);

@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.13.2",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言与后台改走站内地址（umisamu.me/msg-api、umisamu.me/admin-api），中国大陆网络也能正常使用",
+        "en": "Messages and admin now go through same-site URLs (umisamu.me/msg-api, umisamu.me/admin-api) — works on mainland China networks too",
+        "ja": "メッセージ送信と管理画面を同一ドメイン経由に変更（umisamu.me/msg-api、umisamu.me/admin-api）。中国本土のネットワークでも利用可能になりました",
+        "zh-hant": "留言與後台改走站內網址（umisamu.me/msg-api、umisamu.me/admin-api），中國大陸網路也能正常使用"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.13.1",
       "date": "2027.01.01",
       "text": {
