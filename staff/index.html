@@ -1148,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有权利。</span>
-    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.13.0 · 2027.01.01</i></span>
+    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.13.1 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -1995,14 +1995,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
     title:   { zh: '给站长留言', en: 'Message the owner', ja: '管理人へのメッセージ', 'zh-hant': '給站長留言' },
     close:   { zh: '关闭', en: 'Close', ja: '閉じる', 'zh-hant': '關閉' },
     name:    { zh: '称呼（可选）', en: 'Name (optional)', ja: 'お名前（任意）', 'zh-hant': '稱呼（可選）' },
-    contact: { zh: '联系方式（可选，方便回复你）', en: 'Contact (optional)', ja: '連絡先（任意）', 'zh-hant': '聯絡方式（可選）' },
     msg:     { zh: '留言内容', en: 'Message', ja: 'メッセージ内容', 'zh-hant': '留言內容' },
     phName:  { zh: '怎么称呼你', en: 'How should I call you?', ja: 'お名前', 'zh-hant': '怎麼稱呼你' },
-    phContact:{ zh: '邮箱 / QQ / B站…', en: 'Email / social handle…', ja: 'メール・SNS など', 'zh-hant': '郵箱 / QQ / B站…' },
     phMsg:   { zh: '想说的话…', en: 'Write your message…', ja: 'メッセージを入力…', 'zh-hant': '想說的話…' },
     submit:  { zh: '发送', en: 'Send', ja: '送信', 'zh-hant': '發送' },
     sending: { zh: '发送中…', en: 'Sending…', ja: '送信中…', 'zh-hant': '發送中…' },
-    note:    { zh: '留言会转为 GitHub 议题（Issue）。', en: 'Your message becomes a GitHub issue.', ja: 'メッセージは GitHub の Issue として投稿されます。', 'zh-hant': '留言會轉為 GitHub 議題（Issue）。' },
+    note:    { zh: '留言会转为 GitHub 议题（Issue）并公开显示。', en: 'Your message becomes a public GitHub issue.', ja: 'メッセージは公開の GitHub Issue として投稿されます。', 'zh-hant': '留言會轉為 GitHub 議題（Issue）並公開顯示。' },
     empty:   { zh: '请先写点内容再发送～', en: 'Please write something first.', ja: '内容を入力してください。', 'zh-hant': '請先寫點內容再發送～' },
     okIssue: { zh: '已打开 GitHub 议题页面，请在新页面点「Submit new issue」完成提交（需要登录 GitHub）。', en: 'GitHub issue page opened — click "Submit new issue" there to finish (GitHub login required).', ja: 'GitHub の Issue ページを開きました。そこで「Submit new issue」を押すと送信完了です（GitHub ログインが必要）。', 'zh-hant': '已打開 GitHub 議題頁面，請在新頁面點「Submit new issue」完成提交（需登入 GitHub）。' },
     blocked: { zh: '浏览器拦截了新窗口：', en: 'Popup blocked:', ja: 'ポップアップがブロックされました：', 'zh-hant': '瀏覽器攔截了新視窗：' },
@@ -2049,7 +2047,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       + '<button type="button" class="modal-close" aria-label="Close">&times;</button></div>'
       + '<div class="modal-body"><div class="msg-form">'
       + '<label data-r="lName"></label><input data-r="inName" type="text" maxlength="60" autocomplete="off" />'
-      + '<label data-r="lContact"></label><input data-r="inContact" type="text" maxlength="120" autocomplete="off" />'
       + '<label data-r="lMsg"></label><textarea data-r="inMsg" maxlength="2000"></textarea>'
       + '<div><button type="button" class="msg-submit" data-r="btnSend"></button></div>'
       + '<p class="msg-note" data-r="note"></p>'
@@ -2075,10 +2072,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
     modalEl.querySelector('#msgModalTitle').textContent = tt('title');
     modalEl.querySelector('.modal-close').setAttribute('aria-label', tt('close'));
     refs.lName.textContent = tt('name');
-    refs.lContact.textContent = tt('contact');
     refs.lMsg.textContent = tt('msg');
     refs.inName.setAttribute('placeholder', tt('phName'));
-    refs.inContact.setAttribute('placeholder', tt('phContact'));
     refs.inMsg.setAttribute('placeholder', tt('phMsg'));
     if (!sending) refs.btnSend.textContent = tt('submit');
     refs.note.textContent = tt('note');
@@ -2125,10 +2120,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
   function submit() {
     if (sending) return;
     var name = (refs.inName.value || '').trim();
-    var contact = (refs.inContact.value || '').trim();
     var msg = (refs.inMsg.value || '').trim();
     if (!msg) { setStat(tt('empty'), 'err'); return; }
-    var p = { name: name, contact: contact, message: msg.slice(0, 2000), page: location.href, lang: langKey(), time: new Date().toISOString() };
+    var p = { name: name, message: msg.slice(0, 2000), page: location.href, lang: langKey(), time: new Date().toISOString() };
     if (MSG_ENDPOINT) {
       sending = true;
       refs.btnSend.disabled = true;

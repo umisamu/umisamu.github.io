@@ -17,7 +17,7 @@
  *
  * 说明：
  *   - 只允许 https://umisamu.me 的跨域请求（CORS）
- *   - 留言内容上限 2000 字，标题为「[站内留言] 称呼」
+ *   - 留言内容上限 2000 字，标题为「[站内留言] 称呼」；不收联系方式（issue 是公开的）
  *   - 如果不想用 Worker：站点在 MSG_ENDPOINT 为空时自动回退为「打开预填的 GitHub new issue 页面」
  */
 
@@ -48,7 +48,6 @@ export default {
     try { data = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
 
     const name = String(data.name || '').trim().slice(0, 60);
-    const contact = String(data.contact || '').trim().slice(0, 120);
     const message = String(data.message || '').trim().slice(0, 2000);
     const page = String(data.page || '').slice(0, 300);
     const lang = String(data.lang || '').slice(0, 12);
@@ -56,7 +55,6 @@ export default {
 
     const body = [
       '**称呼**：' + (name || '匿名'),
-      '**联系方式**：' + (contact || '—'),
       '',
       message,
       '',

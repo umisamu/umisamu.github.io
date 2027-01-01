@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.13.1",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言表单去掉了联系方式填写；留言会公开显示在 GitHub Issues",
+        "en": "Message form no longer asks for contact info; messages are shown publicly as GitHub issues",
+        "ja": "メッセージフォームから連絡先の入力欄を削除しました（メッセージは公開の GitHub Issue になります）",
+        "zh-hant": "留言表單移除了聯絡方式填寫；留言會公開顯示在 GitHub Issues"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.13.0",
       "date": "2027.01.01",
       "text": {
