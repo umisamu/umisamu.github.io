@@ -43,3 +43,22 @@
    （也可以本地跑 `python3 tools/set_admin_api.py --url 'https://xxx.workers.dev'` 预填地址后 push admin/index.html）
 
 接口：`POST /login`（{password} → {token, exp}，24h 会话）｜`GET /ann.json`｜`PUT /ann.json`（后两个带 `Authorization: Bearer <token>`）
+
+## 留言防乱发（v1.13.4 起，2027-01-01）
+
+无感防刷（不弹验证码，国内无额外第三方请求），全部在 `umisamu-msg` Worker 内完成：
+
+| 规则 | 阈值 | 存储 |
+| --- | --- | --- |
+| 每分钟限额 | 每 IP 3 条/分钟 | KV（精确计数，先判后加） |
+| 每日限额 | 每 IP 20 条/天（按北京时间分桶） | KV |
+| 重复内容冷却 | 同一 IP 5 分钟内完全相同的留言（含称呼哈希）拒绝 | KV，TTL 300s |
+| 蜜罐字段 | 请求带 `hp` 且非空 → 拒绝（真人看不到该隐藏输入框） | — |
+| 过快提交 | 前端带 `elapsed` 且 < 1500ms → 拒绝（不带则放行，兼容旧页面） | — |
+| 内容规则 | 链接 > 3 个 / 命中中英文广告关键词 → 拒绝 | — |
+
+- **为什么不用 Workers 原生 Rate Limiting 做分钟限流**：实测它按机房内机器本地近似计数，连续 6 个请求被分摊后全部放行，防不了慢刷，故只用 KV。上传 Worker 时已去掉 `ratelimit` binding。
+- KV namespace：`umisamu-msg-guard`，id `9382b07a8fd74541a0b6c6f5d11d4bc3`，绑定名 `MSG_KV`。
+- 只有建 issue 成功才写「日计数」和「重复冷却」，所以前端自动重试、GitHub 故障重试都不会误占配额或触发重复拦截；「分钟计数」在尝试建 issue 前累加（防刷本身需要限制尝试次数）。
+- 业务拒绝返回 `{error: 机器码, message: 中文提示}` + HTTP 400/429；前端 v1.13.4+ 直接显示 `message` 且 4xx 不自动重试。旧版前端显示 `(HTTP 429)` 也能正常理解。
+- 想改阈值：改 `issue-proxy.js` 顶部常量 `DAILY_LIMIT` / `MIN_LIMIT` / `DUP_TTL` / `MIN_ELAPSED_MS` / `MAX_LINKS` 后重新上传。

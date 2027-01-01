@@ -27,7 +27,7 @@ const DEFAULT_TO = 'umisamu@outlook.com';
 const DEFAULT_FROM = 'onboarding@resend.dev';
 
 const DAILY_LIMIT = 20;          // 每 IP 每天最多 20 条
-const RL_PER_MIN = 4;            // 与 binding simple.limit 保持一致（仅用于说明）
+const MIN_LIMIT = 3;             // 每 IP 每分钟最多 3 条（KV 计数，精确生效）
 const DUP_TTL = 300;             // 重复内容冷却 5 分钟
 const MIN_ELAPSED_MS = 1500;     // 打开弹窗到提交最少间隔
 const MAX_LINKS = 3;             // 最多 3 个链接
@@ -198,21 +198,12 @@ export default {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const ipHash = await sha16(ip);
 
-    // 2) IP 每分钟限流（Workers 原生 Rate Limiting）
-    if (env.MSG_RL) {
-      try {
-        const r = await env.MSG_RL.limit({ key: 'min:' + ip });
-        if (!r.success) {
-          return fail(cors, 429, 'rate_limited', '发送太频繁啦，请过一分钟再试。');
-        }
-      } catch (e) { /* 限流服务异常时不阻断正常留言 */ }
-    }
-
     // 3) KV：每日限额 + 重复内容冷却
     const dayKey = 'day:' + bjDayKey() + ':' + ipHash;
     const msgHash = await sha16(message + '|' + name);
     const dupKey = 'dup:' + ipHash + ':' + msgHash;
 
+    const minKey = 'min:' + Math.floor(Date.now() / 60000) + ':' + ipHash;
     if (env.MSG_KV) {
       try {
         const cnt = await kvGetNum(env, dayKey);
@@ -224,6 +215,15 @@ export default {
           return fail(cors, 429, 'duplicate', '这条留言刚刚已经发过了，不用重复发送哦。');
         }
       } catch (e) { /* KV 读取异常不阻断 */ }
+
+      // 每分钟限额：KV 计数（真正的精确拦截层）
+      try {
+        const mc = await kvGetNum(env, minKey);
+        if (mc >= MIN_LIMIT) {
+          return fail(cors, 429, 'rate_limited', '发送太频繁啦，请过一分钟再试（每分钟最多 ' + MIN_LIMIT + ' 条）。');
+        }
+        await env.MSG_KV.put(minKey, String(mc + 1), { expirationTtl: 120 });
+      } catch (e) { /* 写入异常不阻断 */ }
     }
 
     const gh = await createIssue(env, name, message, page, lang).catch(function (e) {
