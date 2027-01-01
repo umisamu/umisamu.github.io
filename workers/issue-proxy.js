@@ -291,7 +291,9 @@ async function processReplies(env) {
       failed++; // 不写去重键 → 下一轮（5 分钟窗口内）自动重试
     }
   }
-  return { ok: true, sent: sent, skipped: skipped, failed: failed };
+  const out = { ok: true, sent: sent, skipped: skipped, failed: failed, checked: list.length, at: new Date().toISOString() };
+  try { await env.MSG_KV.put('cron:last', JSON.stringify(out), { expirationTtl: 3600 }); } catch (e) {}
+  return out;
 }
 
 export default {
@@ -307,9 +309,23 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
-    // 手动触发回信（供管理员排障，需要正确密码路径不放公开文档；简单起见仅响应 cron，不开放公网触发）
+    // 幂等任务触发端点（供 GitHub Actions 在评论创建时秒级调用 + 定时兜底）：
+    // 只会处理「站长本人的未处理评论」，内容不可由调用者控制、去重键防重发，公开调用安全。
+    const isRunTasks = url.pathname === '/msg-api/run-tasks' || url.pathname.endsWith('/run-tasks');
+    if (isRunTasks) {
+      if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, cors);
+      if (env.MSG_KV) {
+        try {
+          const locked = await env.MSG_KV.get('cron:lock');
+          if (locked) return json({ ok: true, skipped: 'locked' }, 200, cors);
+          await env.MSG_KV.put('cron:lock', '1', { expirationTtl: 10 });
+        } catch (e) {}
+      }
+      const r = await processReplies(env).catch(function (e) { return { ok: false, error: String(e) }; });
+      return json(r, 200, cors);
+    }
+
     if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, cors);
-    void url;
 
     let data;
     try { data = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
@@ -391,6 +407,26 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(processReplies(env).catch(function () {}));
+    const run = (async function () {
+      let info = {};
+      try {
+        info = await processReplies(env);
+      } catch (e) {
+        info = { ok: false, exception: String(e && e.stack || e) };
+      }
+      if (env.MSG_KV) {
+        try {
+          await env.MSG_KV.put('cron:last', JSON.stringify({
+            at: new Date().toISOString(),
+            cron: event && event.cron || null,
+            scheduledTime: event && event.scheduledTime || null,
+            result: info
+          }), { expirationTtl: 3600 });
+        } catch (e) {}
+      }
+      return info;
+    })();
+    if (ctx && ctx.waitUntil) ctx.waitUntil(run);
+    return run;
   }
 };
