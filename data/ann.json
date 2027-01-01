@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.13.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言升级：不用登录 GitHub 也能直接给站长留言，留言会自动变成 GitHub 议题",
+        "en": "Messages upgraded: send a message without a GitHub login — it automatically becomes a GitHub issue",
+        "ja": "メッセージ機能を強化：GitHub にログインせずに管理人へ送信でき、GitHub の Issue が自動作成されます",
+        "zh-hant": "留言升級：不用登入 GitHub 也能直接給站長留言，留言會自動變成 GitHub 議題"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.12.0",
       "date": "2027.01.01",
       "text": {
