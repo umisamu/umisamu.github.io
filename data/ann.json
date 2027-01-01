@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.14.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言可以收到站长的私信回信了：留言时自愿留下邮箱（绝不公开显示），站长回信后会直接发到你的邮箱；不填也能正常留言",
+        "en": "Private replies are here: optionally leave your email when messaging (never shown publicly) and receive the owner's reply directly by email. Leaving it blank still works",
+        "ja": "管理人からの個別返信が届くようになりました：任意でメールアドレスを残すと（公開されません）、返信が直接メールで届きます。未入力でも投稿できます",
+        "zh-hant": "留言可以收到站長的私信回信了：留言時自願留下信箱（絕不公開顯示），站長回信後會直接寄到你的信箱；不填也能正常留言"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.13.4",
       "date": "2027.01.01",
       "text": {

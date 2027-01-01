@@ -62,3 +62,15 @@
 - 只有建 issue 成功才写「日计数」和「重复冷却」，所以前端自动重试、GitHub 故障重试都不会误占配额或触发重复拦截；「分钟计数」在尝试建 issue 前累加（防刷本身需要限制尝试次数）。
 - 业务拒绝返回 `{error: 机器码, message: 中文提示}` + HTTP 400/429；前端 v1.13.4+ 直接显示 `message` 且 4xx 不自动重试。旧版前端显示 `(HTTP 429)` 也能正常理解。
 - 想改阈值：改 `issue-proxy.js` 顶部常量 `DAILY_LIMIT` / `MIN_LIMIT` / `DUP_TTL` / `MIN_ELAPSED_MS` / `MAX_LINKS` 后重新上传。
+
+## 私信回信（v1.14.0 起，2027-01-01）
+
+- 前端表单新增可选「你的邮箱」（`email` 字段，不填也能留言）。**Worker 绝不把 email 写进公开 GitHub issue**，只存到 KV `visitor:<issue号>`（JSON：email/name/message/at，TTL 90 天）。
+- 给站长的通知邮件（`sendMail`，发到 `NOTIFY_EMAIL = umisamu@outlook.com`）里会附上访客邮箱与回信指引；未留邮箱则提示无法私下回信。
+- **Cron Trigger `* * * * *`**（每分钟一次，通过 `PUT /accounts/{acc}/workers/scripts/umisamu-msg/schedules`，body 为纯数组 `[{"cron":"* * * * *"}]` 设置）调用 `processReplies`：
+  - 拉取 `issues/comments?since=now-5min&per_page=50&sort=created&direction=asc`；
+  - 只处理 `user.login === 'umisamu'`（站长本人）的评论；
+  - 开头为 `[内部]` / `不发：` / `/skip` 的评论视为内部备注不发送；
+  - 查 KV `visitor:<issue号>`，有邮箱则用 Resend 发回信邮件（`to` 访客、`bcc` 站长、`reply_to` 站长邮箱、`from` 默认 `umisamu 站长 <reply@mail.umisamu.me>`）；
+  - 成功或跳过写 `cm:<commentId>`（TTL 7 天）防重；发送失败不写，5 分钟窗口内下轮自动重试。
+- **发信域名**：Resend 域名 `mail.umisamu.me`（已 verified，receiving disabled；纯发信子域，不影响根域邮箱）。发信记录为 Cloudflare DNS 中的 `resend._domainkey.mail` TXT、`send.mail` MX+TXT、`rsend.mail` CNAME（灰云仅 DNS）。Resend 规则：测试发件域 `onboarding@resend.dev` 只能发给注册邮箱；**给访客发信必须用已 verified 的域名发件地址**。

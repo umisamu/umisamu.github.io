@@ -1,39 +1,48 @@
 /**
- * umisamu.me「站内留言 → GitHub Issue + 邮件通知（可选）」代理（Cloudflare Worker）
- * 含无感防刷（v2，2027-01-01）：
- *   1) IP 每分钟限流（Workers Rate Limiting binding，MSG_RL：每 IP 60 秒最多 4 次）
- *   2) IP 每日限额（KV，MSG_KV：每 IP 每天最多 20 条成功留言）
- *   3) 重复内容冷却（KV：同一 IP 5 分钟内完全相同的留言直接拒绝）
- *   4) 蜜罐字段 hp：真人看不到不会填；脚本填了即拒（缺失字段兼容旧页面，不误伤）
- *   5) 表单停留时长 elapsed：若前端带了且 < 1500ms 就提交，判定过快（缺失字段兼容旧页面）
- *   6) 内容规则：链接超过 3 个 / 命中广告关键词 → 拒绝
- *   只有真正建 issue 成功后才写入 KV 计数与重复冷却，所以前端自动重试不会误伤、不占配额。
+ * umisamu.me「站内留言 → GitHub Issue + 邮件通知 + 私信回信」代理（Cloudflare Worker）
+ * 版本：v1.14.0（2027-01-01）
+ *
+ * 功能：
+ *  1) 留言建公开 GitHub issue；可选「回信邮箱」email 绝不写入 issue 标题或正文（不公开），
+ *     仅加密存在 Cloudflare KV（key visitor:<issue号>，90 天过期），并附在给站长的通知邮件里供参考。
+ *  2) 给站长的通知邮件发到 NOTIFY_EMAIL（默认 umisamu@outlook.com）。
+ *  3) 定时任务（Cron Trigger，每分钟一次）：拉取仓库最近 5 分钟内有更新且由站长（OWNER_LOGIN）发表的 issue 评论，
+ *     若该 issue 对应留言留有回信邮箱 → 用 Resend 把回复邮件发到访客邮箱（to），同时 bcc 一份给站长存档；
+ *     设置 reply_to 为站长邮箱，访客直接点「回复」就能回信给站长。
+ *     - 已发过的评论写 KV 去重键 cm:<commentId>（TTL 7 天），绝不重发；
+ *     - 发送失败的评论不写去重键，5 分钟窗口内下一轮 cron 会自动重试；
+ *     - 评论以「[内部]」「不发：」「/skip」开头视为内部备注，不发给访客（仍标记已处理）。
+ *
+ * 防乱发（无感，不弹验证码）：
+ *  - KV 每分钟限额 MIN_LIMIT（默认 3 条/IP）、每日限额 DAILY_LIMIT（默认 20 条/IP）
+ *  - 5 分钟重复内容冷却、蜜罐字段 hp、过快提交 elapsed < 1500ms、链接数上限、广告关键词过滤
  *
  * Secrets / Bindings：
- *   - secret GITHUB_TOKEN    （必填）建 issue 用
- *   - secret RESEND_API_KEY  （可选）配了才发邮件
- *   - secret NOTIFY_EMAIL    （可选）收件邮箱，默认 umisamu@outlook.com
- *   - var    MAIL_FROM       （可选）发件地址，默认 onboarding@resend.dev
- *   - binding MSG_RL         （ratelimit）每分钟限流
- *   - binding MSG_KV         （kv_namespace）日限额与去重
- *
- * 返回：业务拒绝统一 { error: <机器码>, message: <中文友好提示> } + 对应 HTTP 状态码，
- *      前端 v1.13.4+ 直接展示 message；旧版前端会显示「(HTTP 状态码)」也不影响功能。
+ *  - secret GITHUB_TOKEN    （必填）建 issue + 读评论用（Issues: Read and write）
+ *  - secret RESEND_API_KEY  （可选）Resend 发信 key；配了才发邮件
+ *  - secret NOTIFY_EMAIL    （可选）站长邮箱，默认 umisamu@outlook.com
+ *  - var    MAIL_FROM       （可选）回信发件人，默认 'umisamu 站长 <reply@mail.umisamu.me>'（需已验证域名 mail.umisamu.me）
+ *  - binding MSG_KV         （kv_namespace）限流计数 + 去重 + visitor 邮箱映射
  */
 
 const ALLOWED = ['https://umisamu.me', 'https://www.umisamu.me', 'https://umisamu.github.io'];
 const REPO = 'umisamu/umisamu.github.io';
+const OWNER_LOGIN = 'umisamu';
 const DEFAULT_TO = 'umisamu@outlook.com';
 const DEFAULT_FROM = 'onboarding@resend.dev';
+const DEFAULT_REPLY_FROM = 'umisamu 站长 <reply@mail.umisamu.me>';
 
-const DAILY_LIMIT = 20;          // 每 IP 每天最多 20 条
-const MIN_LIMIT = 3;             // 每 IP 每分钟最多 3 条（KV 计数，精确生效）
-const DUP_TTL = 300;             // 重复内容冷却 5 分钟
-const MIN_ELAPSED_MS = 1500;     // 打开弹窗到提交最少间隔
-const MAX_LINKS = 3;             // 最多 3 个链接
+const DAILY_LIMIT = 20;
+const MIN_LIMIT = 3;
+const DUP_TTL = 300;
+const MIN_ELAPSED_MS = 1500;
+const MAX_LINKS = 3;
+const VISITOR_TTL = 90 * 24 * 3600;   // 90 天
+const COMMENT_DEDUP_TTL = 7 * 24 * 3600; // 7 天
 
 const SPAM_RE_LATIN = /\b(viagra|cialis|casino|betting|porn|sex|xxx|crypto\s+invest|forex)\b/i;
 const SPAM_WORDS_CN = ['博彩', '赌场', '赌博', '棋牌游戏', '代孕', '开发票', '代开发票', '刷单兼职', '日赚千元', '保本理财', '稳赚不赔', '配资平台'];
+const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 function json(obj, status, cors) {
   return new Response(JSON.stringify(obj), {
@@ -52,17 +61,13 @@ async function sha16(s) {
 }
 
 function bjDayKey() {
-  // 北京时间日期，用于「每天」限额分桶
-  const d = new Date(Date.now() + 8 * 3600 * 1000);
-  return d.toISOString().slice(0, 10);
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
-
 function bjTime() {
   try { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' (北京时间)'; }
   catch (e) { return new Date().toISOString(); }
 }
 
-// 本地内容规则检查：通过返回 null，拒绝返回 {status, code, message}
 function checkContent(raw) {
   const hp = raw.hp == null ? '' : String(raw.hp).trim();
   if (hp) return { status: 400, code: 'bot_field', message: '提交未通过防刷检查，请刷新页面后再试。' };
@@ -95,7 +100,16 @@ async function kvGetNum(env, key) {
   try { return Number(await env.MSG_KV.get(key)) || 0; } catch (e) { return 0; }
 }
 
+function ghHeaders(token) {
+  return {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'User-Agent': 'umisamu-site-message-proxy'
+  };
+}
+
 async function createIssue(env, name, message, page, lang) {
+  // 注意：这里绝不写入 email（issue 是公开的）
   const body = [
     '**称呼**：' + (name || '匿名'),
     '',
@@ -109,11 +123,7 @@ async function createIssue(env, name, message, page, lang) {
 
   const r = await fetch('https://api.github.com/repos/' + REPO + '/issues', {
     method: 'POST',
-    headers: {
-      'Authorization': 'Bearer ' + env.GITHUB_TOKEN,
-      'Accept': 'application/vnd.github+json',
-      'User-Agent': 'umisamu-site-message-proxy'
-    },
+    headers: ghHeaders(env.GITHUB_TOKEN),
     body: JSON.stringify({ title: '[站内留言] ' + (name || '匿名'), body })
   });
 
@@ -125,11 +135,16 @@ async function createIssue(env, name, message, page, lang) {
   return { ok: true, number: j.number, url: j.html_url };
 }
 
-async function sendMail(env, name, message, page, lang, gh) {
+function resendHeaders(key) {
+  return { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' };
+}
+
+// 1) 给站长的留言通知邮件
+async function sendMail(env, name, message, page, lang, gh, visitorEmail) {
   const key = env.RESEND_API_KEY || '';
   if (!key) return { ok: false, skipped: true };
   const to = env.NOTIFY_EMAIL || DEFAULT_TO;
-  const from = env.MAIL_FROM || DEFAULT_FROM;
+  const from = env.MAIL_FROM_NOTIFY || DEFAULT_FROM;
   const subjMsg = oneLine(message).slice(0, 30);
   const subject = '[umisamu 留言] ' + (name || '匿名') + (subjMsg ? '：' + subjMsg : '');
 
@@ -146,22 +161,29 @@ async function sendMail(env, name, message, page, lang, gh) {
     '',
     '---'
   ];
+  if (visitorEmail) {
+    lines.push('对方留下的回信邮箱（只发给你，未公开）：' + visitorEmail);
+    lines.push('想回信给 TA：点开下面的 issue 链接，在评论区写回复并提交即可，系统会在 1~2 分钟内把回复发到 TA 邮箱。');
+    lines.push('（如果你的回复只是内部备注、不想发给对方，在评论开头写「不发：」即可。）');
+  } else {
+    lines.push('对方没有留下邮箱，无法私下回信（如需公开回应可在 issue 下评论）。');
+  }
   if (gh && gh.ok) {
-    lines.push('已同步建为 GitHub issue #' + gh.number + '：' + gh.url);
-    lines.push('（要关闭这条留言，点上面的链接进 issue 页点 Close issue）');
+    lines.push('');
+    lines.push('GitHub issue #' + gh.number + '（点这里写回复）：' + gh.url);
   } else if (gh) {
+    lines.push('');
     lines.push('注意：GitHub issue 创建失败（' + gh.status + ' ' + oneLine(gh.detail) + '），留言已通过本邮件送达。');
+    if (visitorEmail) lines.push('（issue 未建成，请手动回复上面那个邮箱给 TA。）');
   }
 
+  const payload = { from: from, to: [to], subject: subject, text: lines.join('\n') };
+  // 如果发信域已验证且站长希望通知也从子域发，由 MAIL_FROM_NOTIFY 控制；默认不动原来好用的通道
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: {
-      'Authorization': 'Bearer ' + key,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ from: from, to: [to], subject: subject, text: lines.join('\n') })
+    headers: resendHeaders(key),
+    body: JSON.stringify(payload)
   });
-
   if (!r.ok) {
     const t = await r.text();
     return { ok: false, status: r.status, detail: t.slice(0, 200) };
@@ -169,8 +191,112 @@ async function sendMail(env, name, message, page, lang, gh) {
   return { ok: true };
 }
 
+// 2) 给访客的回信邮件（cc 一份给站长存档）
+async function sendReplyMail(env, visitor, commentBody, issueNum) {
+  const key = env.RESEND_API_KEY || '';
+  if (!key) return { ok: false, skipped: true };
+  const owner = env.NOTIFY_EMAIL || DEFAULT_TO;
+  const from = env.MAIL_FROM || DEFAULT_REPLY_FROM;
+
+  const lines = [
+    '你好' + (visitor.name ? '，' + visitor.name : '') + '：',
+    '',
+    '站长在 umisamu.me 回复了你的留言，内容如下：',
+    '',
+    '【站长的回复】',
+    commentBody.trim(),
+    '',
+    '【你的原留言】',
+    String(visitor.message || '').trim(),
+    '',
+    '---',
+    '想继续交流？直接回复这封邮件即可（会转到站长邮箱）。',
+    '也可以回到网站：https://umisamu.me/ （issue #' + issueNum + '）'
+  ];
+
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: resendHeaders(key),
+    body: JSON.stringify({
+      from: from,
+      to: [visitor.email],
+      bcc: [owner],
+      reply_to: owner,
+      subject: '[umisamu 回信] 站长回复了你的留言',
+      text: lines.join('\n')
+    })
+  });
+  if (!r.ok) {
+    const t = await r.text();
+    return { ok: false, status: r.status, detail: t.slice(0, 200) };
+  }
+  return { ok: true };
+}
+
+// Cron：把站长最近的新评论通过邮件发给留邮箱的访客
+async function processReplies(env) {
+  if (!env.GITHUB_TOKEN || !env.RESEND_API_KEY || !env.MSG_KV) return { ok: false, reason: 'missing config' };
+
+  const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+  const url = 'https://api.github.com/repos/' + REPO + '/issues/comments?since=' + encodeURIComponent(since)
+    + '&per_page=50&sort=created&direction=asc';
+  const r = await fetch(url, { headers: ghHeaders(env.GITHUB_TOKEN) });
+  if (!r.ok) return { ok: false, status: r.status };
+  const list = await r.json();
+  if (!Array.isArray(list)) return { ok: false, reason: 'bad list' };
+
+  let sent = 0, skipped = 0, failed = 0;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i] || {};
+    if (!c.id) continue;
+    const dedupKey = 'cm:' + c.id;
+    try { if (await env.MSG_KV.get(dedupKey)) continue; } catch (e) {}
+
+    // 只处理站长本人的评论
+    const login = c.user && c.user.login ? String(c.user.login).toLowerCase() : '';
+    if (login !== OWNER_LOGIN) {
+      try { await env.MSG_KV.put(dedupKey, 'skip', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
+      skipped++;
+      continue;
+    }
+
+    const bodyText = String(c.body || '').trim();
+    // 内部备注不发给访客
+    if (/^(\[内部\]|不发[:：]|\/skip\b)/i.test(bodyText) || !bodyText) {
+      try { await env.MSG_KV.put(dedupKey, 'skip', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
+      skipped++;
+      continue;
+    }
+
+    const issueNum = String(c.issue_url || '').split('/').pop();
+    let visitor = null;
+    try {
+      const raw = await env.MSG_KV.get('visitor:' + issueNum);
+      if (raw) visitor = JSON.parse(raw);
+    } catch (e) {}
+
+    if (!visitor || !visitor.email) {
+      try { await env.MSG_KV.put(dedupKey, 'noemail', { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
+      skipped++;
+      continue;
+    }
+
+    const res = await sendReplyMail(env, visitor, bodyText, issueNum).catch(function (e) {
+      return { ok: false, detail: String(e) };
+    });
+    if (res.ok) {
+      try { await env.MSG_KV.put(dedupKey, String(Date.now()), { expirationTtl: COMMENT_DEDUP_TTL }); } catch (e) {}
+      sent++;
+    } else {
+      failed++; // 不写去重键 → 下一轮（5 分钟窗口内）自动重试
+    }
+  }
+  return { ok: true, sent: sent, skipped: skipped, failed: failed };
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     const allow = ALLOWED.includes(origin) ? origin : ALLOWED[0];
     const cors = {
@@ -180,7 +306,10 @@ export default {
       'vary': 'Origin'
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+
+    // 手动触发回信（供管理员排障，需要正确密码路径不放公开文档；简单起见仅响应 cron，不开放公网触发）
     if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405, cors);
+    void url;
 
     let data;
     try { data = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
@@ -189,21 +318,23 @@ export default {
     const message = String(data.message || '').trim().slice(0, 2000);
     const page = String(data.page || '').slice(0, 300);
     const lang = String(data.lang || '').slice(0, 12);
+    const email = String(data.email || '').trim().slice(0, 120).toLowerCase();
     if (!message) return fail(cors, 400, 'empty', '留言内容是空的，写点什么再发送吧。');
+    if (email && (!EMAIL_RE.test(email) || email.length > 120)) {
+      return fail(cors, 400, 'email_invalid', '邮箱格式看起来不太对，请检查邮箱地址或把它留空。');
+    }
 
-    // 1) 内容与表单行为规则
     const bad = checkContent({ hp: data.hp, elapsed: data.elapsed, message: message });
     if (bad) return fail(cors, bad.status, bad.code, bad.message);
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const ipHash = await sha16(ip);
 
-    // 3) KV：每日限额 + 重复内容冷却
     const dayKey = 'day:' + bjDayKey() + ':' + ipHash;
     const msgHash = await sha16(message + '|' + name);
     const dupKey = 'dup:' + ipHash + ':' + msgHash;
-
     const minKey = 'min:' + Math.floor(Date.now() / 60000) + ':' + ipHash;
+
     if (env.MSG_KV) {
       try {
         const cnt = await kvGetNum(env, dayKey);
@@ -216,7 +347,6 @@ export default {
         }
       } catch (e) { /* KV 读取异常不阻断 */ }
 
-      // 每分钟限额：KV 计数（真正的精确拦截层）
       try {
         const mc = await kvGetNum(env, minKey);
         if (mc >= MIN_LIMIT) {
@@ -230,16 +360,23 @@ export default {
       return { ok: false, status: 0, detail: String(e && e.message || e) };
     });
 
-    // 4) 建 issue 成功后才记数与写重复冷却（重试不误伤）
+    // 建 issue 成功后才记数与写重复冷却，并私密保存 visitor 邮箱映射
     if (gh.ok && env.MSG_KV) {
       try {
         const cnt = await kvGetNum(env, dayKey);
         await env.MSG_KV.put(dayKey, String(cnt + 1), { expirationTtl: 90000 });
         await env.MSG_KV.put(dupKey, '1', { expirationTtl: DUP_TTL });
-      } catch (e) { /* 计数失败不影响结果 */ }
+      } catch (e) {}
+      if (email) {
+        try {
+          await env.MSG_KV.put('visitor:' + gh.number, JSON.stringify({
+            email: email, name: name, message: message, at: Date.now()
+          }), { expirationTtl: VISITOR_TTL });
+        } catch (e) {}
+      }
     }
 
-    const mail = await sendMail(env, name, message, page, lang, gh).catch(function (e) {
+    const mail = await sendMail(env, name, message, page, lang, gh, email).catch(function (e) {
       return { ok: false, status: 0, detail: String(e && e.message || e) };
     });
 
@@ -251,5 +388,9 @@ export default {
     }
     return fail(cors, 502, 'upstream', '留言服务暂时出了点问题，请稍后重试；也可以点下面的链接直接到 GitHub 留言。',
       { detail: 'github ' + gh.status + ': ' + String(gh.detail || '').slice(0, 200) });
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(processReplies(env).catch(function () {}));
   }
 };

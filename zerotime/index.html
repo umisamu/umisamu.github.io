@@ -1115,7 +1115,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. 保留所有权利。</span>
-    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.13.4 · 2027.01.01</i></span>
+    <span>本网站由 DeepSeek 构建 · 该网页由 GitHub Pages 驱动 · <i class="ver">v1.14.0 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -1963,11 +1963,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
     close:   { zh: '关闭', en: 'Close', ja: '閉じる', 'zh-hant': '關閉' },
     name:    { zh: '称呼（可选）', en: 'Name (optional)', ja: 'お名前（任意）', 'zh-hant': '稱呼（可選）' },
     msg:     { zh: '留言内容', en: 'Message', ja: 'メッセージ内容', 'zh-hant': '留言內容' },
+    email:   { zh: '你的邮箱（可选，用于接收回信）', en: 'Your email (optional, for replies)', ja: 'メールアドレス（任意・返信用）', 'zh-hant': '你的信箱（選填，用於接收回信）' },
     phName:  { zh: '怎么称呼你', en: 'How should I call you?', ja: 'お名前', 'zh-hant': '怎麼稱呼你' },
     phMsg:   { zh: '想说的话…', en: 'Write your message…', ja: 'メッセージを入力…', 'zh-hant': '想說的話…' },
+    phEmail: { zh: "不会公开显示，只用来接收站长回信", en: "Never shown publicly — only for the owner's reply", ja: "公開されません（返信の受け取り用）", "zh-hant": "不會公開顯示，只用來接收站長回信" },
     submit:  { zh: '发送', en: 'Send', ja: '送信', 'zh-hant': '發送' },
     sending: { zh: '发送中…', en: 'Sending…', ja: '送信中…', 'zh-hant': '發送中…' },
-    note:    { zh: '留言会转为 GitHub 议题（Issue）并公开显示。', en: 'Your message becomes a public GitHub issue.', ja: 'メッセージは公開の GitHub Issue として投稿されます。', 'zh-hant': '留言會轉為 GitHub 議題（Issue）並公開顯示。' },
+    note:    { zh: '留言会转为公开 GitHub 议题；邮箱仅用于接收回信，绝不公开。', en: 'Messages become public GitHub issues; your email is only for replies, never public.', ja: 'メッセージは公開の GitHub Issue になります。メールアドレスは返信用で公開されません。', 'zh-hant': '留言會轉為公開 GitHub 議題；信箱僅用於接收回信，絕不公開。' },
     empty:   { zh: '请先写点内容再发送～', en: 'Please write something first.', ja: '内容を入力してください。', 'zh-hant': '請先寫點內容再發送～' },
     okIssue: { zh: '已打开 GitHub 议题页面，请在新页面点「Submit new issue」完成提交（需要登录 GitHub）。', en: 'GitHub issue page opened — click "Submit new issue" there to finish (GitHub login required).', ja: 'GitHub の Issue ページを開きました。そこで「Submit new issue」を押すと送信完了です（GitHub ログインが必要）。', 'zh-hant': '已打開 GitHub 議題頁面，請在新頁面點「Submit new issue」完成提交（需登入 GitHub）。' },
     blocked: { zh: '浏览器拦截了新窗口：', en: 'Popup blocked:', ja: 'ポップアップがブロックされました：', 'zh-hant': '瀏覽器攔截了新視窗：' },
@@ -2015,6 +2017,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       + '<div class="modal-body"><div class="msg-form">'
       + '<label data-r="lName"></label><input data-r="inName" type="text" maxlength="60" autocomplete="off" />'
       + '<label data-r="lMsg"></label><textarea data-r="inMsg" maxlength="2000"></textarea>'
+      + '<label data-r="lEmail"></label><input data-r="inEmail" type="email" maxlength="120" autocomplete="email" />'
       + '<input data-r="inHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none" />'
       + '<div><button type="button" class="msg-submit" data-r="btnSend"></button></div>'
       + '<p class="msg-note" data-r="note"></p>'
@@ -2041,8 +2044,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     modalEl.querySelector('.modal-close').setAttribute('aria-label', tt('close'));
     refs.lName.textContent = tt('name');
     refs.lMsg.textContent = tt('msg');
+    refs.lEmail.textContent = tt('email');
     refs.inName.setAttribute('placeholder', tt('phName'));
     refs.inMsg.setAttribute('placeholder', tt('phMsg'));
+    refs.inEmail.setAttribute('placeholder', tt('phEmail'));
     if (!sending) refs.btnSend.textContent = tt('submit');
     refs.note.textContent = tt('note');
   }
@@ -2092,6 +2097,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     var msg = (refs.inMsg.value || '').trim();
     if (!msg) { setStat(tt('empty'), 'err'); return; }
     var p = { name: name, message: msg.slice(0, 2000), page: location.href, lang: langKey(), time: new Date().toISOString() };
+    p.email = refs.inEmail ? (refs.inEmail.value || '').trim() : '';
     p.hp = refs.inHp ? refs.inHp.value : '';
     p.elapsed = openedAt ? (Date.now() - openedAt) : 9999;
     if (MSG_ENDPOINT) {
