@@ -1115,7 +1115,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 42px;margin-top:26px}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Umisamu. All rights reserved.</span>
-    <span>DeepSeek で構築 · このページは GitHub Pages で配信されています · <i class="ver">v1.10.0 · 2027.01.01</i></span>
+    <span>DeepSeek で構築 · このページは GitHub Pages で配信されています · <i class="ver">v1.11.0 · 2027.01.01</i></span>
   </div>
 </footer>
 <script>
@@ -1920,5 +1920,215 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 <!-- /ANNOUNCEMENT v2 -->
+<!-- MESSAGE v1 -->
+<style id="msg-css">
+  .msg-btn{position:relative;display:flex;align-items:center;justify-content:center;
+    width:36px;height:29px;padding:0;color:var(--muted);background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.2s;
+    font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .msg-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .msg-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  html[data-ui="glass"] .msg-btn{background:var(--lg-p-bg);backdrop-filter:var(--lg-p-blur);
+    -webkit-backdrop-filter:var(--lg-p-blur);border-color:var(--lg-p-border)}
+
+  .msg-form{display:block}
+  .msg-form label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+  .msg-form label:first-child{margin-top:0}
+  .msg-form input,.msg-form textarea{display:block;width:100%;box-sizing:border-box;
+    background:var(--panel-2,var(--panel));border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font:inherit;font-size:14px;padding:10px 12px;outline:none}
+  .msg-form input:focus,.msg-form textarea:focus{border-color:var(--accent)}
+  .msg-form textarea{min-height:110px;resize:vertical;line-height:1.6}
+  .msg-submit{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:14px;padding:10px 18px;border:0;border-radius:10px;cursor:pointer;
+    font:inherit;font-size:14px;font-weight:700;
+    background:linear-gradient(135deg,var(--accent),#0891b2);color:#04141a}
+  .msg-submit:disabled{opacity:.5;cursor:not-allowed}
+  .msg-note{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+  .msg-status{font-size:12.5px;margin:8px 0 0;color:var(--muted);overflow-wrap:anywhere;min-height:16px}
+  .msg-status.err{color:#ff6b6b}
+  .msg-status.ok{color:var(--accent)}
+  .msg-status a{color:var(--accent);text-decoration:underline}
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  var REPO = 'umisamu/umisamu.github.io';
+  var MSG_ENDPOINT = window.__MSG_ENDPOINT || '';
+
+  var M = {
+    btn:     { zh: '留言', en: 'Message', ja: 'メッセージ', 'zh-hant': '留言' },
+    title:   { zh: '给站长留言', en: 'Message the owner', ja: '管理人へのメッセージ', 'zh-hant': '給站長留言' },
+    close:   { zh: '关闭', en: 'Close', ja: '閉じる', 'zh-hant': '關閉' },
+    name:    { zh: '称呼（可选）', en: 'Name (optional)', ja: 'お名前（任意）', 'zh-hant': '稱呼（可選）' },
+    contact: { zh: '联系方式（可选，方便回复你）', en: 'Contact (optional)', ja: '連絡先（任意）', 'zh-hant': '聯絡方式（可選）' },
+    msg:     { zh: '留言内容', en: 'Message', ja: 'メッセージ内容', 'zh-hant': '留言內容' },
+    phName:  { zh: '怎么称呼你', en: 'How should I call you?', ja: 'お名前', 'zh-hant': '怎麼稱呼你' },
+    phContact:{ zh: '邮箱 / QQ / B站…', en: 'Email / social handle…', ja: 'メール・SNS など', 'zh-hant': '郵箱 / QQ / B站…' },
+    phMsg:   { zh: '想说的话…', en: 'Write your message…', ja: 'メッセージを入力…', 'zh-hant': '想說的話…' },
+    submit:  { zh: '发送', en: 'Send', ja: '送信', 'zh-hant': '發送' },
+    sending: { zh: '发送中…', en: 'Sending…', ja: '送信中…', 'zh-hant': '發送中…' },
+    note:    { zh: '留言会转为 GitHub 议题（Issue）。', en: 'Your message becomes a GitHub issue.', ja: 'メッセージは GitHub の Issue として投稿されます。', 'zh-hant': '留言會轉為 GitHub 議題（Issue）。' },
+    empty:   { zh: '请先写点内容再发送～', en: 'Please write something first.', ja: '内容を入力してください。', 'zh-hant': '請先寫點內容再發送～' },
+    okIssue: { zh: '已打开 GitHub 议题页面，请在新页面点「Submit new issue」完成提交（需要登录 GitHub）。', en: 'GitHub issue page opened — click "Submit new issue" there to finish (GitHub login required).', ja: 'GitHub の Issue ページを開きました。そこで「Submit new issue」を押すと送信完了です（GitHub ログインが必要）。', 'zh-hant': '已打開 GitHub 議題頁面，請在新頁面點「Submit new issue」完成提交（需登入 GitHub）。' },
+    blocked: { zh: '浏览器拦截了新窗口：', en: 'Popup blocked:', ja: 'ポップアップがブロックされました：', 'zh-hant': '瀏覽器攔截了新視窗：' },
+    okSent:  { zh: '已发送 ✓ 谢谢你的留言！', en: 'Sent ✓ Thanks for your message!', ja: '送信しました ✓ ありがとうございます！', 'zh-hant': '已發送 ✓ 謝謝你的留言！' },
+    fail:    { zh: '发送失败，请稍后再试：', en: 'Failed to send. Try again later:', ja: '送信に失敗しました。後でもう一度：', 'zh-hant': '發送失敗，請稍後再試：' },
+    openIssue:{ zh: '打开 GitHub 议题页面 →', en: 'Open the GitHub issue page →', ja: 'GitHub の Issue ページを開く →', 'zh-hant': '打開 GitHub 議題頁面 →' }
+  };
+  function langKey() {
+    var l = String(window.__currentLang || root.lang || 'zh').toLowerCase();
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    if (l.indexOf('zh-hant') === 0 || l === 'zh-tw' || l === 'zh-hk') return 'zh-hant';
+    return 'zh';
+  }
+  function tt(k) { var o = M[k] || {}; var l = langKey(); return o[l] || o.zh || ''; }
+
+  var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 15 21.5l-4-8.5-8.5-4z"/></svg>';
+
+  var btnEl = null, modalEl = null, refs = {}, sending = false;
+
+  function build() {
+    btnEl = document.createElement('button');
+    btnEl.type = 'button';
+    btnEl.className = 'msg-btn';
+    btnEl.id = 'msgBtn';
+    btnEl.setAttribute('aria-haspopup', 'dialog');
+    btnEl.setAttribute('aria-controls', 'msgModal');
+    btnEl.innerHTML = PLANE;
+    btnEl.addEventListener('click', openMsg);
+    var ann = document.getElementById('annBtn');
+    var sw = document.getElementById('langSwitch');
+    if (ann && ann.parentNode) ann.parentNode.insertBefore(btnEl, ann);
+    else if (sw && sw.parentNode) sw.parentNode.insertBefore(btnEl, sw);
+    else { var na = document.querySelector('.nav-actions, .nav-right'); if (na) na.appendChild(btnEl); }
+
+    modalEl = document.createElement('div');
+    modalEl.className = 'modal';
+    modalEl.id = 'msgModal';
+    modalEl.setAttribute('role', 'dialog');
+    modalEl.setAttribute('aria-modal', 'true');
+    modalEl.setAttribute('aria-labelledby', 'msgModalTitle');
+    modalEl.innerHTML =
+      '<div class="modal-content"><div class="modal-head"><h3 id="msgModalTitle"></h3>'
+      + '<button type="button" class="modal-close" aria-label="Close">&times;</button></div>'
+      + '<div class="modal-body"><div class="msg-form">'
+      + '<label data-r="lName"></label><input data-r="inName" type="text" maxlength="60" autocomplete="off" />'
+      + '<label data-r="lContact"></label><input data-r="inContact" type="text" maxlength="120" autocomplete="off" />'
+      + '<label data-r="lMsg"></label><textarea data-r="inMsg" maxlength="2000"></textarea>'
+      + '<div><button type="button" class="msg-submit" data-r="btnSend"></button></div>'
+      + '<p class="msg-note" data-r="note"></p>'
+      + '<p class="msg-status" data-r="status"></p>'
+      + '</div></div></div>';
+    document.body.appendChild(modalEl);
+
+    var list = modalEl.querySelectorAll('[data-r]');
+    for (var i = 0; i < list.length; i++) refs[list[i].getAttribute('data-r')] = list[i];
+
+    modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeMsg(); });
+    modalEl.querySelector('.modal-close').addEventListener('click', closeMsg);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalEl.classList.contains('active')) closeMsg();
+    });
+    refs.btnSend.addEventListener('click', submit);
+  }
+
+  function render() {
+    if (!btnEl) return;
+    btnEl.setAttribute('aria-label', tt('btn'));
+    btnEl.setAttribute('title', tt('btn'));
+    modalEl.querySelector('#msgModalTitle').textContent = tt('title');
+    modalEl.querySelector('.modal-close').setAttribute('aria-label', tt('close'));
+    refs.lName.textContent = tt('name');
+    refs.lContact.textContent = tt('contact');
+    refs.lMsg.textContent = tt('msg');
+    refs.inName.setAttribute('placeholder', tt('phName'));
+    refs.inContact.setAttribute('placeholder', tt('phContact'));
+    refs.inMsg.setAttribute('placeholder', tt('phMsg'));
+    if (!sending) refs.btnSend.textContent = tt('submit');
+    refs.note.textContent = tt('note');
+  }
+
+  function openMsg() {
+    modalEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { refs.inMsg.focus(); } catch (e) {} }, 60);
+  }
+  function closeMsg() { modalEl.classList.remove('active'); document.body.style.overflow = ''; }
+
+  function setStat(text, cls, linkUrl, linkText) {
+    var s = refs.status;
+    s.className = 'msg-status' + (cls ? ' ' + cls : '');
+    s.innerHTML = '';
+    if (text) s.appendChild(document.createTextNode(text));
+    if (linkUrl) {
+      if (text) s.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.setAttribute('href', linkUrl);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.textContent = linkText || linkUrl;
+      s.appendChild(a);
+    }
+  }
+
+  function issueUrl(p) {
+    var title = '[站内留言] ' + (p.name || '匿名');
+    var lines = [];
+    if (p.name) lines.push('**称呼**：' + p.name);
+    if (p.contact) lines.push('**联系方式**：' + p.contact);
+    if (lines.length) lines.push('');
+    lines.push(p.message);
+    lines.push('');
+    lines.push('---');
+    lines.push('来自：' + p.page);
+    lines.push('时间：' + p.time);
+    return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function submit() {
+    if (sending) return;
+    var name = (refs.inName.value || '').trim();
+    var contact = (refs.inContact.value || '').trim();
+    var msg = (refs.inMsg.value || '').trim();
+    if (!msg) { setStat(tt('empty'), 'err'); return; }
+    var p = { name: name, contact: contact, message: msg.slice(0, 2000), page: location.href, lang: langKey(), time: new Date().toISOString() };
+    if (MSG_ENDPOINT) {
+      sending = true;
+      refs.btnSend.disabled = true;
+      refs.btnSend.textContent = tt('sending');
+      setStat('', '');
+      fetch(MSG_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r; })
+        .then(function () {
+          sending = false; refs.btnSend.disabled = false;
+          render();
+          setStat(tt('okSent'), 'ok');
+          refs.inMsg.value = '';
+        })
+        .catch(function () {
+          sending = false; refs.btnSend.disabled = false;
+          render();
+          setStat(tt('fail'), 'err', issueUrl(p), tt('openIssue'));
+        });
+      return;
+    }
+    var url = issueUrl(p);
+    var w = null;
+    try { w = window.open(url, '_blank'); } catch (e) {}
+    if (w) { try { w.opener = null; } catch (e) {} setStat(tt('okIssue'), 'ok'); }
+    else setStat(tt('blocked'), 'err', url, tt('openIssue'));
+  }
+
+  window.__msgText = function () { render(); };
+
+  build();
+  render();
+})();
+</script>
+<!-- /MESSAGE v1 -->
 </body>
 </html>

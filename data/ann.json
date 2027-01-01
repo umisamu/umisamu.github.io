@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.11.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "站内留言功能上线：点导航栏纸飞机给站长留言，留言会变成 GitHub 议题",
+        "en": "Site message form is live: hit the paper plane in the nav to send a message — it becomes a GitHub issue",
+        "ja": "サイト内メッセージ機能を追加：ナビの紙飛行機から管理人へメッセージを送れます（GitHub の Issue になります）",
+        "zh-hant": "站內留言功能上線：點導覽列紙飛機給站長留言，留言會變成 GitHub 議題"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.10.0",
       "date": "2027.01.01",
       "text": {
