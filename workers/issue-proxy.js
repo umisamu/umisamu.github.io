@@ -21,7 +21,7 @@
  *  - secret GITHUB_TOKEN    （必填）建 issue + 读评论用（Issues: Read and write）
  *  - secret RESEND_API_KEY  （可选）Resend 发信 key；配了才发邮件
  *  - secret NOTIFY_EMAIL    （可选）站长邮箱，默认 umisamu@outlook.com
- *  - var    MAIL_FROM       （可选）回信发件人，默认 'umisamu 站长 <reply@mail.umisamu.me>'（需已验证域名 mail.umisamu.me）
+ *  - var    MAIL_FROM       （可选）回信发件人，默认 '林竹海寒 <reply@mail.umisamu.me>'（需已验证域名 mail.umisamu.me）
  *  - binding MSG_KV         （kv_namespace）限流计数 + 去重 + visitor 邮箱映射
  */
 
@@ -30,7 +30,7 @@ const REPO = 'umisamu/umisamu.github.io';
 const OWNER_LOGIN = 'umisamu';
 const DEFAULT_TO = 'umisamu@outlook.com';
 const DEFAULT_FROM = 'onboarding@resend.dev';
-const DEFAULT_REPLY_FROM = 'umisamu 站长 <reply@mail.umisamu.me>';
+const DEFAULT_REPLY_FROM = '林竹海寒 <reply@mail.umisamu.me>';
 
 const DAILY_LIMIT = 20;
 const MIN_LIMIT = 3;
@@ -201,16 +201,16 @@ async function sendReplyMail(env, visitor, commentBody, issueNum) {
   const lines = [
     '你好' + (visitor.name ? '，' + visitor.name : '') + '：',
     '',
-    '站长在 umisamu.me 回复了你的留言，内容如下：',
+    '林竹海寒在 umisamu.me 回复了你的留言，内容如下：',
     '',
-    '【站长的回复】',
+    '【林竹海寒的回复】',
     commentBody.trim(),
     '',
     '【你的原留言】',
     String(visitor.message || '').trim(),
     '',
     '---',
-    '想继续交流？直接回复这封邮件即可（会转到站长邮箱）。',
+    '想继续交流？直接回复这封邮件即可（会转到林竹海寒的邮箱）。',
     '也可以回到网站：https://umisamu.me/ （issue #' + issueNum + '）'
   ];
 
