@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.13.4",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "留言开启防刷屏保护：同一网络限频限量、重复内容与垃圾广告自动拦截。正常留言完全无感，不用做人机验证",
+        "en": "Anti-spam protection for messages: per-network rate limits, duplicate and ad filtering. Normal messages stay effortless with no CAPTCHAs",
+        "ja": "メッセージに荒らし対策を導入：IP ごとの回数制限、重複・広告文の自動ブロック。通常の送信は従来どおり（認証テストなし）",
+        "zh-hant": "留言開啟防洗版保護：同一網路限頻限量、重複內容與垃圾廣告自動攔截。正常留言完全無感，不用做人機驗證"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.13.3",
       "date": "2027.01.01",
       "text": {
