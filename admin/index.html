@@ -47,13 +47,32 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:24px}
+.lock{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-card{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px}
+.lock-card h2{margin:0 0 6px;font-size:17px}
+.lock-card .hint{margin:0 0 12px}
+.lock-card input{margin-bottom:12px}
+.lock-card .btn{width:100%}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <h2>管理后台</h2>
+    <p class="hint">请输入管理密码</p>
+    <input id="pwd" type="password" autocomplete="current-password" placeholder="密码" />
+    <button class="btn primary" id="btnUnlock" type="button">进入后台</button>
+    <div class="status" id="lockStatus"></div>
+  </div>
+</div>
+<div class="wrap" id="app" hidden>
   <header class="top">
     <h1>管理后台<small>umisamu.me</small></h1>
-    <a class="back" href="/">← 返回站点</a>
+    <div class="row">
+      <a class="back" href="/">← 返回站点</a>
+      <button class="btn sm" id="btnLogout" type="button">退出</button>
+    </div>
   </header>
 
   <section class="card">
@@ -105,7 +124,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
   var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
   var TKEY = 'umisamu-admin-token';
   function $(id) { return document.getElementById(id); }
-  var token = '', sha = null, renderedFromRemote = false;
+  var token = '', sha = null, renderedFromRemote = false, loadedOnce = false;
   var ann = { updated: '', announcements: [] };
 
   var els = {
@@ -149,6 +168,59 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
       out.push({ version: v, date: String(it.date || '').trim(), text: t, href: String(it.href || '').trim() });
     });
     return { errs: errs, data: { updated: todayIso(), announcements: out } };
+  }
+
+  function sha256Hex(str) {
+    function utf8(s) {
+      var out = [];
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+        else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      }
+      return out;
+    }
+    var bytes = utf8(str);
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+    var l = bytes.length;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var bitLen = l * 8;
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      for (var i = 0; i < 16; i++) {
+        w[i] = (bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3];
+      }
+      for (var i = 16; i < 64; i++) {
+        var s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        var s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
   }
 
   function ghHeaders() {
@@ -239,8 +311,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
   function loadPublic() {
     return fetch('/data/ann.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { ann = normalize(d); renderList(); } })
-      .catch(function () { renderList(); });
+      .then(function (d) { if (d) { ann = normalize(d); renderList(); } loadedOnce = true; })
+      .catch(function () { renderList(); loadedOnce = true; });
   }
 
   function connect() {
@@ -249,33 +321,45 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
       setStatus(els.connStatus, '请先填入 GitHub token。没有 token 也可以离线编辑：改完后点「下载 ann.json」。', 'err');
       return;
     }
-    storeToken(token);
-    setStatus(els.connStatus, '正在连接 GitHub…');
-    fetch(API + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+    setStatus(els.connStatus, '正在验证 token 所属账号…');
+    fetch('https://api.github.com/user', { headers: ghHeaders(), cache: 'no-store' })
       .then(function (r) {
         if (r.status === 401) throw new Error('token 无效或已过期（401）');
-        if (r.status === 403) throw new Error('token 权限不足，需要 Contents: Read and write（403）');
-        if (r.status === 404) {
-          sha = null; setConn(true);
-          setStatus(els.connStatus, '已连接。远端还没有 data/ann.json，点「保存到 GitHub」会自动创建。', 'ok');
-          return null;
-        }
-        if (!r.ok) throw new Error('读取失败：' + r.status);
+        if (!r.ok) throw new Error('验证 token 失败：' + r.status);
         return r.json();
+      })
+      .then(function (u) {
+        var login = String((u && u.login) || '');
+        if (login.toLowerCase() !== 'umisamu') {
+          throw new Error('这个 token 属于账号「' + (login || '未知') + '」，只有 GitHub 账号 umisamu 的 token 才有效。');
+        }
+        storeToken(token);
+        setStatus(els.connStatus, '正在读取公告数据…');
+        return fetch(API + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+          .then(function (r) {
+            if (r.status === 403) throw new Error('token 权限不足，需要 Contents: Read and write（403）');
+            if (r.status === 404) {
+              sha = null; setConn(true);
+              setStatus(els.connStatus, '已连接（umisamu 账号）。远端还没有 data/ann.json，点「保存到 GitHub」会自动创建。', 'ok');
+              return null;
+            }
+            if (!r.ok) throw new Error('读取失败：' + r.status);
+            return r.json();
+          });
       })
       .then(function (j) {
         if (!j) return;
         sha = j.sha;
         ann = normalize(JSON.parse(b64dec(j.content)));
         renderList();
-        renderedFromRemote = true;
+        renderedFromRemote = true; loadedOnce = true;
         setConn(true);
-        setStatus(els.connStatus, '已连接，读取到 ' + ann.announcements.length + ' 条公告（更新于 ' + (ann.updated || '—') + '）。', 'ok');
+        setStatus(els.connStatus, '已连接（umisamu 账号），读取到 ' + ann.announcements.length + ' 条公告（更新于 ' + (ann.updated || '—') + '）。', 'ok');
       })
       .catch(function (e) {
         setConn(false);
         setStatus(els.connStatus, String((e && e.message) || e), 'err');
-        if (!renderedFromRemote) loadPublic();
+        if (!loadedOnce) loadPublic();
       });
   }
 
@@ -356,9 +440,50 @@ details summary{cursor:pointer;color:var(--muted);font-size:12px}
     if (token) connect(); else { loadPublic(); setStatus(els.saveStatus, '已重新读取。'); }
   });
 
-  loadPublic();
-  try { token = localStorage.getItem(TKEY) || sessionStorage.getItem(TKEY) || ''; } catch (e) {}
-  if (token) { els.token.value = token; connect(); }
+  var inited = false;
+  function initApp() {
+    if (inited) return;
+    inited = true;
+    loadPublic();
+    try { token = localStorage.getItem(TKEY) || sessionStorage.getItem(TKEY) || ''; } catch (e) {}
+    if (token) { els.token.value = token; connect(); }
+  }
+
+  // ==== 密码门 ====
+  var PWD_HASH = '580a409804451a83c86e3d80802bd4569026a22dfa60a48a594e6dc6e13f5cdf';
+  var AKEY = 'umisamu-admin-auth';
+  var lockEl = $('lock'), appEl = $('app');
+  function authed() { try { return sessionStorage.getItem(AKEY) === '1'; } catch (e) { return false; } }
+  function showApp() {
+    if (lockEl && lockEl.parentNode) lockEl.parentNode.removeChild(lockEl);
+    appEl.removeAttribute('hidden');
+    initApp();
+  }
+  var tries = 0;
+  function tryUnlock() {
+    var v = $('pwd').value || '';
+    if (!v) return;
+    if (sha256Hex(v) === PWD_HASH) {
+      try { sessionStorage.setItem(AKEY, '1'); } catch (e) {}
+      showApp();
+      return;
+    }
+    tries++;
+    setStatus($('lockStatus'), '密码错误（第 ' + tries + ' 次）', 'err');
+    if (tries >= 4) {
+      $('btnUnlock').disabled = true;
+      setStatus($('lockStatus'), '尝试次数过多，请 5 秒后再试', 'err');
+      setTimeout(function () { $('btnUnlock').disabled = false; tries = 0; }, 5000);
+    }
+  }
+  $('btnUnlock').addEventListener('click', tryUnlock);
+  $('pwd').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  $('btnLogout').addEventListener('click', function () {
+    try { sessionStorage.removeItem(AKEY); } catch (e) {}
+    location.reload();
+  });
+
+  if (authed()) showApp();
 })();
 </script>
 </body>

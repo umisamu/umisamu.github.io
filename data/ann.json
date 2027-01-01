@@ -2,6 +2,17 @@
   "updated": "2027-01-01",
   "announcements": [
     {
+      "version": "v1.10.0",
+      "date": "2027.01.01",
+      "text": {
+        "zh": "管理后台新增密码保护；GitHub token 仅限 umisamu 账号生成，其他账号的 token 无效",
+        "en": "Admin panel is now password-protected; only GitHub tokens from the umisamu account are accepted",
+        "ja": "管理画面にパスワード保護を追加しました。GitHub token は umisamu アカウントのもののみ有効です",
+        "zh-hant": "管理後台新增密碼保護；GitHub token 僅限 umisamu 帳號產生，其他帳號的 token 無效"
+      },
+      "href": ""
+    },
+    {
       "version": "v1.9.0",
       "date": "2027.01.01",
       "text": {
