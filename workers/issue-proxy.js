@@ -222,7 +222,7 @@ async function sendReplyMail(env, visitor, commentBody, issueNum) {
       to: [visitor.email],
       bcc: [owner],
       reply_to: owner,
-      subject: '[umisamu 回信] 站长回复了你的留言',
+      subject: '[林竹海寒] 回复了你的留言',
       text: lines.join('\n')
     })
   });
