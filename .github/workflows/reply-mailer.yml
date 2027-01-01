@@ -1,0 +1,23 @@
+name: 留言私信回信触发
+
+# 当有人在 issue 下发表评论时，立即通知 Cloudflare Worker 把站长的回复邮件发给访客；
+# 另有每 5 分钟的定时兜底。Worker 内部有去重，多次触发不会重复发信。
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger-reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 调用 Worker 处理回信
+        run: |
+          curl -sS --max-time 50 -X POST https://umisamu.me/msg-api/run-tasks \
+            -H 'Content-Type: application/json' \
+            -d '{"source":"github-actions"}'
